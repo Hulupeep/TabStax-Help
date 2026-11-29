@@ -10,7 +10,7 @@ A **role** is a seat on your org chart. It has a job, limits and a record. Any a
 
 ## Why it matters to you
 
-First we built lots of agents, each with its own bag of tricks. Then one general agent learned to load the right skill when it needs it. That fixed the crowd. It did not say what the agent is for, what it must never touch, or who checks.
+A skill tells an agent how. It does not say what the agent is for, what it must never touch, or who checks. A role does.
 
 Bob swaps his tax bot for a cheaper one in March. The new one starts on Monday with the same job, the same red lines and every draft the last one left. Nobody re-explains anything.
 
