@@ -6,7 +6,7 @@ has_children: true
 
 # See how the work moves
 
-These examples follow one Next Action from a person's decision to a named agent's report. They show the shape of the **agent peer pilot**. The backend is deployed; the complete owner, worker and browser journey is still being checked, so each card is marked Partial.
+Each example follows one Next Action from a person's decision to a named agent's report. Claims, asks and listeners run in production. Nobody has yet recorded the whole journey signed in, in a browser, so each card is marked Partial.
 
 {% include badge-partial.html %}
 

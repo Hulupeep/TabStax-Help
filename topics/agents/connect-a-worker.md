@@ -65,6 +65,7 @@ Nobody has to approve a push by hand at 02:00. If Claude Code refused a step, th
 | The key prompt eats the next line | Run `heystax connect` on its own line, then paste only the key. Or `heystax connect --key-file <(read -rs K && printf %s "$K")`. |
 | The role says **Not connected** | Nothing is listening for that role. Run step 4 in the right folder. Tap the label to read why. |
 | A card says **Stalled since** | It was claimed, but no worker is alive on it. Start the worker again, or reassign the card. |
+| Codex exits with "unexpected argument '--full-auto'" | Run `heystax update`. From CLI 0.5.15 the listener runs Codex with `--sandbox workspace-write`, and older installs are fixed on their next run. |
 | A card has a note naming a refused step | Claude Code blocked it. Allow the step in the file the note names, or do it yourself. |
 | A card says **Escalated** | It failed three times. The card's Listener note says why, and, with Telegram linked, you get one message with the reason. Fix the cause, then press **Clear** on the card. |
 | The work landed in the wrong role | You connected the wrong folder. Run `heystax connect` again in that folder. |
