@@ -347,6 +347,20 @@ capabilities:
     evidence: "tabstax#1136 merged 2026-11-08; production MCP tools/list on 2026-11-10 includes goal_board, goal_board_configure, readiness_set and crm_scan_report; webapps #277 production deployment READY for 52decfd (Vercel, 2026-11-10). Not walked in a browser."
     wording: "the goal board lists each move toward the goal and opens one next action per gap"
 
+  - id: goal-plan
+    name: "Work backwards from a goal: plan_set, plan_check and plan_apply back-solve the customer engine (find, reach, talk, match, close) per day, name the narrowest stage and open one card per lever"
+    state: partial
+    terms: ['plan_set', 'plan_check', 'plan_apply', 'narrowest stage', 'work backwards from a goal']
+    evidence: "tabstax#1465 (#1460 slice 1) opened 2026-11-30. Partial until it is merged and the release deploys mcp; flip to live when production tools/list shows plan_set, plan_check and plan_apply."
+    wording: "your lead role works backwards from the goal every night, names the stage that holds it back and opens a card for the move that changes the answer"
+
+  - id: plan-view
+    name: "Plan view: every revenue stax's goal, live numbers, red/amber/green verdict with its reason, the narrowest stage, what the lead brain did tonight and its skill gaps (#1460 slice 2)"
+    state: planned
+    terms: ['plan view']
+    evidence: "Specified in tabstax#1460 comment 2026-11-30; mockup before build."
+    wording: "a page will show each project's plan, verdict and next move"
+
   - id: goal-target-dates
     name: "Every goal has a target date: goals_add takes target_date (or a date the goal names), and stax_get shows each goal's target, days left and status (late, soon, later, done, none)"
     state: live
