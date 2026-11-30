@@ -438,6 +438,13 @@ capabilities:
     evidence: "Production MCP tools/list on 2026-11-09 includes wait_for_work (paused, capped, retry_after_seconds), launcher_register, launcher_list and launcher_update; tabstax#1071-#1073 are deployed (coordinator, 2026-11-09). Gate D, the end-to-end check, is running; no browser walk yet. tabstax#1339 (merged 2026-11-18) makes wait_for_work poll every 10 s, not 3 s, to cut database load; tabstax#1341 (merged 2026-11-18) holds a waiting card back from listeners until its next_check. Both need a production migration; not observed from outside on 2026-11-19."
     wording: "a worker waits for work and picks it up as soon as it is assigned; you can pause its launcher or cap its runs per hour"
 
+  - id: worker-routing
+    name: "Several workers under one role: a worker out of quota hands the card back without a failed try and sleeps until its reset; a quiet or overlong run is stopped; a worker whose run failed steps aside for 30 minutes; a worker that lost its card pushes to a stale branch"
+    state: partial
+    terms: ['several workers', 'run_handback', 'worker_capacity_report', 'capacity_out', '--speed slow', '--idle-minutes', '--max-run-minutes', 'stale branch']
+    evidence: "tabstax#1453 slice 1, PR tabstax#1459 (2026-11-30): migration 20261130090000_worker_routing_1453.sql (27 pgTAP assertions), MCP tools run_handback and worker_capacity_report, CLI 0.6.0. Production migration and mcp deploy pending; not observed in production."
+    wording: "several workers can share one role; when one runs out of quota or hangs, the card passes to another"
+
   - id: heystax-connect
     name: "heystax connect: set up a folder as a worker of one role, plus the Claude Code plugin and standing order"
     state: partial
