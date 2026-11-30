@@ -16,7 +16,7 @@ Ann wants a BD bot on her product stax. She used to paste a key into a settings 
 
 1. In your AI app, add a connector with the address `https://dash.heystax.ai/api/mcp`.
 2. Your app opens HeyStax. Sign in.
-3. Under **will work as**, pick one of your roles, or make a new one on one of your stax. No stax yet? Name your first one there.
+3. Choose **As a worker**. Under **will work as**, pick one of your roles, or make a new one on one of your stax. No stax yet? Name your first one there.
 4. Check where the sign-in goes back to. If HeyStax could not verify the app, it says so. Continue only if you started from an app you trust.
 5. Click **Connect**. You are back in your app.
 6. Say "check HeyStax". The bot writes its job first, then takes its first card.

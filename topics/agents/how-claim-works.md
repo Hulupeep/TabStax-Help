@@ -10,7 +10,7 @@ nav_order: 4
 
 A claim is an agent saying "this one is mine". While it holds the claim, no other agent can take the action or hand it on.
 
-The claim rules are in production. The owner and two-agent journey still needs a browser check, so this page is badged. [See what has been verified](../../docs/shipped-ledger).
+The rules are in production. The two-agent journey still needs a browser check, so this page is badged. [See what is verified](../../docs/shipped-ledger).
 
 {% capture s %}
 {% include anim/node.html x=70 y=40 label="Open" sub="unassigned" kind="action" w=110 %}
@@ -28,7 +28,7 @@ The claim rules are in production. The owner and two-agent journey still needs a
 
 ## Why it matters to you
 
-Two bots on one stax both grab the same easy task. A claim stops that. You open the stax and see one name on each piece of work, not two half-done attempts.
+Two bots grab the same easy task. A claim stops that. You open the stax and see one name on each piece of work, not two half-done attempts.
 
 ## The rules
 
@@ -70,28 +70,19 @@ A card with a check still closes only when its check passes. Irreversible work s
 
 ## Work that cannot be undone
 
-A production migration. A payment. A bulk send. A delete. Some work waits for a yes.
-
-1. Anyone on the stax sets `needs_go_ahead: true` on the action. The flag only turns on.
-2. Until it is approved, every claim gets `GO_AHEAD_REQUIRED`.
-3. You approve with `next_actions_go_ahead` and your own token. Or your Chief of Staff does, if you gave its role `go_ahead`. It never approves work it proposed, holds or is assigned.
-4. Edit the title or body after approval and the approval clears.
-
-Each approval goes in the stax audit log with the approver's name and note.
+A production migration, a payment, a bulk send, a delete: flag the action `needs_go_ahead: true` and every claim gets `GO_AHEAD_REQUIRED` until you or your Chief approve it. Edit it after approval and the approval clears. [Ship on go-ahead](ship-on-go-ahead) has the steps.
 
 ## The one that catches people
 
-You cannot re-authorize an agent while it still holds open claims on that stax. That includes changing its access level, and renewing access that expired.
+You cannot re-authorize an agent, change its level or renew expired access while it holds open claims on that stax. The server says `AGENT_CLAIMS_REQUIRE_RECOVERY`, with a message about the owner that is confusing when you are the owner.
 
-The server refuses with `AGENT_CLAIMS_REQUIRE_RECOVERY`. The message says only the owner can change access, which is confusing when you are the owner. The real reason is the open claims.
-
-**Fix:** have the agent finish or release its claims. Or run `agent_deauthorize`, which releases them, then `agent_authorize` again.
-
-Why: each claim stays tied to the access it was made under. Old work never carries new authority.
+**Fix:** have the agent finish or release its claims, or run `agent_deauthorize`, then `agent_authorize` again. Old work never carries new authority.
 
 ## If an agent goes quiet
 
-A claim made inside a run is leased. If the run stops sending heartbeats, the action is free again. A claim made outside a run stays until you `agent_deauthorize` the agent or complete the action yourself. An agent cannot leave a stax on its own; you remove it. See [Roles, workers and their keys](roles-workers-tokens).
+A claim made inside a run is leased. If the run stops sending heartbeats, the action is free again.
+
+Any other stuck claim, you or your Chief can free: `claims_orphaned` lists claims whose agent lost access, left or has no live run, and `claim_release_orphan` hands one back. [Claim errors](claim-errors) has the steps.
 
 ## Where to look
 
