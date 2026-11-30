@@ -6,9 +6,7 @@ nav_order: 8
 
 # Send from a pool of warmed mailboxes
 
-{% include badge-planned.html %}
-
-Your outreach will go out from several warmed mailboxes on separate sending domains. HeyStax will pick which one sends next. You won't have to touch any of it.
+Your outreach goes out from several warmed mailboxes on separate sending domains. HeyStax picks which one sends next. You don't have to touch any of it.
 
 ## Why it matters to you
 
@@ -16,7 +14,7 @@ Bob runs cold email for a schools product from his own work inbox. He keeps it u
 
 The fix is more mailboxes, not a harder-pushed one. Each new mailbox has to warm up slowly, though. A bounce spike should stop it before it burns the domain, and a domain missing SPF, DKIM or DMARC shouldn't send at all. Juggling that by hand across six inboxes is exactly the work you were trying to get rid of.
 
-## How it will work
+## How to do it
 
 1. **Buy a sending domain or two**, such as `gethubduck.com`, separate from your main domain. Add two or three mailboxes on each.
 2. **Register each mailbox** with `crm_sending_account_set`. It joins the stax's pool and starts its warm-up ramp.
@@ -24,7 +22,7 @@ The fix is more mailboxes, not a harder-pushed one. Each new mailbox has to warm
 4. **Reserve with `sending_account: "auto"`.** HeyStax picks the mailbox with the most room and tells the bot which one to use.
 5. **Watch the pool** with `crm_send_query` view `accounts`: each mailbox's phase, cap, room left, domain state and bounce rate.
 
-## The rules HeyStax will enforce
+## The rules HeyStax enforces
 
 | Rule | What happens |
 |---|---|
@@ -34,7 +32,5 @@ The fix is more mailboxes, not a harder-pushed one. Each new mailbox has to warm
 | Your call only | Skipping or shortening a mailbox's ramp needs your own token. |
 
 Mailboxes you haven't registered keep working exactly as they do today.
-
-**Coming next:** this is built and tested ([tabstax#1462](https://github.com/Hulupeep/tabstax/issues/1462)). It goes live once the production database change is applied.
 
 Now you can grow reach by adding mailboxes, and let the bots run them without burning your own domain.
