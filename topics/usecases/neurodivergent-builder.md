@@ -29,6 +29,22 @@ Each project is its own stax, with a Mission, a Goal and Next Actions.
 5. Sam asks an AI app over MCP what is open on the book. It reads the same stax.
 6. When the client work ends, Sam archives that stax. Nothing is lost, and it stops taking up space.
 
+## The graph after
+
+{% capture s %}
+{% include anim/plane.html x=20 y=20 w=440 h=110 label="Sam's stax" %}
+{% include anim/node.html x=95 y=82 label="Price tracker" sub="parked" kind="stax" w=130 d=0.3 %}
+{% include anim/node.html x=240 y=82 label="Book: ch. 4" sub="open now" kind="stax" w=130 d=0.5 %}
+{% include anim/node.html x=385 y=82 label="Retainer" sub="report on the 1st" kind="stax" w=130 d=0.7 %}
+{% include anim/node.html x=95 y=214 label="TabStax" sub="tabs reopen" kind="surface" w=130 d=1.0 %}
+{% include anim/node.html x=240 y=214 label="Telegram" sub="adds a thought" kind="surface" w=130 d=1.2 %}
+{% include anim/node.html x=385 y=214 label="AI app" sub="what is open?" kind="surface" w=130 d=1.4 %}
+{% include anim/edge.html x1=95 y1=188 x2=240 y2=108 kind="read" d=1.7 %}
+{% include anim/edge.html x1=240 y1=188 x2=240 y2=108 kind="write" d=1.9 %}
+{% include anim/edge.html x1=385 y1=188 x2=240 y2=108 kind="read" d=2.1 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 250" label="Three of Sam's stax, with the TabStax extension, Telegram and an AI app all reaching the book stax" caption="Sam's projects wait side by side. When Sam opens the book, TabStax reopens its tabs, a Telegram line adds a thought to it, and an AI app reads what is open. All three touch the same stax." svg=s %}
+
 ## What works today
 
 | Step | State |
@@ -38,7 +54,6 @@ Each project is its own stax, with a Mission, a Goal and Next Actions.
 | Switch stax and add actions from Telegram | live |
 | Read a stax from an AI app over MCP | live |
 | Archive and restore a stax | live |
-| Share a stax with an editor ([Team Stax](../team-stax/)) | live |
 
 You did not carry five projects in your head. Each one was waiting where you left it, and it was yours.
 

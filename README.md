@@ -66,7 +66,7 @@ Add an action in the terminal and it shows in the dashboard.
 | **Dashboard** ([dash.heystax.ai](https://dash.heystax.ai)) | Attention lanes, actions, people. Installs on your phone. |
 | **TabStax** ([Chrome extension](https://chromewebstore.google.com/detail/heystax/gfdcobncoohhlhppmoidalociahfdcam)) | Saves a stax's tabs and reopens them in one click. |
 | **Hey CLI** (`npm i heystax-cli`) | Next actions from your terminal: `hey "do the thing"`, `hey done 1`. |
-| **AI clients** (MCP) | Claude Code, ChatGPT and other apps that send your token read and write your stax. |
+| **AI clients** (MCP) | Claude Code, ChatGPT and other apps read and write your stax. Connect by sign-in or with your token. |
 | **Timesheets** ([dash.heystax.ai/time](https://dash.heystax.ai/time)) | Weekly hours, logged against each stax. |
 | **Telegram** | The HeyStax Telegram bot links a group to a stax. |
 

@@ -1,0 +1,24 @@
+# Ledger evidence observed by the help nightly on 2026-11-30.
+# Not yet applied to _data/ledger.yml: the nightly cannot git push to this repo,
+# and the ledger plus its rendered page are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-11-30, and run python3 scripts/render_ledger.py.
+
+new_entries:
+  - id: connect-as-assistant
+    proposed_name: "Connect as my assistant: an AI app signs in once and works across the stax you tick, as one role you can revoke"
+    proposed_state: partial
+    proposed_terms: ['as my assistant', 'Connect as my assistant']
+    evidence: "tabstax#1444 merged 2026-11-29 12:03Z (server half, new migration and /connect/approve kind assistant). tabstax-webapps#374 merged 2026-11-29 12:05Z (consent screen: As my assistant or As a worker). 2026-11-30: Vercel production deployment dpl_4A2B8imFC8gS4bnQ4TkEAeWKVwp6 for tabstax-webapps is READY on commit 1616684 (#374). The server half's production migration and deploy were not observed tonight. Partial: the screen is live; the assistant path is not seen working end to end."
+    proposed_wording: "the sign-in screen asks whether the app connects as your assistant, across stax you tick, or as a worker; the worker path works today"
+
+evidence_for_existing_entries:
+  stax-roles-status:
+    - "2026-11-30: the production stax_get tool description lists roles_needs_you kind listener_refusals (one item per role refused allowable steps on 2 or more runs in 7 days, with a narrow allow-list line) after tabstax#1450 (merged 2026-11-29 04:04Z), and says a role's status_note no longer repeats the pack's 'No worker connected' once a worker checked in after tabstax#1447 (merged 2026-11-29 02:55Z). Schema only."
+  heystax-up-scheduled:
+    - "2026-11-30: the production stax_get tool description lists nightly_runs, a 7-night strip per scheduled role (ran, missed, pending, refused), and an overdue role appears in roles_needs_you as kind missed_run, after tabstax#1452 (merged 2026-11-29 06:16Z). Schema only; no stax was read."
+  cli-listen:
+    - "2026-11-30: tabstax#1455 merged 2026-11-29 13:49Z (CLI 0.5.16): a listener run that exits 0 with no report, comment or completion is flagged; run output is redacted before it is cut. npm heystax-cli latest is still 0.1.13 (npm view, 2026-11-30), so the listener still runs from the repo."
+
+carried_over:
+  - "Ledger edits dropped on 2026-11-27, 2026-11-28 and 2026-11-29 (mailbox-devices partial, role-run-mode live, stax-roles-status, cli-listen 0.5.15) are listed in the bodies of PRs #159, #168 and #169."
