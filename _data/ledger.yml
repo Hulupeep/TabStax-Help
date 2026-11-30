@@ -438,6 +438,13 @@ capabilities:
     evidence: "tabstax#1216 / PR #1217 (2026-11-12): migration 20261112100000_crm_channels_1216 with 88 SQL checks and the #1140 suite unchanged on a disposable database. Production migration not yet applied. 2026-11-20: the production MCP tool list seen through a connected HeyStax client describes channel handles (crm_send_reserve takes x:name, linkedin:in/slug, github:name, discord:name, phone:+353..., or a profile URL; crm_query follow-ups carry reach with each address's channel). Schemas only; no send was made, and whether the database change is applied is still unconfirmed, so the state stays partial."
     wording: "an address can be an email or a channel handle, and every check that applies to email applies to it"
 
+  - id: crm-sender-pool
+    name: "Sender pool: warmed sending mailboxes on separate domains, auto pick, warm-up ramp caps, bounce brake and a DNS gate (crm_sending_account_set, crm_sending_account_check)"
+    state: planned
+    terms: ['sender pool', 'crm_sending_account_\w+', 'ACCOUNT_PAUSED', 'DOMAIN_NOT_READY', 'warm-up ramp', 'sending_account auto']
+    evidence: "tabstax#1462 / PR #1466 opened 2026-11-30: migration 20261130120000_sender_pool_1462 with 55 SQL checks plus the #1394, #1230, #1140, #1216 and #1363 suites unchanged on a disposable database, and 12 MCP tests. Not merged or applied in production yet."
+    wording: "roles will send from a pool of warmed mailboxes on separate sending domains; HeyStax will pick the mailbox, raise its cap as it warms, pause it when bounces pass 3% and refuse a domain whose SPF, DKIM or DMARC is missing"
+
   - id: crm-targeting
     name: "CRM targeting: qualification and fit tier per prospect, address kinds, touches, a campaign landing page, send windows, and candidate, parked or rejected angles with revisit dates"
     state: live

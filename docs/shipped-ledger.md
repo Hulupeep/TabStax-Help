@@ -18,7 +18,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 71 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 22 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 21 |
-| `planned` | Not in production. Needs the Planned badge and future tense. | 13 |
+| `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
 ## Shipped
 
@@ -164,6 +164,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Start a stax from a template: roles, briefs, mission, goal, tabs and standing cards copied; people and keys never (stax_copy) | templates are coming; today you build the same stax by hand | tabstax#1085 open (copy a stax as a template); tabstax#1168 open (business development template). Nothing built on 2026-11-10. |
 | Plan view: every revenue stax's goal, live numbers, red/amber/green verdict with its reason, the narrowest stage, what the lead brain did tonight and its skill gaps (#1460 slice 2) | a page will show each project's plan, verdict and next move | Specified in tabstax#1460 comment 2026-11-30; mockup before build. |
 | Reading claim, report and release events back over MCP or in the dashboard | claim events are recorded; a way to read them back is planned | Claim, report, release and grant events are written to the stax audit log, but MCP stax_audit_log returns record events only (shared-stax.ts) and no dashboard audit view is observed (2026-11-02) |
+| Sender pool: warmed sending mailboxes on separate domains, auto pick, warm-up ramp caps, bounce brake and a DNS gate (crm_sending_account_set, crm_sending_account_check) | roles will send from a pool of warmed mailboxes on separate sending domains; HeyStax will pick the mailbox, raise its cap as it warms, pause it when bounces pass 3% and refuse a domain whose SPF, DKIM or DMARC is missing | tabstax#1462 / PR #1466 opened 2026-11-30: migration 20261130120000_sender_pool_1462 with 55 SQL checks plus the #1394, #1230, #1140, #1216 and #1363 suites unchanged on a disposable database, and 12 MCP tests. Not merged or applied in production yet. |
 | @notify Telegram agent | planned; say 'the HeyStax Telegram bot' for what exists | Roadmap FEAT #696 / #682 not started in May snapshot; the Telegram bot is a separate shipped surface |
 | @scribe email agent, email replies routed to actions, Action Response Primitive | planned | tabstax#567, #572, #681; stax description says ready to roll, not shipped |
 | @meetbot, @pulse, @librarian, @foreman, @scout, @ledger, @refine, @steadyhand | planned | Roadmap post-M4 capabilities #711, #712, #716, #725, #730, #733 |
