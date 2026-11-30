@@ -10,7 +10,7 @@ nav_order: 17
 
 One role, say your builder, can have several workers: Codex, Claude Code, Kimi, or a model running on your own machine. When one runs out of quota or hangs, the card passes to another, and the try does not count against it.
 
-The code is merged. It goes live once the server update is released and you rebuild the listener to 0.6.0.
+The server side is live. Each listener needs a rebuild to 0.6.0 before it hands work on.
 
 ## Why it matters to you
 

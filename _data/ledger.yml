@@ -442,7 +442,7 @@ capabilities:
     name: "Several workers under one role: a worker out of quota hands the card back without a failed try and sleeps until its reset; a quiet or overlong run is stopped; a worker whose run failed steps aside for 30 minutes; a worker that lost its card pushes to a stale branch"
     state: partial
     terms: ['several workers', 'run_handback', 'worker_capacity_report', 'capacity_out', '--speed slow', '--idle-minutes', '--max-run-minutes', 'stale branch']
-    evidence: "tabstax#1453 slice 1, PR tabstax#1459 (2026-11-30): migration 20261130090000_worker_routing_1453.sql (27 pgTAP assertions), MCP tools run_handback and worker_capacity_report, CLI 0.6.0. Production migration and mcp deploy pending; not observed in production."
+    evidence: "tabstax#1453 slice 1, PR tabstax#1459 (2026-11-30): migration 20261130090000_worker_routing_1453.sql (27 pgTAP assertions), MCP tools run_handback and worker_capacity_report, CLI 0.6.0. Released to production 2026-11-30 by release.yml run 46397461386 (migration recorded, run_handback_tx, worker_capacity_report_tx and agent_worker_capacity present, wait_for_work has capacity_out). CLI 0.6.0 runs from the repo; no listener on it observed yet."
     wording: "several workers can share one role; when one runs out of quota or hangs, the card passes to another"
 
   - id: heystax-connect
