@@ -724,6 +724,13 @@ capabilities:
     evidence: "tabstax#1178 (PR #1262, taken over from #1241; tabstax-webapps#339), migration 20261114010000 applied and mcp deployed 2026-11-13. The owner's real receipt on production: 24 cards moved by 4 roles, 5 stuck lines each with its move, 2 needs-you items and '10 more on HQ', money 'not connected', 1,526 characters. J-MORNING-RECEIPT ran against production on the test account: HQ's band showed the same 13 lines as the message text. The first 08:00 send is on 14 Nov; /receipt is covered by tests, not yet sent from a phone."
     wording: "at 08:00 your receipt says what your bots moved, what is stuck and what needs you; send /receipt for it any time; HQ shows it on top"
 
+  - id: owed-receipt
+    name: "You owe: the morning receipt opens with money owed to contractors (submitted weeks with no invoice, invoices to approve, approved invoices not marked paid), with days waiting, late at 7 days, overdue at 14, and a link; the Chief reads it from receipt_get"
+    state: unverified
+    terms: ['You owe', 'owed\\b', 'pay.watch']
+    evidence: "tabstax#1512 (PR #1513). Prod read-only query on 2026-12-01 found 3 items for one contractor (4 weeks submitted with no invoice, oldest 25 days; two approved invoices not marked paid, 81 and 116 days) on the day the 08:00 receipt said nothing needs you. scripts/ci-owed-receipt-1512-sql.sh passes. First 08:00 send with the section is 2 Dec."
+    wording: "your 08:00 receipt opens with You owe: each contractor's waiting weeks or invoices, days waiting and a link to act"
+
   - id: ask-default
     name: "Asks with options and a recommendation proceed on silence; an irreversible ask waits for a go-ahead; a role can't answer its own ask; an owner hold stops all auto-proceeding"
     state: live
