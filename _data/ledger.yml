@@ -225,6 +225,13 @@ capabilities:
     evidence: "CHANGELOG roots #978 and #982: production activation remains separate; render-invoice-pdf function exists; epic tabstax#354"
     wording: "invoicing is partly built"
 
+  - id: billing-waiting-on-you
+    name: "Billing home opens with Waiting on you (invoices to approve, invoices to pay, weeks to invoice) and one button to the oldest; Submit week sits in the bar under the total on a phone; team timesheets stack one row per week with one action"
+    state: unverified
+    terms: ['waiting on you']
+    evidence: "tabstax-webapps PR #382 (2026-12-01): /api/engagements returns moneySummary; billing-redesign-379 tests pass; before/after screenshots on mock data in docs/pr-screenshots/billing-redesign. Not yet observed on dash.heystax.ai."
+    wording: "dash.heystax.ai/billing opens with Waiting on you and a button to the oldest invoice"
+
   - id: pro-billing
     name: Pro plan purchase through Stripe
     state: unverified

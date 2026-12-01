@@ -40,6 +40,12 @@ Paid already? Reply to this message with: paid <number> <bank reference>
 
 Already paid outside HeyStax? Mark it paid anyway. That is what stops the line.
 
+## Or open Billing
+
+Open [dash.heystax.ai/billing](https://dash.heystax.ai/billing). The top box, **Waiting on you**, counts what to approve, what to pay and what to invoice. One button takes you to the oldest one.
+
+On the invoice, Approve or Mark paid sits at the top. You see the amount before you scroll.
+
 ## Mark it paid without opening the web
 
 You paid Gaia from your bank on the train. Now tell HeyStax in the same breath.

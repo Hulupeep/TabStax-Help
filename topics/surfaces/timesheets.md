@@ -17,7 +17,8 @@ Friday, 17:00, and the week is a blur. Most time sheets make you rebuild it in a
 1. Open [dash.heystax.ai/time](https://dash.heystax.ai/time). `time.heystax.ai` opens the same page.
 2. Find the row for each stax you worked in.
 3. Type the hours under each day, Monday to Sunday.
-4. In a terminal, `hey ts` shows the same week. It comes with the [hey CLI](../hey-cli).
+4. Press **Submit week**. On a phone it sits in the bar under your total.
+5. In a terminal, `hey ts` shows the same week. It comes with the [hey CLI](../hey-cli).
 
 ## Partly works today
 
