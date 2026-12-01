@@ -731,6 +731,13 @@ capabilities:
     evidence: "tabstax#1512 (PR #1513). Prod read-only query on 2026-12-01 found 3 items for one contractor (4 weeks submitted with no invoice, oldest 25 days; two approved invoices not marked paid, 81 and 116 days) on the day the 08:00 receipt said nothing needs you. scripts/ci-owed-receipt-1512-sql.sh passes. First 08:00 send with the section is 2 Dec."
     wording: "your 08:00 receipt opens with You owe: each contractor's waiting weeks or invoices, days waiting and a link to act"
 
+  - id: mark-paid-from-chat
+    name: "Mark a contractor paid from chat: invoice_mark_paid on the owner's own key (previews, then confirms; invoices uninvoiced weeks, approves, marks paid with a reference) or a Telegram reply paid <number> <reference> to the receipt; role and worker tokens refused"
+    state: unverified
+    terms: ['invoice_mark_paid', 'paid <number>', 'mark (it|them|an invoice|a contractor) paid from']
+    evidence: "tabstax#1516 (tabstax PR #1517, tabstax-webapps PR #378). scripts/ci-owner-mark-paid-1516-sql.sh passes (stranger refused, preview changes nothing, approved invoice paid with reference, uninvoiced weeks invoiced, approved and paid, cards closed). Not yet run on production by the owner."
+    wording: "mark a contractor paid from chat on your own key, or reply paid 1 <bank reference> to the receipt"
+
   - id: ask-default
     name: "Asks with options and a recommendation proceed on silence; an irreversible ask waits for a go-ahead; a role can't answer its own ask; an owner hold stops all auto-proceeding"
     state: live

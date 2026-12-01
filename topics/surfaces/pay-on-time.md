@@ -26,8 +26,9 @@ Each line says how many days it has waited, and adds *(late)* from 7 days and *(
 
 ```
 You owe
-- Gayathrri S: invoice USD 725.2 approved, not marked paid, 81 days waiting (overdue). Pay, then mark paid: https://dash.heystax.ai/billing/invoice/…
-- Gayathrri S: 4 weeks of hours submitted, no invoice yet, 25 days waiting (overdue). Make the invoice: https://dash.heystax.ai/billing/…
+1. Gayathrri S: invoice USD 725.20 approved, not marked paid, 81 days waiting (overdue). Pay, then mark paid: https://dash.heystax.ai/billing/invoice/…
+2. Gayathrri S: 4 weeks of hours submitted, no invoice yet, 25 days waiting (overdue). Make the invoice: https://dash.heystax.ai/billing/…
+Paid already? Reply to this message with: paid <number> <bank reference>
 ```
 
 ## How to clear a line
@@ -38,6 +39,17 @@ You owe
 4. Next morning the line is gone.
 
 Already paid outside HeyStax? Mark it paid anyway. That is what stops the line.
+
+## Mark it paid without opening the web
+
+You paid Gaia from your bank on the train. Now tell HeyStax in the same breath.
+
+- **In Telegram:** reply to the receipt with `paid 2 Wise 2 Dec`. The number is the line; the rest is your bank reference.
+- **In any chat on your own key** (Grok, Claude, ChatGPT): "Mark Gaia's September invoice paid, ref Wise 2 Dec." It shows you what it will do, then does it when you say yes.
+
+For hours with no invoice yet, the same reply makes the invoice from those weeks, approves it and marks it paid in one go. The reference is stored on the invoice, and you can see who marked it and when.
+
+A role or bot on its own key can never mark anything paid. It is your money, so it is your key.
 
 ## Who sees it
 
