@@ -64,12 +64,12 @@ Bob pulls a fix at 18:00 and wants to know it took. `heystax update` pulls the C
 
 ```
 Restarted 2 listeners:
-  heystax-listen-site-3f9a.service  0.6.3
-  heystax-listen-api-81c2.service  0.6.3
-Updated heystax 0.6.2 -> 0.6.3
+  heystax-listen-site-3f9a.service  0.6.4
+  heystax-listen-api-81c2.service  0.6.4
+Updated heystax 0.6.3 -> 0.6.4
 ```
 
-- Nothing new to pull? The last line says `Already on 0.6.3`.
+- Nothing new to pull? The last line says `Already on 0.6.4`.
 - The numbers come from the build on disk, so they are what your listeners now run.
 - A listener that runs a different copy of the CLI shows that copy's version and is flagged `not this checkout`. Reinstall it from the folder you update.
 
