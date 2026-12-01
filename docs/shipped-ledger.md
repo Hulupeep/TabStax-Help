@@ -14,7 +14,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 
 | State | Meaning | Count |
 |---|---|---|
-| `shipped` | Seen working in production by a person in a browser. Describe it as live. | 1 |
+| `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 25 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 22 |
@@ -25,6 +25,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Capability | Docs wording | Evidence |
 |---|---|---|
 | Skill tooling in the tabstax repo: new-skill.sh starts a skill from the template, build-catalog.ts lints it (no facts) and rebuilds the catalogue | new-skill.sh starts a skill from the template; build-catalog.ts lints it and rebuilds the catalogue | tabstax#1415 merged to main 2026-11-26 (cc769e2): scripts/skills/new-skill.sh, scripts/skills/build-catalog.ts, skills/_template. |
+| Ask the Chief on HQ: an Ask button on each line of the morning receipt, the question goes to the Chief on today's chat card, answers show beside HQ; Copy for Grok when no brain is on | Ask the Chief on HQ: tap Ask on a line, ask, and the answer shows beside HQ; with no brain on, Copy for Grok hands the question to your Grok chat | tabstax#1521 slice S1, tabstax-webapps#385 (Vercel deploys on merge). Unit tests and mocked-data screenshots only; not yet seen signed in on real data. A question gets an answer only while a brain runs the Chief: on 2026-12-01 the Chief had no live launcher (last seen 2026-11-17). |
 
 ## Live
 
