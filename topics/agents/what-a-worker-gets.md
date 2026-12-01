@@ -34,7 +34,7 @@ Each item says who wrote it and when, and links to where it came from. It is his
 2. Install the [HeyStax plugin](claude-code-plugin) where you work in Claude Code, so your own sessions leave summaries.
 3. Assign the card to the role. The listener's agent runs `heystax task show` first and reads all of it.
 4. To check it yourself, run `heystax task show <card>` in the repo folder.
-5. A worker over MCP calls `work_next` instead. One call takes the next card with its brief and history. `next_actions_context` reads the history of any card.
+5. A worker over MCP calls `work_next` instead. One call takes the next card with its brief and history. `next_actions_context` reads the history of any card. Add `full: true` to read a card it cites whole, every note unclipped.
 6. A worker's key lists only the tools for its job: 12 for a builder, not 108. To see everything it may call, use `https://dash.heystax.ai/api/mcp?profile=full`.
 
 {% capture s %}

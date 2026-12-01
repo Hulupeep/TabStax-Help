@@ -31,7 +31,7 @@ Builders on your own stax? [`heystax up`](heystax-up) does steps 2 to 4 for all 
 3. **Connect the folder.** `cd` into the work folder, run `heystax connect`, and paste only the key. `heystax status` shows who this folder works as.
 4. **Start listening.** Pick one:
    - **Just work.** Open Claude Code or Codex in the folder. It tells HeyStax what it starts, notes and finishes. In Claude Code, the [HeyStax plugin](claude-code-plugin) shows waiting cards; take one with `/heystax-work`.
-   - **Always on.** `heystax listen --install --agent claude` (or `codex`). Each card gets a fresh session in its own git worktree, so your own files are never touched.
+   - **Always on.** `heystax listen --install --agent claude` (or `codex`, or `kimi`). Each card gets a fresh session in its own git worktree, so your own files are never touched.
    - **Set how far it may go** with `--autonomy`: `edit` (files only), `build` (default: build, test, open a PR; never the database, never merge) or `full` (no prompts; go-ahead cards still wait).
 5. **Check it worked.** The role card on the board changes from **Not connected** to **Listening**. Assign one small card to the role and watch it move to working.
 
@@ -67,6 +67,7 @@ Nobody has to approve a push by hand at 02:00. If Claude Code refused a step, th
 | A card says **Stalled since** | It was claimed, but no worker is alive on it. Start the worker again, or reassign the card. |
 | Codex exits with "unexpected argument '--full-auto'" | Run `heystax update`. From CLI 0.5.15 the listener runs Codex with `--sandbox workspace-write`, and older installs are fixed on their next run. |
 | A card has a note naming a refused step | Claude Code blocked it. Allow the step in the file the note names, or do it yourself. |
+| **Needs you** lists refused `heystax task show` or `heystax access` | Run `heystax update`. From CLI 0.5.17 every Claude listener allows HeyStax's own steps, with no reinstall. |
 | A card says **Escalated** | It failed three times. The card's Listener note says why, and, with Telegram linked, you get one message with the reason. Fix the cause, then press **Clear** on the card. |
 | The work landed in the wrong role | You connected the wrong folder. Run `heystax connect` again in that folder. |
 | The worker says it cannot see the data | Give the folder a database to read. See [Give a worker what it needs](give-a-worker-access). |
