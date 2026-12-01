@@ -6,9 +6,9 @@ nav_exclude: true
 
 [← Back to Use Cases](index.md)
 
-Aoife is finishing a pricing pack for **Brightline Lighting**. The deck, the dashboard and their last email are open. The deck must go in two minutes.
+Aoife is finishing a pricing pack for **Brightline Lighting**. It must go in two minutes.
 
-In five minutes she is on a video call with a schools agency. Different people, different tabs, different questions.
+In five minutes she is on a call with a schools agency. Different people, different tabs, different questions.
 
 ## What Aoife sets up
 
@@ -29,6 +29,18 @@ The TabStax extension saves each client's tabs with its stax: deck, dashboard, e
 3. The first next action tells her how to open the call.
 4. After the call she adds the agreed scope as the next action, from the call or later from Telegram.
 5. She shares the pilot stax with her colleague @ben. He sees the same tabs and next actions, not a forwarded summary.
+
+{% capture s %}
+{% include anim/plane.html x=20 y=80 w=440 h=100 label="Aoife's stax" %}
+{% include anim/node.html x=240 y=40 label="Aoife" sub="two minutes" kind="person" w=130 d=0.2 %}
+{% include anim/node.html x=130 y=145 label="Brightline" sub="pack sent, done" kind="stax" w=170 d=0.4 %}
+{% include anim/node.html x=350 y=145 label="Schools pilot" sub="tabs + next action" kind="stax" w=170 d=0.6 %}
+{% include anim/edge.html x1=190 y1=62 x2=140 y2=118 kind="write" d=0.9 %}
+{% include anim/edge.html x1=340 y1=118 x2=290 y2=62 kind="read" d=1.4 %}
+{% include anim/edge.html x1=350 y1=171 x2=350 y2=199 kind="read" d=1.9 %}
+{% include anim/node.html x=350 y=225 label="@ben" sub="same tabs, same actions" kind="person" w=190 d=2.1 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 260" label="Aoife closes the Brightline stax, opens the Schools pilot stax, and @ben opens the same stax" caption="Aoife ticks off Brightline's last actions and sends the pack. She opens the Schools pilot stax, and its call link, agenda and first next action come back together. @ben opens the same stax and sees what she sees." svg=s %}
 
 ## Why it holds
 

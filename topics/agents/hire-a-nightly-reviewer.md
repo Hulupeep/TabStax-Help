@@ -6,20 +6,20 @@ nav_order: 18
 
 # Hire a nightly reviewer
 
-A **reviewer role** works while you sleep, looks at how your work is really going, and leaves you a few sharp cards by morning. It never builds anything itself.
+A **reviewer role** runs while you sleep, looks at how the work is really going, and leaves you a few sharp cards by morning. It never builds.
 
 ## Why it matters to you
 
-It is Monday, 08:00. Alice opens her stax on the bus. Her builder shipped three things last week. Nobody checked whether a new customer could get through signup without help.
+Monday, 08:00. Alice opens her stax on the bus. Her builder shipped three things last week. Nobody checked whether a new customer gets through signup alone.
 
-A reviewer fills that gap. One run a night, one journey, at most three cards, each with the evidence that earned it. You decide what gets built. Your builders build it.
+A reviewer fills that gap: one run a night, one journey, at most three cards, each with its evidence. You pick what gets built.
 
 ## What makes it a reviewer, not a builder
 
-- **Its job lives on your stax.** The outcome, the journeys it may look at, and its Never rules sit in its brief. Swap the brain and the job stays.
-- **It reads, then files.** It reads cards, comments and run history, then files cards. It does not push, merge or open a pull request.
+- **Its job lives on your stax.** Outcome, journeys and Never rules sit in its brief. Swap the brain and the job stays.
+- **It reads, then files.** Cards, comments and run history in; cards out. No push, no merge, no pull request.
 - **You set the edges.** Its Never rules are yours. It cannot edit them.
-- **It has a kill date.** Give it a short test window and a plain keep-or-kill rule.
+- **It has a kill date.** A short test window and a plain keep-or-kill rule.
 
 ## How to do it
 
@@ -28,7 +28,7 @@ A reviewer fills that gap. One run a night, one journey, at most three cards, ea
 3. **Write its job** in the brief: the outcome, which journeys, what each card must carry.
 4. **Add its Never rules:** no code, no pull requests, a card cap a night, evidence on every card.
 5. **Give it one standing card** assigned to the role. Each night's run reports on it.
-6. **Put it on a timer.** Run `heystax up` on your own machine. It gives the role an empty folder and a nightly run at 02:30. See [Start every builder with one command](heystax-up.html). {% include badge-partial.html %}
+6. **Put it on a timer.** Run `heystax up` on your own machine. It gives the role an empty folder and a nightly run at 02:30. It runs from the repo today, not npm. See [Start every builder with one command](heystax-up.html). {% include badge-partial.html %}
 7. **Judge it by results.** At the end of the window, count the cards you accepted that shipped.
 
 {% capture s %}
@@ -48,8 +48,6 @@ A reviewer fills that gap. One run a night, one journey, at most three cards, ea
 - **Before and after:** a small sketch of the screen today and the fix.
 - **Evidence:** one line with its source, such as a card note or a run that stalled.
 - **Done when:** one line anyone can check.
-
-{% include badge-partial.html %} `heystax up` and `heystax run` run from the repo today; they are not on npm yet.
 
 Now you can wake up to the few design fixes that matter, backed by what really happened, and keep your builders on the work you choose.
 

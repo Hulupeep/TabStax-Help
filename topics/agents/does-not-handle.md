@@ -33,7 +33,7 @@ Does NOT handle (assign it to that role, or to the Chief if no role fits):
 
 ## New roles get it by default
 
-A role pack now writes the section for you: each new role's brief lists every other role in the pack by its job. A brief saved without the section gets a one-line tip back.
+A role pack writes the section for you: each new role's brief lists every other role in the pack by its job. A brief saved without the section gets a one-line tip back.
 
 You set the edges. Each role knows its own, and you can read them all in one place.
 
