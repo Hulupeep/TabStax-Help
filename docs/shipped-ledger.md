@@ -16,7 +16,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 |---|---|---|
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 1 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
-| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 24 |
+| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 25 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 22 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
@@ -111,6 +111,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Project Settings page (description, goals, people, dates, grants) | Project Settings | Stax settings redesign epic tabstax#901 marked done on the TabStax stax |
 | Breadcrumbs (completed actions as a trail) | breadcrumbs | Described in tabstax-capabilities.md; not observed |
 | A Chief that works across stax reads with the owner token and writes with its own role key (two connectors) | keep one connector on your token for reading, and give every write a second connector that uses the Chief's key | agent_token_issue description in production tools/list (2026-11-10) recommends it; Hubduck bus-dev Grok Bot runs a second connector with the @hubduck-marketing key and made 13 attributed CRM writes on 2026-11-09. |
+| Billing home opens with Waiting on you (invoices to approve, invoices to pay, weeks to invoice) and one button to the oldest; Submit week sits in the bar under the total on a phone; team timesheets stack one row per week with one action | dash.heystax.ai/billing opens with Waiting on you and a button to the oldest invoice | tabstax-webapps PR #382 (2026-12-01): /api/engagements returns moneySummary; billing-redesign-379 tests pass; before/after screenshots on mock data in docs/pr-screenshots/billing-redesign. Not yet observed on dash.heystax.ai. |
 | Pro plan purchase through Stripe | upgrade to Pro | supabase/functions/stripe-webhook exists; prices not checked. tabstax#1342 (2026-11-19 03:53Z) upgrades buyers of current HeyStax products, not only the old Pro product; tabstax#1347 (2026-11-19 07:56Z) upgrades only on paid checkouts and downgrades ended subscriptions. Code only; no purchase observed. |
 | Records in the dashboard | records | Account Records tabstax#688 in progress in May roadmap; MCP record tools are live |
 | A page in the dashboard showing the audit trail | the trail | stax_audit_log and record_audit_log are live over MCP; no dashboard view observed |
@@ -205,6 +206,7 @@ Tick each one after seeing it work in the product, then move its row to `shipped
 - [ ] A Chief that works across stax reads with the owner token and writes with its own role key (two connectors)
 - [ ] Bots and people message each other as comments on actions, delivered by the Telegram bot
 - [ ] Weekly timesheets per stax
+- [ ] Billing home opens with Waiting on you (invoices to approve, invoices to pay, weeks to invoice) and one button to the oldest; Submit week sits in the bar under the total on a phone; team timesheets stack one row per week with one action
 - [ ] Pro plan purchase through Stripe
 - [ ] Records in the dashboard
 - [ ] A page in the dashboard showing the audit trail
