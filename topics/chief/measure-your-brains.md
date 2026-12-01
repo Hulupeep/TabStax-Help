@@ -15,10 +15,10 @@ Bob runs outreach with Grok Bot. Half the schools it emails write back. He wants
 ## How to do it
 
 1. **Write the capability down.** Your role, or your Chief, runs `capability_declare`: a name, what it does, and what it achieves. "Warm replies: first emails that get schools to reply."
-2. **Say how it is measured.** Add measures HeyStax can compute: reply rate, bounce rate, cost per reply, results, verified cards, routines on time. With no measure it stays a claim and is never scored.
+2. **Say how it is measured.** Add measures HeyStax can compute: reply rate, bounce rate, cost per reply, results, verified cards, routines on time. With no measure it stays a claim and is never scored. After the first version, a role can't change how its own capability is measured. You or your Chief do that.
 3. **Mark the ones you can't lose.** Set `critical` on the two or three capabilities a new brain must never be worse at.
 4. **Write down what it learned.** When a brain finds what works, it goes in `learned_notes`, so the next brain starts with it.
-5. **Let someone else judge the rest.** Quality, judgment, safety and the load on you are recorded with `capability_observe` by a reviewer, an evaluator role or you. A role can never grade itself.
+5. **Let someone else judge the rest.** Quality, judgment, safety and the load on you are recorded with `capability_observe` by a reviewer, an evaluator role or you. Each one names the thing judged, such as a card or a send. A role can never grade itself, and neither can a role it created.
 6. **Read the scorecard.** `brain_scorecard` shows each capability per brain: how many tries, how many worked, and a range.
 
 {% capture s %}
@@ -36,10 +36,17 @@ Bob runs outreach with Grok Bot. Half the schools it emails write back. He wants
 - **Not enough data.** Too few tries to judge. That is an answer, not an error.
 - **A leader** is named only when one brain's range clears the other's. Overlap means no winner yet.
 - **Unknown** money means no payment source is connected. It never shows as zero.
-- **Safety breach.** One breach, such as mailing a suppressed address, flags the capability, whatever the rates say.
+- **Safety breach.** One breach, such as mailing a suppressed address, flags the capability, whatever the rates say. It stays on the scorecard after the capability is retired.
+- **Per send.** Reply and bounce rates count sends, not schools. Three follow-ups to one school are three tries.
+- **Verified done** counts every card the role reported done and HeyStax checked. 3 passed of 30 checked reads 10%.
+- **One judged thing, one sample.** Judging the same email twice doesn't add a try.
+- **Self declared.** The role wrote its own test. Have your Chief set the measures before you trust it.
+- **Provisional.** With no lag set, yesterday's sends are counted before their replies can arrive.
+
+The scorecard describes what happened. It is not yet the test for swapping a brain. With a few sends a day, two similar brains can take months to tell apart on replies.
 
 ## Coming next
 
 {% include badge-planned.html %} A new brain will shadow the old one for a week, running the same routines with nothing sent. It will take over only when every critical capability is at least as good, and the old brain will stay on as the twin.
 
-Now you can swap the brain and still know whether the role is as good as it was.
+Now you can see what each brain did in the role, with the tries behind every number.
