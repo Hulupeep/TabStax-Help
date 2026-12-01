@@ -697,6 +697,13 @@ capabilities:
     evidence: "tabstax#1410, PR tabstax#1411 merged 2026-11-25, mcp deployed by release.yml run 45695849004 (proof step passed). Not yet seen on a live pack apply. Writing the section by hand into any brief's instructions works today: instructions are free text."
     wording: "new roles from a pack get a Does NOT handle section naming the other roles, and a brief saved without one gets a one-line tip"
 
+  - id: cli-update
+    name: "heystax update: pulls, builds and restarts every listener, then prints the version it updated to and the version each restarted listener runs"
+    state: unverified
+    terms: ['heystax update']
+    evidence: "tabstax PR from branch claude/project-thread-t5fdb6, CLI 0.6.3 (2026-12-01): prints 'Updated heystax <old> -> <new>' or 'Already on <v>', both read from package.json on disk, and each restarted unit with the version from the CLI folder in its own ExecStart. Tests UPDATE-1 to UPDATE-4. Not yet seen on a user's machine."
+    wording: "heystax update ends with the version you are now on, and lists each restarted listener with its version"
+
   - id: cli-up
     name: "heystax up: one browser sign-in connects every builder role on a machine, makes its folder and starts its listener"
     state: partial

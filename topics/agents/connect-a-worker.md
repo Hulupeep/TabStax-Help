@@ -58,6 +58,23 @@ Nobody has to approve a push by hand at 02:00. If Claude Code refused a step, th
 - Never put a key in a chat, a stax, a screenshot or a file.
 - Your personal token also works, but **Get a key** is safer. Re-issuing a role key cuts off every worker of that role.
 
+## Keep it up to date
+
+Bob pulls a fix at 18:00 and wants to know it took. `heystax update` pulls the CLI, builds it and restarts every listener on the computer. Then it tells you where you landed.
+
+```
+Restarted 2 listeners:
+  heystax-listen-site-3f9a.service  0.6.3
+  heystax-listen-api-81c2.service  0.6.3
+Updated heystax 0.6.2 -> 0.6.3
+```
+
+- Nothing new to pull? The last line says `Already on 0.6.3`.
+- The numbers come from the build on disk, so they are what your listeners now run.
+- A listener that runs a different copy of the CLI shows that copy's version and is flagged `not this checkout`. Reinstall it from the folder you update.
+
+Now you can see in one line which version every worker on this computer is running.
+
 ## When it goes wrong
 
 | You see | What to do |
