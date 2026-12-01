@@ -16,7 +16,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 |---|---|---|
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 1 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
-| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 22 |
+| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 23 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 22 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
@@ -128,6 +128,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Reply in Telegram to any bot message about a card (a stuck alert, a done notice, a reply) and your words go on that card as a comment | reply to any bot message about a card to add to that card | Migration 20261113120000 (tabstax#1232) applied to production by the owner 2026-11-13 17:15Z, RELEASE OK. No reply to a stuck alert or done notice seen on a card yet. |
 | New role briefs say what the role does NOT handle: pack_apply lists every other role in the pack by its job, and agent_brief_update tips a brief that has no such section | new roles from a pack get a Does NOT handle section naming the other roles, and a brief saved without one gets a one-line tip | tabstax#1410, PR tabstax#1411 merged 2026-11-25, mcp deployed by release.yml run 45695849004 (proof step passed). Not yet seen on a live pack apply. Writing the section by hand into any brief's instructions works today: instructions are free text. |
 | heystax up also connects scheduled roles: their own empty folder and a nightly heystax run slot, not a listener; the run cannot write files, run git or open a pull request |  | tabstax#1390, PR tabstax#1393 merged 2026-11-25 (CLI 0.5.14 + migration 20261125100000), released by release.yml run 45591716650. Not yet seen on a user's machine. |
+| You owe: the morning receipt opens with money owed to contractors (submitted weeks with no invoice, invoices to approve, approved invoices not marked paid), with days waiting, late at 7 days, overdue at 14, and a link; the Chief reads it from receipt_get | your 08:00 receipt opens with You owe: each contractor's waiting weeks or invoices, days waiting and a link to act | tabstax#1512 (PR #1513). Prod read-only query on 2026-12-01 found 3 items for one contractor (4 weeks submitted with no invoice, oldest 25 days; two approved invoices not marked paid, 81 and 116 days) on the day the 08:00 receipt said nothing needs you. scripts/ci-owed-receipt-1512-sql.sh passes. First 08:00 send with the section is 2 Dec. |
 | A wake that keeps failing is reported to the stax's Chief and in the morning receipt | if wakes to a launcher keep failing, your Chief hears about it and it shows in the morning receipt | tabstax#1313 merged 2026-11-14: a delivery that fails for good writes one worker-missed event per launcher per 6 hours. Server side only; not observed from outside on 2026-11-15. |
 
 ## Partial
@@ -256,6 +257,7 @@ Tick each one after seeing it work in the product, then move its row to `shipped
 - [ ] Brain prompt: agent_whoami returns a role's brain prompt (who it is, the owner's mission and Never rules, its job per stax, who takes work now); Copy brain prompt on the role card gives the same text
 - [ ] Writes made with your personal key are logged by app; a bot on your key is told how to move to its own role key; owner_key_usage lists who still uses your key
 - [ ] Morning receipt: at 08:00 an owner gets what moved, what is stuck and at most two things that need them, across every stax they own; /receipt on demand; HQ's top band; receipt_get for the owner and the Chief
+- [ ] You owe: the morning receipt opens with money owed to contractors (submitted weeks with no invoice, invoices to approve, approved invoices not marked paid), with days waiting, late at 7 days, overdue at 14, and a link; the Chief reads it from receipt_get
 - [ ] Asks with options and a recommendation proceed on silence; an irreversible ask waits for a go-ahead; a role can't answer its own ask; an owner hold stops all auto-proceeding
 - [ ] Agents close their own cards; the Chief closes, reassigns or reopens any card on the stax; you reopen a done card
 - [ ] Free a claim held by an agent whose access ended or that has no live run: the owner or the Chief lists and releases it
