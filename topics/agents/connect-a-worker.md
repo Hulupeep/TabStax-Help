@@ -64,12 +64,16 @@ Bob pulls a fix at 18:00 and wants to know it took. `heystax update` pulls the C
 
 ```
 Restarted 2 listeners:
-  heystax-listen-site-3f9a.service  0.6.4
-  heystax-listen-api-81c2.service  0.6.4
-Updated heystax 0.6.3 -> 0.6.4
+  heystax-listen-site-3f9a.service  0.6.5
+  heystax-listen-api-81c2.service  0.6.5
+What changed:
+  0.6.4  heystax update now ends by saying which version you are on.  https://github.com/Hulupeep/tabstax/pull/1522
+  0.6.5  heystax update now lists what changed before its version line.  https://github.com/Hulupeep/tabstax/pull/1525
+Updated heystax 0.6.3 -> 0.6.5
 ```
 
-- Nothing new to pull? The last line says `Already on 0.6.4`.
+- **What changed** has one line per PR the pull brought in, with its link. Read the PR for the full story.
+- Nothing new to pull? The last line says `Already on 0.6.5`.
 - The numbers come from the build on disk, so they are what your listeners now run.
 - A listener that runs a different copy of the CLI shows that copy's version and is flagged `not this checkout`. Reinstall it from the folder you update.
 

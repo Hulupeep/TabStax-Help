@@ -698,10 +698,10 @@ capabilities:
     wording: "new roles from a pack get a Does NOT handle section naming the other roles, and a brief saved without one gets a one-line tip"
 
   - id: cli-update
-    name: "heystax update: pulls, builds and restarts every listener, then prints the version it updated to and the version each restarted listener runs"
+    name: "heystax update: pulls, builds and restarts every listener, then lists what changed (one line per PR, with its link), the version it updated to and the version each restarted listener runs"
     state: unverified
     terms: ['heystax update']
-    evidence: "tabstax#1522, CLI 0.6.4 (2026-12-01): prints 'Updated heystax <old> -> <new>' or 'Already on <v>', both read from package.json on disk, and each restarted unit with the version from the CLI folder in its own ExecStart. Tests UPDATE-1 to UPDATE-4. Not yet seen on a user's machine."
+    evidence: "tabstax#1522, CLI 0.6.4 (2026-12-01): prints 'Updated heystax <old> -> <new>' or 'Already on <v>', both read from package.json on disk, and each restarted unit with the version from the CLI folder in its own ExecStart. Tests UPDATE-1 to UPDATE-4. CLI 0.6.5 (tabstax#1525): lists what changed, one line per PR with its link, from each PR's CHANGELOG entry; tests UPDATE-5 to UPDATE-7. Not yet seen on a user's machine."
     wording: "heystax update ends with the version you are now on, and lists each restarted listener with its version"
 
   - id: cli-up
