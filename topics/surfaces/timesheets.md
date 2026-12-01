@@ -25,4 +25,6 @@ Friday, 17:00, and the week is a blur. Most time sheets make you rebuild it in a
 
 Sending a week to a lead for approval, and invoices from approved hours, are built. Turning them on in production is still pending.
 
+Submitting your week to someone who pays you? Your submitted weeks sit at the top of their morning until they are paid. See [Pay contractors on time](pay-on-time).
+
 Now you can say where the week went, from the stax you already keep.
