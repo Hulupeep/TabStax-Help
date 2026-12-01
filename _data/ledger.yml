@@ -358,7 +358,7 @@ capabilities:
     name: "Measure your brains: a role's capabilities (what it does, what it achieves, how it is measured) with versions; HeyStax scores each one per brain (worker) from sends, replies, bounces, outcomes, verified cards, routine receipts and run cost, with a 90% range, not_enough_data below the sample size, a leader only when ranges do not overlap; judged results (quality, judgment, safety, owner load) recorded by anyone but the role"
     state: partial
     terms: ['capability_declare', 'capabilities_list', 'capability_observe', 'capability_score', 'brain_scorecard', 'capability ledger']
-    evidence: "tabstax#1502 (#1482, #1483, epic #1481) opened 2026-12-01: migration 20261201100000_brain_capabilities_1482.sql (36 pgTAP assertions on a local full replay), six MCP tools. Partial until it is merged and the release deploys mcp; flip to live when production tools/list shows capability_declare and brain_scorecard."
+    evidence: "tabstax#1502 (#1482, #1483, epic #1481) opened 2026-12-01: migration 20261201100000_brain_capabilities_1482.sql (36 pgTAP assertions on a local full replay), six MCP tools. Partial until it is merged and the release deploys mcp; flip to live when production tools/list shows capability_declare and brain_scorecard. 2026-12-01: #1502 and #1511 released; integrity hotfix tabstax#1515 (#1514): write rights per stax, a role cannot change its own test, verified done keeps failed checks, a judged sample is one thing per brain, 55 pgTAP assertions. Stays partial: per-send rates, no organisation cohorts, no worker on cards (#1510)."
     wording: "each role's capabilities are written down with how they are measured, and HeyStax scores every brain that runs the role from its own records"
 
   - id: brain-twin
