@@ -954,3 +954,10 @@ capabilities:
     terms: ['crm_campaigns_dashboard', 'campaigns dashboard']
     evidence: "tabstax#1372 merged 2026-11-24 15:03Z. 2026-11-25: crm_campaigns_dashboard is in the production MCP tool list seen through a connected HeyStax client (links, page, window, counts, not_sent_by_reason, sendable_now, refused_last_24h, holds, stopping gates with a fix each, state stopped, partly_stopped, clear or done; read only; needs records_read). Schema only; not called."
     wording: "ask for the campaigns dashboard to see each campaign, its counts and what is stopping it, with the fix"
+
+  - id: card-references
+    name: "Card references: every card has a readable reference (board-role-short id), a page of its own at dash.heystax.ai/card/<ref>, Find a card on the board, and references in comments that link to the card"
+    state: partial
+    terms: ['card reference', 'Find a card', 'display_ref', 'card_url', '/card/']
+    evidence: "2026-12-01: tabstax#1524 (MCP display_ref + card_url on card results, short id or reference accepted as action_id, CLI 0.6.5 prints Card and Open lines) and webapps#386 (/card/<ref> page, Find a card, ref on each card, linked mentions, Telegram notices carry Card: <ref>). Merged code; no browser walk yet."
+    wording: "every card shows a reference like hubduck-sell-hollywoodsign-f77e4852; paste it, or its last 8 characters, into Find a card, or open dash.heystax.ai/card/<reference>"
