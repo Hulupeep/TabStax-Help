@@ -17,7 +17,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 26 |
-| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 22 |
+| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 23 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
 ## Shipped
@@ -161,6 +161,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | heystax up: one browser sign-in connects every builder role on a machine, makes its folder and starts its listener | heystax up runs from the repo today: one browser sign-in, and every builder role on the machine is listening; it is not on npm yet | tabstax#1236 (PR #1249, localhost sign-in fix #1251), CLI 0.5.1. J-HEYSTAX-UP ran against production from the Minisforum on 2026-11-13: one browser sign-in, the consent page listed the builder role, up made its folder, installed the listener service, and the table said listening; launcher live, health ok, 0 restarts. Runs from the repo build (cli/); not on npm yet, so npx heystax up does not work yet. |
 | Share a receipt: a public, expiring, revocable link to one redacted receipt (receipt_share, receipt_share_list, receipt_share_revoke); counts only by default; a weekly page on Mondays if you turn it on | you can make a receipt link from your AI app today; the page it opens is coming next | tabstax#1267 (#1185) merged 2026-11-14 00:08Z. 2026-11-14: receipt_share, receipt_share_list, receipt_share_revoke and receipt_share_weekly are in the production MCP tool list, and receipt_share_list returned no links and weekly off. The page a link opens is the web half (tabstax-webapps#338), not merged or deployed yet, so a link has nowhere to open. |
 | A worker reads every answer on its card in full (heystax task show, heystax task comments) | a worker on CLI 0.5.6, run from the repo, reads every answer left on its card in full before it blocks | tabstax#1294, PR tabstax#1295 merged 2026-11-14 13:47 (CLI 0.5.6). Runs from the repo like the rest of heystax listen; npm heystax-cli latest still 0.1.13 on 2026-11-15. Not yet seen on a real card. Cause: on 14 Nov the Hubduck builder blocked twice on answers lost from the 8 KB context. |
+| Card references: every card has a readable reference (board-role-short id), a page of its own at dash.heystax.ai/card/<ref>, Find a card on the board, and references in comments that link to the card | every card shows a reference like hubduck-sell-hollywoodsign-f77e4852; paste it, or its last 8 characters, into Find a card, or open dash.heystax.ai/card/<reference> | 2026-12-01: tabstax#1524 (MCP display_ref + card_url on card results, short id or reference accepted as action_id, CLI 0.6.6 prints Card and Open lines) and webapps#386 (/card/<ref> page, Find a card, ref on each card, linked mentions, Telegram notices carry Card: <ref>). Merged code; no browser walk yet. |
 
 ## Planned
 
