@@ -16,7 +16,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 |---|---|---|
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
-| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 26 |
+| `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 27 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 23 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
@@ -117,6 +117,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Records in the dashboard | records | Account Records tabstax#688 in progress in May roadmap; MCP record tools are live |
 | A page in the dashboard showing the audit trail | the trail | stax_audit_log and record_audit_log are live over MCP; no dashboard view observed |
 | @glenda, the HeyStax guide agent | @glenda | Migration 20260928140000_glenda_agent.sql (#926); @glenda present on a prod stax; behaviour not observed |
+| Needs you now on the stax board: decision cards come first, the top one large with the recommendation from its brief and Decide on the card; two more as rows; the rest behind +N more | decision cards come first in Needs you now, the top one with its recommendation and a Decide on the card button | tabstax#1530, tabstax-webapps#388 (2026-12-01); Vercel production deploy on merge. Vitest needs-you-now-1530 passes; screenshots on mocked data. Not yet seen signed in on real data. |
 | Claim leases that expire when an agent run dies | a claim made inside a run is leased; if the run stops sending heartbeats the claim is released | tabstax#1071 migrations applied to production and mcp v32 deployed from main 8c105788 on 2026-11-08; production tools/list returned run_start, run_heartbeat and run_end; lease sweep cron runs every 30 s. Not walked in a browser. |
 | Worker tokens, one per machine, enrolled with the role's own token | a role enrolls each machine it runs on as a worker with worker_register | Production tools/list returned worker_register on 2026-11-08 (mcp v32, tabstax#1071). A PAT is refused and a worker token cannot enroll another worker. Not walked end to end. |
 | The Chief of Staff creates roles on a stax (roles_manage) | you grant manage_roles once per Stax; the Chief creates roles with role_create | tabstax#1127 migration 20261108140000 applied and mcp deployed from main 1779c06 on 2026-11-08; production tools/list returned role_create and agent_authorize.manage_roles, and role_create without the grant returned ROLES_MANAGE_NOT_GRANTED. A full create has not been walked. |
@@ -217,6 +218,7 @@ Tick each one after seeing it work in the product, then move its row to `shipped
 - [ ] Agents listed as people on a stax with an @handle
 - [ ] @glenda, the HeyStax guide agent
 - [ ] Stax board scroll rail: a sideways scrollbar with one-column arrows right above the columns, so the right-hand columns are reachable without scrolling down past a long mission and goals
+- [ ] Needs you now on the stax board: decision cards come first, the top one large with the recommendation from its brief and Decide on the card; two more as rows; the rest behind +N more
 - [ ] Say why when you hand a card on: Move to opens a note for the new holder; Comment on any card with a For picker; both reach the addressee like next_actions_comment
 - [ ] In mind: chips under the stax header for pinned stax and stax worked on in the last 10 days (up to 7), one click to switch; kept in this browser
 - [ ] Plan state on a next action: state, waiting_on, next_check, done_when

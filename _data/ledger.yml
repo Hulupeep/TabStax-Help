@@ -319,6 +319,12 @@ capabilities:
     terms: ['needs you strip', 'stale goal', 'quiet role']
     evidence: "tabstax#1282, #1283, #1284. tabstax-webapps#347 merged 2026-11-14 (860ab23); Vercel production deploy on merge. Playwright J-BOARD-NEEDS-YOU, J-BOARD-GOALS, J-BOARD-QUIET pass on mocked data. Not yet seen signed in on real data. Goal writes by agents limited to the Chief: tabstax#1286 merged 2026-11-14 (7bf586f), mcp deploy on the owner's machine."
     wording: "the board leads with what is moving, what is stuck and what needs you"
+  - id: board-needs-you-now
+    name: "Needs you now on the stax board: decision cards come first, the top one large with the recommendation from its brief and Decide on the card; two more as rows; the rest behind +N more"
+    state: unverified
+    terms: ['needs you now', 'decide on the card']
+    evidence: "tabstax#1530, tabstax-webapps#388 (2026-12-01); Vercel production deploy on merge. Vitest needs-you-now-1530 passes; screenshots on mocked data. Not yet seen signed in on real data."
+    wording: "decision cards come first in Needs you now, the top one with its recommendation and a Decide on the card button"
   - id: board-handoff-note
     name: "Say why when you hand a card on: Move to opens a note for the new holder; Comment on any card with a For picker; both reach the addressee like next_actions_comment"
     state: live
