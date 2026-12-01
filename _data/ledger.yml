@@ -354,6 +354,20 @@ capabilities:
     evidence: "tabstax#1465 (#1460 slice 1) opened 2026-11-30. Partial until it is merged and the release deploys mcp; flip to live when production tools/list shows plan_set, plan_check and plan_apply."
     wording: "your lead role works backwards from the goal every night, names the stage that holds it back and opens a card for the move that changes the answer"
 
+  - id: brain-capabilities
+    name: "Measure your brains: a role's capabilities (what it does, what it achieves, how it is measured) with versions; HeyStax scores each one per brain (worker) from sends, replies, bounces, outcomes, verified cards, routine receipts and run cost, with a 90% range, not_enough_data below the sample size, a leader only when ranges do not overlap; judged results (quality, judgment, safety, owner load) recorded by anyone but the role"
+    state: partial
+    terms: ['capability_declare', 'capabilities_list', 'capability_observe', 'capability_score', 'brain_scorecard', 'capability ledger']
+    evidence: "tabstax#1502 (#1482, #1483, epic #1481) opened 2026-12-01: migration 20261201100000_brain_capabilities_1482.sql (36 pgTAP assertions on a local full replay), six MCP tools. Partial until it is merged and the release deploys mcp; flip to live when production tools/list shows capability_declare and brain_scorecard."
+    wording: "each role's capabilities are written down with how they are measured, and HeyStax scores every brain that runs the role from its own records"
+
+  - id: brain-twin
+    name: "Brain swap twin: a candidate brain runs the role's routines in shadow with no side effects, is compared with the incumbent on the same capabilities, and takes over only when every critical capability is at least as good; the old brain stays on as the twin"
+    state: planned
+    terms: ['shadow twin', 'digital twin', 'brain swap gate']
+    evidence: "Specified in tabstax#1484, #1485, #1486 (epic #1481, 2026-12-01). Not built; waits for a scheduled swap."
+    wording: "a new brain will shadow the old one and take over only when its results match"
+
   - id: plan-view
     name: "Plan view: every revenue stax's goal, live numbers, red/amber/green verdict with its reason, the narrowest stage, what the lead brain did tonight and its skill gaps (#1460 slice 2)"
     state: planned
