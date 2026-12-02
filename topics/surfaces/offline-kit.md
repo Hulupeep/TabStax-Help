@@ -50,9 +50,15 @@ The kit keeps the shape of your day outside the system that broke. Your context 
 
 ## The restart card
 
-One page for the morning the system goes quiet. Same place, same cup. Read the mission line. Pick 3. Write the first move for each. Fifty minutes on the first. Log as you go. When HeyStax is back, type the log in, or paste it to the Chief.
+One page for the morning the system goes quiet. Every step is something your hands do, in order. A next action starts with a verb you could watch someone do.
 
-It also asks the five "where was I?" questions. And if the routine is gone for weeks: do day one only, three days in a row, then add one thing back.
+1. Open the notebook to a clean page. Write the date.
+2. Write the title "Today's plan". Copy the mission line under it.
+3. List 3 items, each starting with a verb: "Email Tom the mileage sheet." Not "taxes".
+4. Draw a box in front of each. Set a timer for 50 minutes. Do item 1 only.
+5. Write one log line per thing done. Type the log in when HeyStax is back.
+
+It also asks the five "where was I?" questions. If the routine is gone for weeks, do only the notebook, the title, 3 verbs and one timer, three days in a row. Then add one thing back.
 
 ## Good to know
 
