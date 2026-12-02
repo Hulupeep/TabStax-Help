@@ -44,7 +44,7 @@ Claude can also read and write goals, dates, people and records. See [what is li
 
 | You see | Do this |
 |---|---|
-| The app wants to sign in to HeyStax for you | That works now. Sign in and pick a role |
+| The app wants to sign in to HeyStax for you | Sign in and pick the role it works as |
 | `TOKEN_INVALID` | Copy the token again and re-add the connector |
 | `PLAN_REQUIRED` | Move to Pro or Trial at [dash.heystax.ai](https://dash.heystax.ai) |
 | No tools show | Check your plan is active, then re-add the connector |

@@ -1,0 +1,28 @@
+# Ledger evidence observed by the help nightly on 2026-12-02.
+# Not yet applied to _data/ledger.yml: the nightly still cannot git push to this repo,
+# and the ledger plus its rendered page (about 178 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-02, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml, evidence/nightly-2026-12-01.yml.
+
+new_entries:
+  - id: routines
+    note: "Still proposed live; see evidence/nightly-2026-12-01.yml. routine_get is in tonight's production MCP tool list with the same schema."
+  - id: launcher-event-filter
+    proposed_name: "A launcher can be told which events wake it (event types and a minimum significance); a run that did nothing wakes nobody"
+    proposed_state: live
+    proposed_terms: ['event filter', 'min_significance', 'event_types', 'clear_event_filter']
+    evidence: "tabstax#1527 merged 2026-12-01 19:18Z. 2026-12-02: the production launcher_update schema has event_types (agent.run_ended, agent.claim_escalated, agent.escalation_cleared, agent.queue_empty, agent.no_one_home, agent.worker_missed, agent.work_assigned, agent.check_escalated), min_significance (low, normal, high) and clear_event_filter, and its description says an idle run never wakes anyone. Schema only; no launcher was changed."
+    proposed_wording: "you can tell a launcher which events wake it, or wake it only for escalations and new work; a run that did nothing wakes nobody"
+  - id: inbound-routes
+    proposed_name: "Inbound routes: an outside site, such as a signup form, adds private records to a stax with a write-only token; duplicates are dropped"
+    proposed_state: live
+    proposed_terms: ['inbound route', 'inbound_route_set', 'inbound-records']
+    evidence: "tabstax#1529 merged 2026-12-01 18:50Z. 2026-12-02: inbound_route_set, inbound_routes_list, inbound_records_list and inbound_record_delete are in the production MCP tool list; inbound_route_set is owner only, issues the token once, and keeps one route per record type per stax. Schema only; no route was created."
+    proposed_wording: "an outside form can add records to a stax with its own write-only token; only you and the roles you name can read them"
+
+evidence_for_existing_entries:
+  card-references:
+    - "2026-12-02: a production next_actions_list read on the TabStax #project stax returned display_ref (tabstax-project-unassigned-e081c948) and card_url (https://dash.heystax.ai/card/<uuid>) on the card. Vercel project tabstax-webapps has a READY production deployment for 427e054 (webapps#386, /card page and Find a card). Both halves are in production; the /card page was not opened in a browser. Supports partial to live."
+  hosted-pickup:
+    - "2026-12-02: tabstax#1527: wait_for_work and work_next no longer offer escalated cards. Server side; not observed from outside."
