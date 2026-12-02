@@ -16,7 +16,7 @@ HeyStax meets you where you work. Every surface reads and writes the same stax.
 | [**AI Integrations (MCP)**](../mcp-section) | Claude, ChatGPT and other AI apps read and update your stax. | [Connect Claude](../mcp-claude-ai) |
 | [**Telegram**](../team-stax/telegram) | Add and update Next Actions from a private bot chat or a connected team group, and run group standups. | [Open the Telegram guide](../team-stax/telegram) |
 | [**Timesheets**](timesheets) | Log weekly hours against a stax. | [dash.heystax.ai/time](https://dash.heystax.ai/time) |
-| [**Offline kit**](offline-kit) | A 06:00 workbook PDF and an hourly markdown copy of every stax, for the day HeyStax is down. | `heystax offline install` |
+| [**Offline kit**](offline-kit) {% include badge-partial.html %} | A 06:00 workbook PDF and an hourly markdown copy of every stax, for the day HeyStax is down. | `heystax offline install` |
 
 Add an action from Telegram. Finish it in the CLI. Your AI app already knows it is done. Nothing to paste, nothing to sync by hand.
 
