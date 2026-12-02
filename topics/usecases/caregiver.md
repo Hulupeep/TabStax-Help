@@ -26,6 +26,22 @@ Ronan keeps one stax, **Mum: health and admin**, shared with Cliona.
 4. **Close it from the phone.** Cliona makes the call and replies `/done`. Ronan sees it at 08:00 in the morning list.
 5. **Ask without searching.** Ronan asks Claude, connected to HeyStax, "what is open for Mum?" It reads the stax and answers from the cards.
 
+{% capture s %}
+{% include anim/plane.html x=20 y=85 w=440 h=110 label="Mum: health and admin" %}
+{% include anim/node.html x=110 y=36 label="Ronan" sub="the letter lands" kind="person" w=130 d=0.2 %}
+{% include anim/node.html x=370 y=36 label="Cliona" sub="on her phone" kind="person" w=130 d=0.4 %}
+{% include anim/edge.html x1=150 y1=62 x2=200 y2=124 kind="write" d=0.8 %}
+{% include anim/node.html x=240 y=150 label="Call the pension office" sub="@cliona" kind="action" w=210 d=1.1 %}
+{% include anim/edge.html x1=290 y1=124 x2=340 y2=62 kind="dispatch" d=1.6 %}
+{% include anim/edge.html x1=400 y1=62 x2=345 y2=150 cx=430 cy=120 kind="write" d=2.4 %}
+{% include anim/edge.html x1=240 y1=176 x2=240 y2=209 kind="read" d=3.0 %}
+{% include anim/node.html x=240 y=235 label="Claude" sub="what is open for Mum?" kind="surface" w=210 d=3.2 %}
+{% include anim/trail.html x=20 y=290 when="09:10" who="Ronan" what="/t @cliona call the pension office" d=1.0 %}
+{% include anim/trail.html x=20 y=314 when="11:40" who="Cliona" what="replied /done" d=2.6 %}
+{% include anim/trail.html x=20 y=338 when="08:00" who="Ronan" what="sees it done in the morning list" d=3.4 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 350" label="Ronan puts the pension letter on Cliona's column from Telegram, she closes it with /done, and Claude reads the same stax" caption="The letter lands. Ronan types /t @cliona in their Telegram group, and the card lands on the Mum stax with Cliona's name on it. Cliona makes the call and replies /done. At 08:00 Ronan sees it done, and Claude answers what is still open from the same cards." svg=s %}
+
 Passwords stay in a password manager. They never go in the stax.
 
 ## After

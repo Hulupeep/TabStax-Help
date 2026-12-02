@@ -8,7 +8,7 @@ nav_order: 8
 
 {% include badge-partial.html %}
 
-A **role** is a job on a Stax, such as `@waymarks-bizdev`. A **worker** is whatever does that job right now: Grok Bot, Claude Code on your laptop, Codex on a server. You keep the role. You can swap the worker.
+A **role** is a job on a stax, such as `@waymarks-bizdev`. A **worker** is whatever does that job right now: Grok Bot, Claude Code on your laptop, Codex on a server. You keep the role. You can swap the worker.
 
 ## Why it matters to you
 
@@ -21,18 +21,18 @@ Each key opens only what its holder needs, so your own key never sits inside a b
 <iframe id="hs-keys-anim" src="{{ '/assets/anim/keys-and-wakes.html' | relative_url }}" title="Animation: how your key, the Chief of Staff, roles and workers fit together, and how work wakes them" loading="lazy" style="width:100%;height:760px;border:0;display:block"></iframe>
 <script>addEventListener('message',function(e){if(e.data&&e.data.hsKeysHeight){var f=document.getElementById('hs-keys-anim');if(f)f.style.height=(e.data.hsKeysHeight+4)+'px';}});</script>
 
-*Eight short scenes. Your key makes the Chief. The Chief creates roles, at most 10 per Stax, and can't hand on its own grants. Each role enrolls one worker per machine, and you can cut off one worker without touching the rest. A hosted bot is woken by a signed push that carries only IDs and retries at 1, 5 and 30 minutes. A worker on your own machine runs `heystax listen`, which waits for work over an outbound connection and starts Claude Code or Codex on the card in its own git worktree. When a run ends, a queue empties or nobody is home, the Chief hears about it. Irreversible work waits for a go-ahead, and the Chief can't give one on its own proposal. The last scene, `heystax connect`, sets up a folder as a worker of one role.*
+*Eight short scenes. Your key makes the Chief. The Chief creates roles, at most 10 per stax, and can't hand on its own grants. Each role enrolls one worker per machine, and you can cut off one worker without touching the rest. A hosted bot is woken by a signed push that carries only IDs and retries at 1, 5 and 30 minutes. A worker on your own machine runs `heystax listen`, which waits for work over an outbound connection and starts Claude Code or Codex on the card in its own git worktree. When a run ends, a queue empties or nobody is home, the Chief hears about it. Irreversible work waits for a go-ahead, and the Chief can't give one on its own proposal. The last scene, `heystax connect`, sets up a folder as a worker of one role.*
 
 ## Three keys, four holders
 
 | Key | Who holds it | What it can do |
 |---|---|---|
 | **Your personal access token** | You, and nobody else | Everything you can do. It registers roles and sets their access. |
-| **A role token** | The role's owner, usually your Chief of Staff | Acts as that role on the Stax you authorized it for. Enrolls workers. |
-| **Your Chief of Staff** | A role token with two extra grants on a Stax: `manage_roles` and `go_ahead` | Everything a role does. Creates roles. Gives the go-ahead on irreversible work it didn't propose. |
+| **A role token** | The role's owner, usually your Chief of Staff | Acts as that role on the stax you authorized it for. Enrolls workers. |
+| **Your Chief of Staff** | A role token with two extra grants on a stax: `manage_roles` and `go_ahead` | Everything a role does. Creates roles. Gives the go-ahead on irreversible work it didn't propose. |
 | **A worker token** | One machine or one bot | Acts as the role, under the role's limits. It can't enroll other workers. |
 
-Each token is shown once. It goes straight into the bot's secret setting, for example its MCP bearer-token header. Never put it in a chat, a Stax, a screenshot or a file.
+Each token is shown once. Put it straight into the bot's secret setting, such as its MCP bearer-token header. Never put it in a chat, a stax, a screenshot or a file.
 
 ## Find a bot still using your key
 
@@ -40,23 +40,22 @@ A bot on your personal key writes as you. Ask any HeyStax client to call `owner_
 
 ## How it works today
 
-1. **You:** with your own token, call `agent_register` to create the role, then `agent_authorize` it on your Stax (`read`, `work` or `full`).
+1. **You:** with your own token, call `agent_register` to create the role, then `agent_authorize` it on your stax (`read`, `work` or `full`).
 2. **The role:** with its role token, calls `stax_join` and says what it is accountable for.
 3. **Each worker:** the role calls `worker_register` once per machine. That machine gets its own worker token.
-4. **The worker:** starts a run, claims a Next Action and reports on it. If the machine dies, its claim is released when the run stops sending heartbeats, so the action doesn't stay stuck.
+4. **The worker:** starts a run, claims a Next Action and reports on it. If the machine dies, the claim is freed when its heartbeats stop.
 5. **You:** see every claim and report under the role's `@handle`, along with which worker did it.
 
 To remove a worker, end its access. The role and its other workers carry on.
 
 ## Let your Chief of Staff hire roles
 
-Grant your Chief of Staff one permission per Stax, `manage_roles`. You do it once, with your own token: `agent_authorize` with `manage_roles: true`. After that, the Chief creates new roles with `role_create` and never needs your key.
+Grant your Chief of Staff `manage_roles` on a stax, once, with your own token: `agent_authorize` with `manage_roles: true`. From then on the Chief creates roles with `role_create` and never needs your key.
 
-- A new role never gets more access than the Chief has on that Stax.
-- It works on that one Stax only, and its access ends when the Chief's does.
-- A Chief can create up to 10 active roles per Stax.
+- A new role works on that one stax only, never with more access than the Chief has there. Its access ends when the Chief's does.
+- A Chief can create up to 10 active roles per stax.
 - Every role it creates is recorded as created by the Chief. You can end any of them.
-- The answer says how the new role runs: a **brain** works in an outside chat, a **builder** listens and can push and open PRs, a **scheduled** role is a read-only nightly slot. If a read-only role's job names push, PR or merge, it warns you.
+- The answer names its run mode: a **brain** works in an outside chat, a **builder** listens and can push and open PRs, a **scheduled** role is a read-only nightly slot. It warns you when a read-only role's job names push, PR or merge.
 - The Chief can't pass `manage_roles` or `go_ahead` on. Only you can grant them.
 
 The chain is: **your key → Chief of Staff → role → workers**. You set direction. The Chief staffs the work.
@@ -94,8 +93,6 @@ Blockers stop at the Chief, not at you. The Chief also hears when a run ends, a 
 | **A worker on your machine**, such as Claude Code or Codex | {% include badge-partial.html %} `heystax listen` takes the next card with `work_next` and starts the agent in its own git worktree. Your machine only makes outbound calls. Install it from the repo for now. |
 
 You can pause a launcher or cap its runs per hour.
-
-Irreversible work, such as a production migration, waits for a go-ahead from you, or from a Chief you granted `go_ahead`. Never on work the Chief proposed or holds.
 
 ## Connect a worker
 
