@@ -23,6 +23,6 @@ new_entries:
 
 evidence_for_existing_entries:
   card-references:
-    - "2026-12-02: a production next_actions_list read on the TabStax #project stax returned display_ref (tabstax-project-unassigned-e081c948) and card_url (https://dash.heystax.ai/card/<uuid>) on the card. Vercel project tabstax-webapps has a READY production deployment for 427e054 (webapps#386, /card page and Find a card). Both halves are in production; the /card page was not opened in a browser. Supports partial to live."
+    - "2026-12-02: a production next_actions_list read on one of the owner's stax returned display_ref (board-role-short id) and card_url (https://dash.heystax.ai/card/<uuid>) on the card. Vercel project tabstax-webapps has a READY production deployment for 427e054 (webapps#386, /card page and Find a card). Both halves are in production; the /card page was not opened in a browser. Supports partial to live."
   hosted-pickup:
     - "2026-12-02: tabstax#1527: wait_for_work and work_next no longer offer escalated cards. Server side; not observed from outside."
