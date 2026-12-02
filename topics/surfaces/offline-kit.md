@@ -1,14 +1,14 @@
 ---
-title: Keep your day when HeyStax is down
+title: My offline agent
 parent: Surfaces
 nav_order: 7
 ---
 
-# Keep your day when HeyStax is down
+# My offline agent
 
 {% include badge-partial.html %}
 
-The offline kit puts your day on paper and on disk. Every morning at 06:00 you get a workbook PDF. Every hour your computer keeps a plain markdown copy of every stax.
+My offline agent is HeyStax on paper and on disk. It needs no internet and no model, and it still tells you what to do next. Every morning at 06:00 you get a workbook PDF. Every hour your computer keeps a plain markdown copy of every stax.
 
 ## Why it matters to you
 
