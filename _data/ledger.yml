@@ -486,6 +486,13 @@ capabilities:
     evidence: "Production MCP tools/list on 2026-11-09 includes wait_for_work (paused, capped, retry_after_seconds), launcher_register, launcher_list and launcher_update; tabstax#1071-#1073 are deployed (coordinator, 2026-11-09). Gate D, the end-to-end check, is running; no browser walk yet. tabstax#1339 (merged 2026-11-18) makes wait_for_work poll every 10 s, not 3 s, to cut database load; tabstax#1341 (merged 2026-11-18) holds a waiting card back from listeners until its next_check. Both need a production migration; not observed from outside on 2026-11-19."
     wording: "a worker waits for work and picks it up as soon as it is assigned; you can pause its launcher or cap its runs per hour"
 
+  - id: worker-profile
+    name: "Registered agents: each role with its workers, what each does (activity), the model it runs on, when it last ran, and for a worker on trial its handled runs, runs that needed help and an estimated saving against the brain it replaces"
+    state: partial
+    terms: ['worker_profile_set', 'Registered agents', 'cost_per_run_usd', 'trial window']
+    evidence: "tabstax#1547: tabstax#1548 (migration 20261202120000_worker_profile_chief_workers.sql, 24 pgTAP assertions, MCP tool worker_profile_set, session route /connect/roles) and tabstax-webapps#393 (the Registered agents section on /agents), opened 2026-12-02. Partial until both merge, the release deploys mcp, and the page is seen with production data. Savings are an estimate from a declared cost per run, not a bill."
+    wording: "the Agents page lists every role with the workers that run it, what each one does and the model it runs on, and how a brain on trial is doing"
+
   - id: worker-routing
     name: "Several workers under one role: a worker out of quota hands the card back without a failed try and sleeps until its reset; a quiet or overlong run is stopped; a worker whose run failed steps aside for 30 minutes; a worker that lost its card pushes to a stale branch"
     state: partial
