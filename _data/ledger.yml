@@ -981,3 +981,10 @@ capabilities:
     terms: ['card reference', 'Find a card', 'display_ref', 'card_url', '/card/']
     evidence: "2026-12-01: tabstax#1524 (MCP display_ref + card_url on card results, short id or reference accepted as action_id, CLI 0.6.6 prints Card and Open lines) and webapps#386 (/card/<ref> page, Find a card, ref on each card, linked mentions, Telegram notices carry Card: <ref>). Merged code; no browser walk yet."
     wording: "every card shows a reference like hubduck-sell-hollywoodsign-f77e4852; paste it, or its last 8 characters, into Find a card, or open dash.heystax.ai/card/<reference>"
+
+  - id: stax-hierarchy
+    name: "Stax hierarchy: a stax can sit under another of your stax (portfolio, venture, build, sell, ops ...); stax_get shows the path, children, siblings and what each ancestor hands down; stax_update sets parent and purpose"
+    state: partial
+    terms: ['parent_stax_id', 'stax hierarchy', 'under a venture', 'Group stax under']
+    evidence: "2026-12-03: tabstax#1566 (migration 20261203190000_stax_hierarchy_1277, stax_get.hierarchy, stax_update/stax_create parent_stax_id and purpose). Board UI, work packet routing and rollups not built."
+    wording: "put a stax under a venture with stax_update parent_stax_id and purpose; stax_get shows its path, siblings and what the venture hands down"
