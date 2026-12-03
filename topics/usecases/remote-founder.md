@@ -30,7 +30,26 @@ Niamh keeps one stax per room.
 
 ## After
 
-Niamh walks into each room with one story in her head, not three. The other two are parked in their stax, next action and all.
+{% capture s %}
+{% include anim/plane.html x=20 y=20 w=440 h=110 label="Niamh's afternoon" %}
+{% include anim/node.html x=88 y=85 label="Seed round" sub="14:00" kind="stax" w=126 d=0.2 %}
+{% include anim/node.html x=240 y=85 label="Senior hire" sub="15:30" kind="stax" w=126 d=0.3 %}
+{% include anim/node.html x=392 y=85 label="Q3 roadmap" sub="17:00" kind="stax" w=126 d=0.4 %}
+{% include anim/edge.html x1=88 y1=111 x2=200 y2=174 kind="read" d=0.8 %}
+{% include anim/edge.html x1=240 y1=111 x2=240 y2=174 kind="read" d=1.6 %}
+{% include anim/edge.html x1=392 y1=111 x2=280 y2=174 kind="read" d=2.4 %}
+{% include anim/node.html x=240 y=200 label="Niamh" sub="one room at a time" kind="person" w=160 d=0.6 %}
+{% include anim/edge.html x1=180 y1=214 x2=120 y2=264 kind="write" d=1.2 %}
+{% include anim/node.html x=100 y=290 label="Send the metrics pack" sub="@tomas, via Telegram" kind="action" w=180 d=1.3 %}
+{% include anim/edge.html x1=420 y1=111 x2=400 y2=264 cx=450 cy=190 kind="read" d=2.8 %}
+{% include anim/node.html x=380 y=290 label="Claude" sub="what is open on Q3?" kind="surface" w=160 d=3.0 %}
+{% include anim/trail.html x=20 y=345 when="14:50" who="Niamh" what="/t @tomas send the metrics pack" d=1.4 %}
+{% include anim/trail.html x=20 y=369 when="15:25" who="Niamh" what="closes Seed round, opens Senior hire" d=1.8 %}
+{% include anim/trail.html x=20 y=393 when="16:55" who="Claude" what="answers from Q3 roadmap" agent="true" d=3.2 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 405" label="Niamh opens one stax per room, hands Tomás a card from Telegram, and asks Claude what is open on the roadmap" caption="Three stax, one per room: Seed round at 14:00, Senior hire at 15:30, Q3 roadmap at 17:00. Niamh opens one at a time. After the pitch she types /t @tomas in Telegram and the card lands with his name on it. Before 17:00 Claude answers what is open from the Q3 roadmap stax." svg=s %}
+
+Niamh walks into each room with one story in her head. The other two wait in their stax, next action and all.
 
 **It travels.** The same next actions show in Chrome, in Telegram and in Claude.
 
