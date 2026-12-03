@@ -4,7 +4,7 @@ parent: Getting Started
 nav_order: 2
 ---
 
-[← Back to Help Home](/)
+[← Back to Help Home](../README.md)
 
 # <img src="../icons/tabstax-32.png" alt="HeyStax" width="32" height="32" style="vertical-align: middle; margin-right: 10px;">The HeyStax mental model
 

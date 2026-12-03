@@ -4,7 +4,7 @@ parent: Getting Started
 nav_order: 2
 ---
 
-[← Back to Help Home](/)
+[← Back to Help Home](../README.md)
 
 # What problem HeyStax solves
 

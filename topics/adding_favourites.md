@@ -4,7 +4,7 @@ parent: TabStax (Chrome extension)
 nav_order: 3
 ---
 
-[← Back to Help Home](/)
+[← Back to Help Home](../README.md)
 
 # <img src="../icons/tabstax-32.png" alt="TabStax" width="32" height="32" style="vertical-align: middle; margin-right: 10px;">Pin the stax that matter now
 
