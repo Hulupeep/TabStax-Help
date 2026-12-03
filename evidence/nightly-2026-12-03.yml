@@ -1,0 +1,31 @@
+# Ledger evidence observed by the help nightly on 2026-12-03.
+# Not yet applied to _data/ledger.yml: the nightly still cannot git push to this repo,
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-03, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml, evidence/nightly-2026-12-01.yml,
+# evidence/nightly-2026-12-02.yml.
+
+new_entries:
+  - id: business-readiness
+    proposed_name: "Business readiness: one read of twelve checks (mission, goal, Never rules, team, briefs, skills, brain, wake, routing, money, outreach, moving), each green, amber, red or skipped with one fix; the Chief fixes five of them itself and tells you only what needs you"
+    proposed_state: live
+    proposed_terms: ['setup_status', 'setup_fix', 'business readiness', 'readiness check']
+    evidence: "tabstax#1544 (#1487) merged 2026-12-02 10:27Z. 2026-12-03: setup_status and setup_fix are in the production MCP tool list. The setup_status schema lists checks R1 to R12 with state green, amber, red or skipped, a fixer (chief, you or nobody) and one fix route; setup_fix takes R4, R5, R6, R8 or R9 and logs every call on the stax audit log. Schema only; neither tool was called."
+    proposed_wording: "one read tells you whether a business can move on its own, check by check, with one fix each; your Chief fixes the ones it can and tells you the rest"
+  - id: heystax-up-stax
+    proposed_name: "heystax up --stax connects every waiting role on a stax in one command: one browser sign-in, each role its own folder and listener"
+    proposed_state: partial
+    proposed_terms: ['up --stax', 'connect_bots']
+    evidence: "tabstax#1536 merged 2026-12-02 04:28Z. 2026-12-03: the production stax_get description says roles_needs_you has one connect_bots item whose copy_text is 'heystax update && heystax up --stax <this stax>'. The CLI side runs from the repo: npm latest for heystax-cli is still 0.1.13 tonight. Partial."
+    proposed_wording: "the stax gives you one command that connects every waiting role; the command runs from the repo, not npm yet"
+
+evidence_for_existing_entries:
+  worker-profile:
+    - "2026-12-03: tabstax#1548 merged 2026-12-02 11:39Z and tabstax-webapps#393 merged 11:41Z. worker_profile_set is in the production MCP tool list; Vercel project tabstax-webapps has a READY production deployment for 4ba0f22 (webapps#393, Registered agents). Both halves are in production; the page was not opened with production data. Supports partial to live."
+  goal-target-dates:
+    - "2026-12-03: tabstax#1537 merged 2026-12-02 03:26Z (goals saved without an id get one). The production stax_get description says an open goal with no target whose own words name a future date gets that date as its target, with target_from goal_text, unless the founder chose No date. Supports adding 'a goal that says by <date> gets that date' to the entry's wording."
+  heystax-up-scheduled:  # closest entry; the nightly runs strip itself has no entry yet
+    - "2026-12-03: tabstax#1534 merged 2026-12-02 03:26Z. The production stax_get description says a scheduled role with no launcher yet is a nightly_runs row with set_up false and its heystax up step as the fix. Schema only."
+  offline-kit:
+    - "2026-12-03: tabstax#1545 merged 2026-12-02 11:30Z (CLI 0.7.0). npm latest for heystax-cli is 0.1.13 tonight. Stays partial: runs from the repo only."

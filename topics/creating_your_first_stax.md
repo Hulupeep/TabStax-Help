@@ -6,7 +6,7 @@ nav_order: 1
 
 # Make your first stax
 
-Five minutes, one real piece of work. A stax holds why you are doing it, what done looks like, and the next action.
+Five minutes, one real piece of work. A stax holds why you do it, what done looks like, and the next action.
 
 ## Why it matters to you
 
@@ -32,8 +32,6 @@ Tomorrow, 09:00. You open the stax and the next step is already there. No "where
 Make a second stax for something you share, like a house move. Add the other person to it.
 
 Now you both see the same next actions, each with a name on it. "Can you check if we need to book the surveyor?" stops living in WhatsApp. It is a card with an owner.
-
-Keep the stax's tabs with the [TabStax extension](surfaces/tabstax-extension): one click opens them all.
 
 ## Where to go next
 

@@ -4,7 +4,7 @@ parent: TabStax (Chrome extension)
 nav_order: 1
 ---
 
-[← Back to Help Home](/)
+[← Back to Help Home](../README.md)
 
 # <img src="../icons/tabstax-32.png" alt="TabStax" width="32" height="32" style="vertical-align: middle; margin-right: 10px;">Save your first window as a stax
 
@@ -12,7 +12,7 @@ The first time you click TabStax, it offers to save the tabs in front of you as 
 
 ## Why it matters to you
 
-Those tabs are not random. They are the thing you are doing right now. Save them with a name, close the window, and the work waits for you.
+Those tabs are the thing you are doing right now. Save them with a name, close the window, and the work waits for you.
 
 ## How to do it
 
