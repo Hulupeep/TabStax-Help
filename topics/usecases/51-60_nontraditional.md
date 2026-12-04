@@ -95,7 +95,7 @@ Every time doubt creeps in, the task is simple: **open the Marathon Stax**.
 * The progress
 * The “why”
 
-…all load at once. He’s not restarting the project every time he laces up — he’s continuing a story.
+…all load at once. He’s not restarting the project every time he laces up. He’s continuing a story.
 
 ---
 
@@ -190,7 +190,7 @@ Each Customer Stax contains:
 
 She also keeps a **“Build – Core Product”** Stax for her own engineering work.
 
-She **shares specific Customer Stax with a mentor or friend** who’s helping her validate. That person can see everything about that customer — the thread, the prototype, the notes — and give feedback like “you’re overbuilding” or “this pain looks real”.
+She **shares specific Customer Stax with a mentor or friend** who’s helping her validate. That person can see everything about that customer (the thread, the prototype, the notes) and give feedback like “you’re overbuilding” or “this pain looks real”.
 
 Her metric becomes:
 “How many Customer Stax have moved from ‘exploring’ to ‘paid’?”
@@ -213,7 +213,7 @@ His world:
 
 ### Without HeyStax
 
-Every new issue — a fall, a new prescription, a letter about benefits — sends him back into the mess. He hunts for which login goes where, which doctor said what, and how that aligns with the legal stuff. Siblings ask questions he can’t quickly answer without repeating a 20-minute search.
+Every new issue (a fall, a new prescription, a letter about benefits) sends him back into the mess. He hunts for which login goes where, which doctor said what, and how that aligns with the legal stuff. Siblings ask questions he can’t quickly answer without repeating a 20-minute search.
 
 ### With HeyStax
 
@@ -462,7 +462,7 @@ They **share the Side Hustle Stax with a friend or mentor**, and maybe **share a
 When they say, “I’m doing uni work now,” they open Uni Stax and close the others.
 When they say, “I’m doing client work now,” they open Side Hustle Stax and stand in that frame.
 
-The work doesn’t get easier — but **switching between selves** gets intentionally controlled instead of chaotic.
+The work doesn’t get easier, but **switching between selves** gets intentionally controlled instead of chaotic.
 
 ---
 
