@@ -46,7 +46,7 @@ For quick capture without Claude, the [hey CLI](hey-cli) writes to the same stax
 | You see | Do this |
 |---|---|
 | "needs authentication" or `TOKEN_INVALID` | `claude mcp remove heystax`, then add it again with a fresh token |
-| `PLAN_REQUIRED` | Move to Pro or Trial at [dash.heystax.ai](https://dash.heystax.ai) |
+| `PLAN_REQUIRED` | Start Pro or a trial at [dash.heystax.ai/billing](https://dash.heystax.ai/billing), then connect again |
 | HeyStax is not in `/mcp` | Run the `claude mcp add` command again |
 
 To disconnect: `claude mcp remove heystax`.

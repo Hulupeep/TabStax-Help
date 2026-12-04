@@ -93,6 +93,6 @@ A worker such as Codex or Claude Code runs under its own name. It claims a next 
 
 ## Plans
 
-MCP needs a Pro or Trial plan. You can upgrade to Pro from the dashboard.
+MCP needs a Pro or Trial plan. Start one at [dash.heystax.ai/billing](https://dash.heystax.ai/billing).
 
 Now you can open any stax cold and know the next move in seconds.
