@@ -1,0 +1,14 @@
+# Ledger evidence observed by the help nightly on 2026-12-04.
+# Not yet applied to _data/ledger.yml: the nightly still cannot git push to this repo,
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-04, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-03.yml.
+
+evidence_for_existing_entries:
+  stax-hierarchy:
+    - "2026-12-04: tabstax#1566 merged 2026-12-03 20:35Z, tabstax#1570 (audit log accepts hierarchy changes) merged 20:55Z. The production stax_update and stax_create schemas take parent_stax_id (owner only, refused for itself, a cycle, another owner's stax or more than 6 levels) and purpose (portfolio, venture, build, sell, fulfilment, ops, client, mission, other). Schema only; neither tool was called. Stays partial: board nesting, work packet routing, rollups and CLI parity are not built (tabstax#1566 'Not in this slice')."
+  run-spend:
+    - "2026-12-04: tabstax#1561 merged 2026-12-03 13:12Z (runs, sends and verified cards record worker, run and served model). The production run_end schema now also takes served_model (the model string the endpoint returned) and endpoint (host only). Schema only. Suggest adding 'and which model actually served it' to the wording once a run is seen."
+  offline-kit:
+    - "2026-12-04: npm latest for heystax-cli is still 0.1.13 (modified 2026-03-14). Stays partial."

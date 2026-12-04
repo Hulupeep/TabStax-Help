@@ -26,13 +26,12 @@ Your context sits in your account, not inside one app or one laptop.
 
 ## Get started
 
-1. Sign in at [dash.heystax.ai](https://dash.heystax.ai).
-2. Create a stax, or open one someone shared with you.
-3. Sign in to the TabStax extension with the same account.
-4. Connect your AI app or the CLI when you want them.
+1. Sign in at [dash.heystax.ai](https://dash.heystax.ai) and create a stax.
+2. Sign in to the TabStax extension with the same account.
+3. Add your AI app, the CLI or Telegram when you want them.
 
 ## Plans
 
-MCP needs a Pro or Trial plan. Upgrade to Pro from the dashboard.
+MCP needs a Pro or Trial plan. Start one at [dash.heystax.ai/billing](https://dash.heystax.ai/billing).
 
 Now you can start a piece of work in one place and pick it up in any other.
