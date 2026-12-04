@@ -126,7 +126,7 @@ You’re not “figuring out what to do”. You’re simply **continuing**.
 If you collaborate (editor, dev, designer):
 
 * You **share the relevant Stax** with them.
-* They step into the same world you operate in — not a random link bundle.
+* They step into the same world you operate in, not a random link bundle.
 
 **Outcome:** Each context is a saveable, reloadable “brain state”. Hyperfocus becomes a weapon, not a liability.
 
@@ -313,13 +313,13 @@ When you switch clients, you:
 
 * Close one Stax.
 * Open the other.
-* Your brain doesn’t have to drag context across — it’s already there.
+* Your brain doesn’t have to drag context across: it’s already there.
 
 You can **share individual client Stax with freelancers or staff**:
 
 * They see the live tools, not just some vague brief.
 
-**Outcome:** Running the business feels like opening “Ops Mode” and “Client Mode” on demand — not juggling spaghetti.
+**Outcome:** Running the business feels like opening “Ops Mode” and “Client Mode” on demand, not juggling spaghetti.
 
 ---
 
@@ -363,7 +363,7 @@ Between meetings:
 
 * You close that Stax.
 * Open **“Cost Optimisation”**.
-* New dashboards, new notes, new context — instantly.
+* New dashboards, new notes, new context, instantly.
 
 You **share each Stax with the project team**:
 
@@ -404,7 +404,7 @@ You hit **Open Stax → “P1 – Web Latency / Errors”** and you’re in the 
 You **share that Stax in the incident channel**:
 
 * On-call devs and managers click the same link.
-* Everyone instantly sees the same dashboards and runbook instructions — no “please share link?” spam.
+* Everyone instantly sees the same dashboards and runbook instructions, with no “please share link?” spam.
 
 **Outcome:** Context switching from “regular work” to “incident mode” is a single action, not an adrenaline-fuelled scavenger hunt.
 
@@ -448,7 +448,7 @@ You **share that Stax link** with:
 
 Each stakeholder opens one link and gets the same operational picture.
 
-**Outcome:** You’re not just sending links — you’re distributing a ready-made **command environment**.
+**Outcome:** You’re not just sending links: you’re distributing a ready-made **command environment**.
 
 ---
 
@@ -494,5 +494,3 @@ Then you **share the Stax with your accountant**:
 **Outcome:** Tax prep becomes a guided workflow with a shared cockpit, not miscellaneous chaos across email and downloads.
 
 ---
-
-
