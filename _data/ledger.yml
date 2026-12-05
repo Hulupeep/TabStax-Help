@@ -988,3 +988,10 @@ capabilities:
     terms: ['parent_stax_id', 'stax hierarchy', 'under a venture', 'Group stax under']
     evidence: "2026-12-03: tabstax#1566 (migration 20261203190000_stax_hierarchy_1277, stax_get.hierarchy, stax_update/stax_create parent_stax_id and purpose). Board UI, work packet routing and rollups not built."
     wording: "put a stax under a venture with stax_update parent_stax_id and purpose; stax_get shows its path, siblings and what the venture hands down"
+
+  - id: owner-assign-roles
+    name: "Your own key assigns a card to a role: next_actions_assign and next_actions_add assign_to work with the owner's token on stax you own; a card another role holds is released first"
+    state: live
+    terms: ['owner_action_assign', 'your (own )?key (can )?assigns?', 'assign_to with your (own )?key']
+    evidence: "2026-12-05: tabstax#1601 merged (fbf0667), release run 47563555248 plan/apply/proof green. 20:10 UTC: next_actions_add with the owner PAT and assign_to @hubduck-bd-trainee created card b12fd2cb answered assigned."
+    wording: "your own key assigns a card to any role on a stax you own"
