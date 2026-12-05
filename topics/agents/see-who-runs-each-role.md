@@ -14,9 +14,7 @@ One role can have several brains behind it. The Agents page lists every role you
 
 It is Tuesday, 09:40. Your Grok bill hit its weekly cap overnight. You moved the Chief's push wake to Hermes on the Minisforum, a local model that costs nothing per run.
 
-Now you open one page and see it. @chief-of-staff, two workers. Grok Bot talks to you and runs the 4-hour pass. Hermes runs the push wake on gpt-oss:20b. Under Hermes: 14 wakes handled, 1 that needed help, about $5.88 saved so far.
-
-You did not ask either bot. HeyStax counted the runs itself.
+Now one page shows it. @chief-of-staff, two workers. Grok Bot talks to you and runs the 4-hour pass. Hermes runs the push wake on gpt-oss:20b: 14 wakes handled, 1 that needed help, about $5.88 saved so far. HeyStax counted the runs itself.
 
 ## How to do it
 
@@ -35,6 +33,12 @@ You did not ask either bot. HeyStax counted the runs itself.
 | Est. saved | Handled runs times the other worker's cost per run, minus what the trial worker reported it cost |
 
 The saving is an estimate from the cost per run you or the Chief declared. It is not your bill. Check the bill itself before you cut a plan.
+
+## On a stax page
+
+Each role on the stax's **Agent access** card has a **Workers** strip. Each worker shows its model, its machine, when it was last active and **Now:** the card it holds.
+
+To drop one brain and keep the role, press **Revoke worker** on that worker and confirm. The role, its key and its other workers stay. Cards the worker held go back to the role for a sibling to pick up.
 
 ## Who can change a worker's line
 

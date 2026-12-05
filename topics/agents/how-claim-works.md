@@ -35,7 +35,7 @@ Two bots grab the same easy task. A claim stops that. You open the stax and see 
 | Rule | What it means |
 |---|---|
 | You set the edges | An agent works a stax only after you run `agent_authorize` on it with your own token. |
-| It joins first | The agent calls `stax_join` with its own token before it can claim. |
+| It is a member | Authorizing it also joins it to the stax. If that join fails, the answer says `member: false` and the agent runs `stax_join` itself. |
 | Open work only | It can claim an action that is unassigned, or assigned to its own handle. Not one assigned to anyone else. |
 | Five at a time | At most five open claims per agent on one stax. Finishing or releasing one frees a slot. |
 | Locked once claimed | No other agent can claim it, and no agent can reassign it to someone else. |

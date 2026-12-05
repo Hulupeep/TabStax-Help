@@ -14,13 +14,13 @@ My offline agent is HeyStax on paper and on disk. It needs no internet and no mo
 
 The internet drops. The models are down. The dash will not load. Your routine was built around one screen, and now it is gone.
 
-For a brain that runs on routine, that is not a lost morning. It can be a lost month. Move the salt cellar and the whole kitchen stops.
+For a brain that runs on routine, that is not a lost morning. It can be a lost month.
 
 The kit keeps the shape of your day outside the system that broke. Your context is yours, so it should still be there when the system is not.
 
 ## How to do it
 
-1. **Build the command once.** It is not on npm yet: in the HeyStax repo, `cd cli && npm i && npm run build && npm link`. Check `heystax --version` shows 0.7.0 or later.
+1. **Build the command once.** It is not on npm yet: in the HeyStax repo, `cd cli && npm i && npm run build && npm link`. Check `heystax --version` shows 0.7.2 or later.
 2. **Save your key.** Run `heystax offline key` and paste your own HeyStax key (it starts `tabstax_`). It is saved for you only, and never printed.
 3. **Make the first copy.** Run `heystax offline workbook`. It writes `~/HeyStax-offline`.
 4. **Print the restart card.** It is `~/HeyStax-offline/pdf/restart-card.pdf`. Print it once. Keep it where you start your day.
@@ -56,13 +56,14 @@ One page for the morning the system goes quiet. Every step is something your han
 2. Write the title "Today's plan". Copy the mission line under it.
 3. List 3 items, each starting with a verb: "Email Tom the mileage sheet." Not "taxes".
 4. Draw a box in front of each. Set a timer for 50 minutes. Do item 1 only.
-5. Write one log line per thing done. Type the log in when HeyStax is back.
+5. Write one log line per thing done, on paper or in `OutageLog.md`.
 
 It also asks the five "where was I?" questions. If the routine is gone for weeks, do only the notebook, the title, 3 verbs and one timer, three days in a row. Then add one thing back.
 
 ## Good to know
 
-- The kit only reads. Nothing you write in the markdown folder goes back to HeyStax. Write in the log, and type it in later.
+- The kit only reads. Nothing you write in the markdown folder goes back to HeyStax.
+- Write what you did during an outage in `OutageLog.md` in that folder. Refreshes never touch it. Type it in when HeyStax is back.
 - A failed refresh never wipes the copy. `LAST-SYNC.md` says when the last good one was.
 - If HeyStax cannot be reached at 06:00, the workbook is made from the last good copy, and its file name says so.
 
