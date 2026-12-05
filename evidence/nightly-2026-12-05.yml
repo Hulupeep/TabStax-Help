@@ -1,0 +1,20 @@
+# Ledger evidence observed by the help nightly on 2026-12-05.
+# Not yet applied to _data/ledger.yml: the nightly still cannot git push to this repo,
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-05, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-04.yml.
+
+evidence_for_existing_entries:
+  worker-profile:
+    - "2026-12-05: tabstax-webapps#397 (Workers strip on each role of the Agent access card, Revoke worker, Workers line on the role column) merged 2026-12-04 13:59Z; Vercel production deployment for 151cc9b is READY. tabstax#1577 (machine, Now card, POST /connect/worker-revoke) merged 2026-12-04 14:11Z; its mcp deploy by release.yml was not observed from outside tonight. Stays partial."
+  mcp-signin-connect:
+    - "2026-12-05: tabstax-webapps#396 (worker picker: one row per role, search, '@role works on' stax field, archived stax hidden) merged 2026-12-04 13:00Z; Vercel production deployment for f36f6a1 is READY. Not walked in a browser."
+  agent-claim-rules:
+    - "2026-12-05: tabstax#1571 merged 2026-12-04 13:03Z. The production agent_authorize description now says the agent also becomes a member of the stax (member: true), so the owner can assign it cards without waiting for its own stax_join. Schema text only; not called."
+  chief-role-create:
+    - "2026-12-05: tabstax#1571. The production role_create schema takes optional mission (max 500) and instructions (max 4000), written as the role's first brief; the answer says brief_saved. Schema only; not called."
+  offline-kit:
+    - "2026-12-05: tabstax#1573 (CLI 0.7.2) merged 2026-12-04 13:17Z: outage notes go in OutageLog.md, which sync creates once and never rewrites. npm latest for heystax-cli is still 0.1.13 tonight, so it runs from the repo. Stays partial."
+  cli-listen:
+    - "2026-12-05: tabstax#1564 (CLI 0.7.1, older listener units get HeyStax MCP steps at run time) and tabstax#1576 (CLI 0.7.3, build listeners may run Remotion render, ffmpeg, ffprobe, sha256sum) merged 2026-12-04. npm latest still 0.1.13. No page change."
