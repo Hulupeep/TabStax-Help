@@ -40,8 +40,8 @@ A bot on your personal key writes as you. Ask any HeyStax client to call `owner_
 
 ## How it works today
 
-1. **You:** with your own token, call `agent_register` to create the role, then `agent_authorize` it on your stax (`read`, `work` or `full`).
-2. **The role:** with its role token, calls `stax_join` and says what it is accountable for.
+1. **You:** with your own token, call `agent_register` to create the role, then `agent_authorize` it on your stax (`read`, `work` or `full`). That also makes it a member of the stax, so you can assign it cards at once.
+2. **The role:** with its role token, calls `stax_join` to say what it is accountable for.
 3. **Each worker:** the role calls `worker_register` once per machine. That machine gets its own worker token.
 4. **The worker:** starts a run, claims a Next Action and reports on it. If the machine dies, the claim is freed when its heartbeats stop.
 5. **You:** see every claim and report under the role's `@handle`, along with which worker did it.
@@ -54,6 +54,7 @@ Grant your Chief of Staff `manage_roles` on a stax, once, with your own token: `
 
 - A new role works on that one stax only, never with more access than the Chief has there. Its access ends when the Chief's does.
 - A Chief can create up to 10 active roles per stax.
+- Pass a `mission` and `instructions` and the new role starts with its first brief. The answer says `brief_saved` if it was.
 - Every role it creates is recorded as created by the Chief. You can end any of them.
 - The answer names its run mode: a **brain** works in an outside chat, a **builder** listens and can push and open PRs, a **scheduled** role is a read-only nightly slot. It warns you when a read-only role's job names push, PR or merge.
 - The Chief can't pass `manage_roles` or `go_ahead` on. Only you can grant them.
