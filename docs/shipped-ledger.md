@@ -15,7 +15,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | State | Meaning | Count |
 |---|---|---|
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
-| `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 72 |
+| `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 73 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 27 |
 | `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 26 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
@@ -103,6 +103,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Launch review: one card per page or feature a role shipped, with its brief, links, ads and blog verdicts, and the send list; the owner can pause and resume | open Launches from the goal board or the CRM header, or a campaign's Launch review link, to see each launch, its brief and its send list; pause or resume sends there | 2026-11-24: tabstax#1366 merged 13:06 UTC; release run 45400101532 applied 20261124140000 and deployed mcp (proof step green); prod has launch_review_tx and crm_campaign_launch_set_tx. webapps#359 merged 13:17 UTC (/launches). 2026-11-26: webapps#361 (Launches link in the CRM header, Launch review link on each campaign card) has a READY Vercel production deployment for 4bc4982. No browser walk yet. |
 | Launch approval: the owner sets off, approve every new launch, or approve the first N per stax; a send for a launch that waits is refused until the owner approves its copy, page and feature link | set Launch approval per stax; a new launch waits with Needs your approval until you approve its email, landing page and feature link, and a change sends it back to you | 2026-11-25: tabstax#1395 + #1400 (migration 20261125110000_launch_approval_1394) and webapps#363 (/launches and CRM Campaigns setting, Approve button). Release run 45596856829 applied 20261125110000; prod has crm_launch_approval_settings, the LAUNCH_NOT_APPROVED refusal code and the reserve wrapper. webapps#363 merged 2026-11-25, Vercel deploy success; /api/launches/approval answers 401 signed out. No browser walk yet. |
 | CRM campaigns dashboard: every campaign on a stax with its links, counts, why unsent prospects are unsent, and what is stopping it, most blocking first (crm_campaigns_dashboard) | ask for the campaigns dashboard to see each campaign, its counts and what is stopping it, with the fix | tabstax#1372 merged 2026-11-24 15:03Z. 2026-11-25: crm_campaigns_dashboard is in the production MCP tool list seen through a connected HeyStax client (links, page, window, counts, not_sent_by_reason, sendable_now, refused_last_24h, holds, stopping gates with a fix each, state stopped, partly_stopped, clear or done; read only; needs records_read). Schema only; not called. |
+| Your own key assigns a card to a role: next_actions_assign and next_actions_add assign_to work with the owner's token on stax you own; a card another role holds is released first | your own key assigns a card to any role on a stax you own | 2026-12-05: tabstax#1601 merged (fbf0667), release run 47563555248 plan/apply/proof green. 20:10 UTC: next_actions_add with the owner PAT and assign_to @hubduck-bd-trainee created card b12fd2cb answered assigned. |
 
 ## Unverified
 
@@ -289,3 +290,4 @@ Tick each one after seeing it work in the product, then move its row to `shipped
 - [ ] Launch review: one card per page or feature a role shipped, with its brief, links, ads and blog verdicts, and the send list; the owner can pause and resume
 - [ ] Launch approval: the owner sets off, approve every new launch, or approve the first N per stax; a send for a launch that waits is refused until the owner approves its copy, page and feature link
 - [ ] CRM campaigns dashboard: every campaign on a stax with its links, counts, why unsent prospects are unsent, and what is stopping it, most blocking first (crm_campaigns_dashboard)
+- [ ] Your own key assigns a card to a role: next_actions_assign and next_actions_add assign_to work with the owner's token on stax you own; a card another role holds is released first
