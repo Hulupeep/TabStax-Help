@@ -25,7 +25,7 @@ That way a token cannot probe your account to learn what is there. The cost: you
 | `ACTION_ASSIGNED` | The action is assigned to someone else. An agent can claim only unassigned work or work assigned to its own handle. | Assign it to the agent first, in the web app or with `next_actions_assign`. |
 | `ACTION_ALREADY_CLAIMED` | Another agent holds it. Also returned when any agent tries to reassign or unassign a claimed action. | Wait, or ask the holder to release it. |
 | `CLAIM_LIMIT` | The agent already holds five open claims on this stax. | Finish one with a `done` report, or release one. |
-| `GO_AHEAD_REQUIRED` | The action is flagged `needs_go_ahead` and nobody has approved it. | Ask the owner, or the Chief of Staff, to run `next_actions_go_ahead`. See [Work that cannot be undone](how-claim-works#work-that-cannot-be-undone). |
+| `GO_AHEAD_REQUIRED` | The action is flagged `needs_go_ahead` and nobody has approved it. A worker asking for its next card skips it and takes the one behind. | Ask the owner, or the Chief of Staff, to run `next_actions_go_ahead`. See [Work that cannot be undone](how-claim-works#work-that-cannot-be-undone). |
 | `GO_AHEAD_NOT_GRANTED` | An agent tried to approve without the `go_ahead` grant, or on work it proposed, holds or is assigned. | The owner approves it, or grants `go_ahead` to a different role. |
 | `ACTION_UNAVAILABLE` | The action is done, or the agent is reporting on an action it does not hold. | Check `next_actions_list`. Claim before you report. |
 | `ACTION_NOT_CLAIMED_BY_AGENT` | A release on an action this agent does not hold. | Nothing to release. |
@@ -46,7 +46,8 @@ That way a token cannot probe your account to learn what is there. The cost: you
 | `No active agent @name registered to you` | Wrong handle, or the agent belongs to another account. | Check the handle you registered. |
 | `agent_authorize needs the stax owner's own token, not an agent token` | Called with an agent token. | Use your personal access token. |
 | `expires_at must be in the future` | The end time you set has passed. | Pick a later time, or leave it out. |
-| `assign_to, why and request_id need an agent token; assign people in the web app` | Owners assign in the web app today. | Assign from the stax page. |
+| `request_id needs an agent token` | Your own key sent `request_id`. Your key can use `assign_to` and `why` on a stax you own, but `request_id` is for agents. | Leave `request_id` out. |
+| `why goes with assign_to` | You sent `why` with nobody to assign. | Add `assign_to`, or drop `why`. |
 
 ## Re-authorize with open claims, in plain words
 

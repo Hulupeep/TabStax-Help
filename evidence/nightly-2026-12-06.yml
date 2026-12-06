@@ -1,0 +1,28 @@
+# Ledger evidence observed by the help nightly on 2026-12-06.
+# Not yet applied to _data/ledger.yml: the nightly still cannot git push to this repo,
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-06, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-05.yml.
+
+evidence_for_existing_entries:
+  goal-plan:
+    - "2026-12-06: meets its own flip rule. The production MCP tool list on the owner connector shows plan_set, plan_check and plan_apply; the plan_apply description says it saves the check on the plan for the dashboard plan view (tabstax#1598, merged 2026-12-05 18:23Z). tabstax-webapps#399 (plan view at /plans) merged 2026-12-05 16:55Z; Vercel production deployment for 59f8515 is READY. Suggested state: live. Not walked in a browser."
+  job-sized-tools:
+    - "2026-12-06: tabstax#1596 merged 2026-12-05 16:09Z: a worker key's job list now has 14 tools, adding skill_get and skills_list. Suggested wording: 'a worker's key lists the tools its job needs (14 for a builder)'. tabstax#1593 merged 2026-12-05 14:17Z: a role key with no worker lists about 20 core tools plus tools_find and tool_run; profile=full keeps the old list. Seen tonight: the role-key connector in this session exposes exactly that lean list with tools_find and tool_run."
+  skill-kinds-house:
+    - "2026-12-06: tabstax#1582 merged 2026-12-05 10:18Z: work_next defaults to skills: catalogue (house skills in full, other skills by name with their skill_get line); agent_whoami's brain prompt lists the role's skills. The production skill_get schema takes reference and references (#1352). Stays live."
+  owner-assign-roles:
+    - "2026-12-06: the production next_actions_assign description says the stax owner's own token may assign any card on a stax it owns, and next_actions_add says the owner's own token may assign_to. Matches the entry. Error texts from code: 'request_id needs an agent token', 'why goes with assign_to'."
+  cli-listen:
+    - "2026-12-06: tabstax#1594 merged 2026-12-05 15:22Z: work_next skips a card that refuses a claim (for example GO_AHEAD_REQUIRED) and takes the next one. tabstax#1603 (CLI 0.8.2, a listener keeps checking in while it waits out a quota stop) merged 2026-12-05 22:25Z. npm latest for heystax-cli is still 0.1.13 tonight. Stays partial."
+
+proposed_new_entries:
+  skill-bank:
+    name: "skill_bank: per role, skills never reported as used, behind the latest version, or fitting but not given, each with a skill_attach fix"
+    state: live
+    evidence: "2026-12-06: tabstax#1582 merged 2026-12-05 10:18Z; skill_bank is in the production MCP tool list on the owner connector with that description. Not called."
+  plans-page:
+    name: "dash.heystax.ai/plans: per goal, the verdict, the five-stage engine with the narrowest stage, what changes the answer and who moves it, and when it was last checked"
+    state: live
+    evidence: "2026-12-06: tabstax-webapps#399 merged 2026-12-05 16:55Z; Vercel production deployment for 59f8515 READY. Not walked in a browser."
