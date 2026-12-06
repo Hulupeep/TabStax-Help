@@ -14,12 +14,12 @@ Colm sets "€20k a month by 30 January" for Hubduck. Nobody nags him in Februar
 
 ## How to do it
 
-1. **Write the plan.** Ask your AI app to run `plan_set` on the stax: the target (amount, currency, date), and one or more routes. A route is a set of campaigns, a price per organisation, and how many organisations one yes brings.
+1. **Write the plan.** Ask your AI app to run `plan_set` on the stax: the target (amount, currency, date) and one or more routes. A route is a set of campaigns, a price per organisation, and how many organisations one yes brings.
 2. **Say what you expect.** Give a reply, demo and close rate for any stage with no data yet. HeyStax marks them as assumed and swaps in the real rate once there is enough volume.
-3. **Check it.** `plan_check` shows each stage of the engine (find, reach, talk, match, close): what it needs per day, what it does, and the stage that holds the goal back.
-4. **Read the verdict.** Green is on track. Amber is possible, not at this pace. Red is not reachable this way. Every verdict comes with one sentence that says why.
-5. **Turn it into work.** `plan_apply` opens a card for each of the top moves, one per move, for your lead role. Moves only you can make (price, more mailboxes, the date) come to you as a decision with a recommendation.
-6. **Let it run nightly.** Your lead role checks the plan each night, works the narrowest stage, and writes a new revision when a route changes.
+3. **Check it.** `plan_check` walks the engine (find, reach, talk, match, close): what each stage needs per day, what it does, and the stage that holds the goal back.
+4. **Turn it into work.** `plan_apply` opens one card per top move for your lead role. Moves only you can make (price, more mailboxes, the date) come to you as a decision with a recommendation.
+5. **Let it run nightly.** Your lead role checks the plan each night and works the narrowest stage.
+6. **Look at it.** Open [dash.heystax.ai/plans](https://dash.heystax.ai/plans). Every goal, its verdict and what changes the answer, on one page.
 
 {% capture s %}
 {% include anim/node.html x=90 y=40 label="Goal" sub="€20k a month" kind="record" w=140 d=0.2 %}
@@ -30,10 +30,21 @@ Colm sets "€20k a month by 30 January" for Hubduck. Nobody nags him in Februar
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 420 190" label="A goal becomes a plan with a daily number, and the plan becomes a card for the lead role" caption="The goal is €20k a month. Worked backwards, the plan needs 3,300 sends a day. The card goes to @hubduck-marketing: open a route where one yes brings many schools." svg=s %}
 
+## What the plans page shows
+
+| Part | What you see |
+|---|---|
+| **Verdict** | On track, Possible not at this pace, Not reachable this way, or Not enough data, with one sentence on why |
+| **The numbers** | Sent, replies, matched, paying, MRR and days left. MRR says not connected, never 0 |
+| **The engine** | Each stage's have and needs, with the narrowest one marked |
+| **What changes the answer** | Each move, who makes it (your lead role or you) and its card |
+| **Proof** | Which role checked it and when. A check over 26 hours old says nobody re-planned |
+
+One button leads: **Decide on the card**, for the first call only you can make. A revenue stax with no plan shows **Ask @chief-of-staff to write the plan**.
+
 ## What it will not do
 
 - It never invents a rate. With no data and no assumption, it says unknown and asks for one.
-- It never shows money as zero when Stripe is not connected. It says not connected.
 - It never adds work to a stage that is not the bottleneck.
 
 Now you can see, on day one, whether a goal can be reached, and what your roles are doing tonight to reach it.

@@ -46,5 +46,6 @@ In the folder the Chief works from, run `heystax connect` and paste the Chief's 
 | `TOKEN_INVALID` on the Chief connector | The key was replaced. Paste the new one into the secret |
 | `Stax not found` | The Chief has no grant on that stax. See [Let it work on your stax](stax-access.html) |
 | No new tools | Remove and re-add the connector so it reads the tool list again |
+| The bot says a HeyStax tool is missing | A role's key lists about 20 core tools. The bot finds the rest with `tools_find` and calls them with `tool_run`. Add `?profile=full` to the address to list them all |
 
 Now you can change bots without changing who your Chief is.

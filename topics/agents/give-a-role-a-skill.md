@@ -12,21 +12,20 @@ A **skill** is what to do, step by step, and why. It lives in your HeyStax accou
 
 It is Tuesday. Bob's builder bot ships a fix, then trips on the same release step it tripped on last week. You explain it again. Then the bot is swapped for a cheaper one, and you explain it a third time.
 
-Write it once as a skill and every brain on that role reads the same steps. Claude, Codex, Grok Bot or Hermes. Nothing to paste.
+Write it once as a skill and every brain on that role gets the same steps: Claude, Codex, Grok Bot or Hermes.
 
 ## How the two fit
 
 - **Your stax says what.** The role's job, its goal, its Never rules, and the record of what got done.
-- **The skill says how.** The method the brain loads on every card, or ignores when the brief says otherwise.
-- **No cage.** A skill is plain text in your account. Any brain on the role gets it on its card. Swap the brain and the skill stays.
+- **The skill says how.** Plain text in your account. Swap the brain and the skill stays.
 
 ## How to do it
 
 1. **Do the job once with your bot.** Correct it like a new hire until the result is right.
 2. **Write down what worked.** Ask the bot: "Turn what we just did into a skill." Keep the method, drop the figures.
 3. **Save it on [dash.heystax.ai/skills](https://dash.heystax.ai/skills).** Press **New skill**, paste it, pick the kind. [Which kind of skill?](four-kinds-of-skill)
-4. **Press Give to a role.** Its next card carries the skill's text. Nothing to paste into a brief.
-5. **Check it now and then.** Each skill shows when it was last used. If a role does better without it, shrink it.
+4. **Press Give to a role.** Its next card lists the skill by name. The brain loads the steps with `skill_get` when the task needs them. A chat brain gets the same list in its brain prompt.
+5. **Check it now and then.** Ask your AI app to run `skill_bank`. Per role, it shows skills never reported as used, skills behind the latest version, and library skills that fit but were never given.
 
 {% capture s %}
 {% include anim/node.html x=120 y=40 label="Role brief" sub="job + Never" kind="record" w=150 d=0.2 %}
@@ -41,7 +40,7 @@ Write it once as a skill and every brain on that role reads the same steps. Clau
 
 ## Role packs carry skills
 
-When you hire a role from a pack, its skills come with it. Library skills are copied into your account and given to the new role, so its first card already has them.
+Hire a role from a pack and its skills come too. Library skills are copied into your account and given to the role, so its first card lists them.
 
 Now you can teach a role once, swap its brain, and keep the know-how. The job and the proof stay on your stax.
 
