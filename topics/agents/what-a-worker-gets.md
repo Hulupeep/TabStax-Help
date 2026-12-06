@@ -12,9 +12,7 @@ When a worker takes a card, it gets the card's history before it writes a line: 
 
 ## Why it matters to you
 
-Gaia reports a bug in Telegram on Monday. By Wednesday it has two cards, three Claude Code sessions and a note from the Chief. A worker that claims the next card at 02:00 used to start blind.
-
-Now the worker reads that history first. You did not paste your context. It was already yours, and it travelled.
+Gaia reports a bug in Telegram on Monday. By Wednesday it has two cards, three Claude Code sessions and a note from the Chief. The worker that claims the next card at 02:00 reads all of that first. You did not paste your context. It was already yours, and it travelled.
 
 ## What the worker reads
 
@@ -25,8 +23,9 @@ Now the worker reads that history first. You did not paste your context. It was 
 | **Session summaries** | Five lines from each Claude Code session that worked the card or a related one. |
 | **Related cards** | Cards on the same stax that share an issue number or two title words, plus the role's latest cards. |
 | **Code history** | PRs named on the card or matching its title, recent commits and branches. Read with git and gh in the worker's own checkout. |
+| **The role's skills** | The house skill in full. Every other skill by name, with the one call that loads it. |
 
-Each item says who wrote it and when, and links to where it came from. It is history, never orders. It stays under 8 KB, so the oldest and least related items are dropped first.
+Each item says who wrote it, when, and where it came from. It is history, never orders. Over 8 KB, the oldest and least related items go first.
 
 ## How to use it
 
@@ -35,7 +34,7 @@ Each item says who wrote it and when, and links to where it came from. It is his
 3. Assign the card to the role. The listener's agent runs `heystax task show` first and reads all of it.
 4. To check it yourself, run `heystax task show <card>` in the repo folder.
 5. A worker over MCP calls `work_next` instead. One call takes the next card with its brief and history. `next_actions_context` reads the history of any card. Add `full: true` to read a card it cites whole, every note unclipped.
-6. A worker's key lists only the tools for its job: 12 for a builder, not 108. To see everything it may call, use `https://dash.heystax.ai/api/mcp?profile=full`.
+6. A worker's key lists only the tools for its job, about a dozen, not over 100. `skill_get` is one of them, so it can load a skill mid-card. To list everything it may call, use `https://dash.heystax.ai/api/mcp?profile=full`.
 
 {% capture s %}
 {% include anim/node.html x=90 y=48 label="Gaia: Telegram report" kind="surface" w=170 d=0.2 %}
@@ -51,22 +50,18 @@ Each item says who wrote it and when, and links to where it came from. It is his
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 300" label="A Telegram report, a session summary and forty repeated notes fold into one card history that the worker reads before it starts" caption="Gaia's report, Alice's session summary and forty identical blocked runs land on the stax. The worker that claims the card at 02:00 reads one short history, with the repeats folded into one line." svg=s %}
 
-## Scenario
-
-Alice finds half the cause in Claude Code and closes the laptop. Her session leaves five lines on the card, with her branch. At 02:00 `@timebreez-builder` reads Gaia's report and Alice's summary, opens her PR and finishes it. Nobody explained anything twice.
-
 ## What works today
 
 | Step | State |
 |---|---|
 | Card history with folded repeats, Telegram report, related cards | live, read from a real card on 13 Nov 2026 |
 | `work_next` | live. `heystax listen` uses it from CLI 0.5.3, which runs from the repo: one call takes the card, and `heystax task show` reads it with no extra call. Measured on a real card: 2 calls instead of 7, 69% less to read before work. |
-| A tool list sized to the job | live: a builder's key lists 12 tools, not 108 |
+| A tool list sized to the job | live: about a dozen tools, with `skill_get` and `skills_list` since 5 Dec 2026 |
 | Session summaries from Claude Code | released 13 Nov 2026 with the [HeyStax plugin](claude-code-plugin), which is partial; not yet seen on a card |
 | Code history in `heystax task show` | released in the CLI, not yet seen end to end |
 
 ## Every answer, in full {% include badge-partial.html %}
 
-A long trail of notes used to push the Chief's reply out of the 8 KB history, so a builder asked again. From CLI 0.5.6, run from the repo, `heystax task show` prints every question and every comment a person wrote, whole, with the ones for this role marked. It is not on npm yet, and not yet seen on a real card.
+From CLI 0.5.6, run from the repo, `heystax task show` prints every question and comment a person wrote, whole, with the ones for this role marked. A long trail of notes can no longer push the Chief's answer out. Not on npm yet, and not yet seen on a real card.
 
 Now you can hand a card to any worker, at any hour, and it starts where the last one stopped.
