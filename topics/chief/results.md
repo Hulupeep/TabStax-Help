@@ -6,11 +6,11 @@ nav_order: 6
 
 # See what the work earned and cost
 
-Busy is not the same as paid. HeyStax records what the work earned (replies, signups, money) and what each run cost, against the role that did it.
+Busy is not paid. HeyStax records what the work earned (replies, signups, money) and what each run cost, against the role that did it.
 
 ## Why it matters to you
 
-Monday, 08:00. Your receipt says 24 cards moved. That tells you your roles were busy. It does not tell you whether @kite-bd's emails brought a single reply, or what the week of runs cost you. This page is how you find out.
+Monday, 08:00. Your receipt says 24 cards moved. That tells you your roles were busy. It does not say whether @kite-bd's emails brought a single reply, or what the runs cost.
 
 ## What the work earned
 

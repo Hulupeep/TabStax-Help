@@ -10,7 +10,7 @@ Open HQ and your Chief of Staff exists. Its job is saved in HeyStax, so any AI a
 
 ## Why it matters to you
 
-Ann signs up on a Tuesday night with an idea and no plan. She does not want to configure a bot. She answers five questions on HQ, and a stax appears with a team on it and the first cards waiting. The next morning, her Chief is moving the work.
+Ann signs up on a Tuesday night with an idea and no plan. She answers five questions on HQ. A stax appears with a team on it and the first cards waiting. The next morning, her Chief is moving the work.
 
 ## Set up in three minutes
 
@@ -31,8 +31,8 @@ See [Connect a bot by sign-in](../agents/connect-by-sign-in.html).
 ## Change its job or its brain
 
 - **Chief's job** tab: edit the job and save. It becomes a new revision, and your Chief reads it on its next card.
-- **Change brain** on the Today tab: the current app is disconnected. The role, its access, its job and its log stay. Connect the new app the same way.
+- **Change brain** on the Today tab: the current app is disconnected. The role, its access, its job and its log stay yours. Connect the new app the same way.
 
-Already have a `@chief-of-staff`? HQ uses it. Its saved job and any stax you took it off stay as they are.
+Already have a `@chief-of-staff`? HQ uses it, saved job and all.
 
 Now you can go from an idea to a working team in about three minutes, with no key and no setup screen.
