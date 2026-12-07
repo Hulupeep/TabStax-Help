@@ -1,0 +1,24 @@
+# Ledger evidence observed by the help nightly on 2026-12-07.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused (eleventh night),
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-07, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-06.yml.
+
+evidence_for_existing_entries:
+  worker-routing:
+    - "2026-12-07: tabstax#1618 merged 2026-12-06 13:02Z (#1556 slice 1): work_next offers each card to the role's worker with the best record on checked cards in the last 30 days; about 10% exploration on low-risk checked cards only, never on go-ahead or unchecked cards; offered to every eligible worker after 10 minutes; revoked, unseen for 15 minutes or out-of-quota workers excluded; single-worker roles unchanged; kill switch ROUTER_SELECTOR=off. No migration; release.yml deploys mcp on merge. Indirect production evidence: tabstax#1629 (merged later, 15:04Z, same mcp function) is visible tonight (agent_events_list takes detail compact|full in the production tool list). Suggested terms to add: 'best record on checked cards', 'Which worker gets a card'. Stays partial."
+  chief-wake:
+    - "2026-12-07: tabstax#1629 merged 2026-12-06 15:04Z: agent_events_list replies compact by default (one event per missed slot even when written to many stax, payload text cut to 300 chars); detail: full gives the stored reply. Seen tonight in the production agent_events_list schema. No state change."
+  agent-identity:
+    - "2026-12-07: the production agent_register schema takes kind (brain, builder or scheduled), platform and purpose, and its description says you must say what it is. Suggested state: live (schema seen in production; not walked in a browser)."
+  cli-listen:
+    - "2026-12-07: tabstax#1613 merged 2026-12-06 11:29Z (CLI 0.8.3): a card the listener left open stays skipped until someone changes it, and the skip list survives a restart. CLI-only. npm latest for heystax-cli is still 0.1.13 tonight. Stays partial."
+
+not_user_visible_tonight:
+  - "tabstax#1631 signup webhook kit (CLI 0.8.5, heystax kit signup-webhook): no production deploy, owner step to apply it. Add an entry when a product posts signups through it."
+  - "tabstax#1645 inbound replies waker for Content Intelligence: internal worker, not installed live."
+  - "tabstax#1626 Needs-you never suggests printenv:*: safety fix; no help page names printenv."
+  - "tabstax#1633, #1635, #1641: platform ADRs and gates. Internal."
+  - "tabstax-webapps#375, #377, #394: invite and mission save fixes. Nothing a reader does differently."
+  - "Tabstax-web#75: blog article. Marketing site only."
