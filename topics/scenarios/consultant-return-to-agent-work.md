@@ -2,43 +2,65 @@
 title: Consultant returns to agent work
 parent: Scenarios
 nav_order: 3
+scenario_state: partly
 ---
 
-# A consultant returns to a worker's blocked action
+# Back after four days, the question still waiting
 
 {% include badge-partial.html %}
 
-Alex is a fractional CTO preparing one client's release. He owns a **Pilot release** Stax with the repo, goal and two Next Actions. Claude Code has claimed “Check the migration rollback plan.” Alex has to work elsewhere for four days.
+**Cast:** Alex, a fractional CTO. @pilot-builder, a builder role that Claude Code works on Alex's laptop. The stax is **Pilot release**.
 
-## The return
+**Mission:** ship the client's release without losing data. **Goal:** release 2.0 live by Friday. **Next Action:** "Check the migration rollback plan", held by @pilot-builder.
 
-1. Before Alex leaves, Claude Code reports **blocked** on its action: “The rollback script needs the old index name.” Its claim and question stay on Pilot release.
-2. Four days later, Alex opens the Stax. The action is still open. He can see who owns it and what is missing without reading an old chat.
-3. Alex starts Claude Code again and says: “Check your open work on Pilot release. Use the blocked note to continue; ask me if the index name is still unclear.” The worker can use `agent_whoami` for its open claims, then read the Stax and action. It did not run while offline.
-4. Alex supplies the index name. Claude Code checks the repo with its own coding tools and reports **done** with the rollback commit link. Alex reviews that proof before using it in a release.
+## Before
 
-{% include agent-action-flow.html start="Check the rollback plan" middle="@claude claims it" blocker="Old index name is missing" end="Rollback commit link is reported" caption="Four days later, Alex finds the open claim and exact blocker on the Stax, then explicitly starts the worker again." %}
+Monday, 17:40. Alex has to fly to another client for four days. Claude Code is halfway through the rollback check. Last time, the question it asked sat in a chat he never scrolled back to.
 
-## What remains on Pilot release
+## What happens
 
-Alex can answer three questions immediately: the old index name blocked the rollback check, Claude Code holds the claim, and he should ask it to continue after he supplies that name. [The earlier consultant example](../usecases/consultant) explains switching client tabs; this scene explains returning to unfinished agent work.
+1. @pilot-builder marks the card **blocked**, waiting on Alex, and addresses its question to him: "The rollback script needs the old index name."
+2. The HeyStax Telegram bot sends Alex that question.
+3. Thursday, 09:10, at the airport. Alex replies in Telegram: "It was idx_orders_legacy." The reply lands on the card as a comment.
+4. The listener on his laptop sees the card changed and picks it up. Before it starts, the worker reads the card's history: its own blocked note, then Alex's answer.
+5. It finishes the check and reports **done** with the rollback commit link.
+6. If Claude has used its week by then, the card passes to another worker of the same role, such as Codex, from the same branch.
 
-## What persists
+{% capture s %}
+{% include anim/node.html x=90 y=40 label="Alex" sub="person" kind="person" w=120 %}
+{% include anim/node.html x=390 y=40 label="@pilot-builder" sub="Claude Code" kind="agent" w=150 d=0.2 %}
+{% include anim/plane.html x=20 y=86 w=440 h=96 label="Pilot release" d=0.4 %}
+{% include anim/node.html x=240 y=148 label="Check the rollback plan" sub="blocked, waiting on Alex" kind="action" w=230 d=0.6 %}
+{% include anim/edge.html x1=390 y1=66 x2=300 y2=122 kind="write" d=1.0 %}
+{% include anim/edge.html x1=180 y1=122 x2=90 y2=66 kind="dispatch" d=1.4 %}
+{% include anim/edge.html x1=110 y1=66 x2=200 y2=122 kind="write" d=1.8 %}
+{% include anim/edge.html x1=280 y1=122 x2=370 y2=66 kind="read" d=2.2 %}
+{% include anim/trail.html x=20 y=218 when="Mon 17:40" who="@pilot-builder" agent="true" what="blocked: needs the old index name" d=2.6 %}
+{% include anim/trail.html x=20 y=242 when="Thu 09:10" who="Alex" what="replied in Telegram: idx_orders_legacy" d=2.9 %}
+{% include anim/trail.html x=20 y=266 when="Thu 09:24" who="@pilot-builder" agent="true" what="done, rollback commit linked" d=3.2 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 290" label="The worker blocks the card and asks Alex; Telegram brings him the question; his reply goes on the card; the worker reads it and finishes" caption="On Monday @pilot-builder blocks the card and addresses its question to Alex, and the HeyStax Telegram bot sends it to him. On Thursday his Telegram reply lands on the card. The worker reads the card's history, finishes the check and links the commit. The trail shows who did each step." svg=s %}
 
-The Stax keeps the action, claim and short notes. It does **not** import Claude's private conversation memory. If Alex replaces Claude with a different worker, the claim does not automatically transfer.
+## Why it holds
 
-| Step | State |
-|---|---|
-| Alex reopens the Stax and reads open actions | Existing HeyStax capability. |
-| The worker checks its own claims and reports with its identity | Deployed MCP pilot; **Partial** until [live release evidence](../../docs/evidence/agent-peers-2026-10-26) includes the full journey. |
-| The worker edits the repo and supplies a commit link | Its separate coding tools do that. HeyStax holds the result. |
+It is yours. The question, the answer and the proof sit on Pilot release, not in Claude's chat memory. A different worker could pick up the same card and read the same history.
 
-{% include badge-planned.html %}
+## What works today
 
-Background wake-up, stall alerts and automatic transfer to another AI identity are **planned**. This scene uses one owner-owned Stax; it does not promise confidential per-client agent grants.
+| Step | State | Note |
+|---|---|---|
+| Mark a card blocked, waiting on a person | works today | action-plan-state |
+| A question addressed to Alex reaches him in Telegram, and his reply comes back as a comment | works today | action-messages |
+| The worker reads the card's history before it starts | works today | card-history |
+| The listener picks the card up again after your answer | partly | cli-listen: runs from the repo, not npm |
+| The card passes to another worker when one runs out | partly | worker-routing |
+| A comment will wake a sleeping worker by push | planned | comment-wake |
 
-## Try the verified part
+{% include badge-planned.html %} Until a comment can wake a worker, keep its listener running, or start Claude Code and say "check your open work on Pilot release".
 
-Add a clear rollback action to a test Stax and ask your existing connected AI to summarise what remains. Return to that Stax later and check whether the question still makes sense. The worker's own claim is still a pilot step pending live verification.
+## Try it
 
-**Your cognition stays yours:** Alex returns to a named question and a named worker, without hoping that a private AI chat remembers his week.
+1. Connect Claude Code as a worker of a role. See [Connect a worker to a role](../agents/connect-a-worker).
+2. Give it a card that needs one fact from you. Let it block.
+3. Answer from Telegram. See [Telegram](../team-stax/telegram).
+4. Watch the card close with its proof, under the worker's name.

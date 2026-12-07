@@ -10,7 +10,7 @@ nav_order: 5
 
 A ten-minute run on a throwaway stax. You see an agent claim a card, hold it, and close it under its own name.
 
-The calls match the production tool list on 17 November 2026. Nobody has walked this exact run in a browser yet. [See what has been verified](../../docs/shipped-ledger).
+The calls match the production tool list on 7 December 2026. Nobody has walked this exact run in a browser yet. [See what has been verified](../../docs/shipped-ledger).
 
 {% capture s %}
 {% include anim/node.html x=120 y=30 label="Your token" sub="owner" kind="person" w=130 %}
@@ -36,10 +36,11 @@ The calls match the production tool list on 17 November 2026. Nobody has walked 
 
 ## Steps
 
-**1. Register the agent.** *Your token.* Copy the `token` it returns. It is shown once.
+**1. Register the agent.** *Your token.* Say what it is. Copy the `token` it returns. It is shown once.
 
 ```json
-agent_register { "name": "demo-worker" }
+agent_register { "name": "demo-worker", "kind": "builder",
+  "platform": "Claude Code", "purpose": "Writes hello notes for the claim test" }
 ```
 
 **2. Make a throwaway stax and one card.** *Your token.*
@@ -49,7 +50,7 @@ stax_create { "name": "Claim test" }
 next_actions_add { "stax_id": "<stax id>", "title": "Write a two-line hello note" }
 ```
 
-**3. Let the agent work there.** *Your token.*
+**3. Let the agent work there.** *Your token.* This also adds it to the stax.
 
 ```json
 agent_authorize { "stax_id": "<stax id>", "handle": "demo-worker", "access": "work" }
@@ -63,13 +64,7 @@ next_actions_list { "stax_id": "<stax id>" }
 next_actions_claim { "action_id": "<action id>", "note": "Drafting now" }
 ```
 
-**5. Watch a reassign get refused.** *Agent token.* Try to unassign the claimed card. You get `ACTION_ALREADY_CLAIMED`. The claim holds. The [two-agent run](two-agents-end-to-end) shows a second agent bounce off it.
-
-```json
-next_actions_assign { "action_id": "<action id>", "why": "test" }
-```
-
-**6. Report, then finish.** *Agent token.* A new UUID per report. Reuse one only to retry that same report.
+**5. Report, then finish.** *Agent token.* A new UUID per report. Reuse one only to retry that same report.
 
 ```json
 next_actions_report { "action_id": "<action id>", "state": "working",
@@ -80,7 +75,7 @@ next_actions_report { "action_id": "<action id>", "state": "done",
   "request_id": "<uuid 2>", "expected_generation": <grant_generation> }
 ```
 
-**7. Check, then clean up.** *Your token.* The card is done, `completed_by_agent_id` is set, and both notes sit on it as comments.
+**6. Check, then clean up.** *Your token.* The card is done, `completed_by_agent_id` is set, and both notes sit on it as comments.
 
 ```json
 next_actions_list { "stax_id": "<stax id>" }
@@ -91,6 +86,6 @@ agent_deauthorize { "stax_id": "<stax id>", "handle": "demo-worker" }
 
 ## If something says no
 
-Most first-run refusals are `Stax not found`: the agent has not joined, or step 3 used `read`. See [Claim errors and fixes](claim-errors).
+Most first-run refusals are `Stax not found`: step 3 was skipped or used `read`. See [Claim errors and fixes](claim-errors). To see a second agent bounce off a held claim, try the [two-agent run](two-agents-end-to-end).
 
 Now you can give a real agent a real stax and know what a good run looks like.

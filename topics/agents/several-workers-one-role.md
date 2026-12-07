@@ -39,4 +39,15 @@ A slow model that keeps writing output or changing files is never stopped for be
 
 You can check what each run did: every handback says why on the run, and the card keeps its branch.
 
-Now you can put every CLI you pay for behind one role and let the work keep moving when one of them runs out.
+## Which worker gets a card
+
+When several workers of a role are listening, HeyStax offers each card to the one with the best record on checked cards in the last 30 days. A passed check counts for a worker. A failed one counts against it.
+
+| Rule | What it means for you |
+|---|---|
+| Only checked, low-risk cards are used to try a weaker worker, about 1 in 10 | A card that needs your go-ahead, or has no check, always goes to the strongest |
+| The card has waited more than 10 minutes | Any worker of the role can take it |
+| A worker is out of quota, revoked or silent for 15 minutes | It is never chosen |
+| The role has one worker | Nothing changes |
+
+Now you can put every CLI you pay for behind one role. The work keeps moving when one runs out, and the one with the best checked record gets most of it.
