@@ -12,6 +12,42 @@
 #
 # Only add a change once it is live. Same truth rule as _data/ledger.yml.
 
+- date: 2026-12-08
+  change: "dash.heystax.ai/universe shows every mission as a planet around your revenue goal, with the moves left and the ones only you can make"
+  so_that: "one look tells you what is moving, what has frozen and what is yours"
+  audience: [owner]
+  try: "Open dash.heystax.ai/universe and press Open the card."
+  help: "topics/surfaces/mission-universe"
+  refs: ["tabstax-webapps#403"]
+
+- date: 2026-12-08
+  change: "A broken job is one card that stays current until you close it, sent to the role whose work broke or to you"
+  so_that: "five days of the same failure is one message, not five"
+  audience: [owner]
+  help: "topics/chief/no-silent-failures"
+  refs: ["tabstax#1719"]
+
+- date: 2026-12-08
+  change: "Your Chief can wake on a short packet of what changed, and makes no model call when nothing did"
+  so_that: "any brain can run your Chief without reading the whole world each time"
+  audience: [owner]
+  help: "topics/chief/decision-packets"
+  refs: ["tabstax#1711", "tabstax#1710"]
+
+- date: 2026-12-07
+  change: "A role that stops taking its cards, a quiet Chief or a silent launcher now files a card for someone"
+  so_that: "a calm-looking board is never hiding work that stopped"
+  audience: [owner]
+  help: "topics/chief/no-silent-failures"
+  refs: ["tabstax#1683", "tabstax-webapps#401"]
+
+- date: 2026-12-07
+  change: "A new campaign gets a card asking Content Intelligence to decide its media, video by default"
+  so_that: "no campaign goes out as plain text because nobody thought to ask"
+  audience: [owner]
+  help: "topics/crm/content-intelligence-media"
+  refs: ["tabstax#1656"]
+
 - date: 2026-11-23
   change: "Submitting or reopening a timesheet only acts on the status you saw"
   so_that: "a click on an old screen never undoes someone else's change"

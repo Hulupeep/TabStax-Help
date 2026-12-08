@@ -995,3 +995,116 @@ capabilities:
     terms: ['owner_action_assign', 'your (own )?key (can )?assigns?', 'assign_to with your (own )?key']
     evidence: "2026-12-05: tabstax#1601 merged (fbf0667), release run 47563555248 plan/apply/proof green. 20:10 UTC: next_actions_add with the owner PAT and assign_to @hubduck-bd-trainee created card b12fd2cb answered assigned."
     wording: "your own key assigns a card to any role on a stax you own"
+
+  # ---------------------------------------------------------------- 7-8 Dec 2026 sweep (tabstax#1753-#1759)
+  - id: no-silent-failures
+    name: "No silent failures: a role with ready cards that takes nothing for 60 minutes is carded to the Chief; an idle Chief (120 minutes) or a silent or never-seen launcher is carded to the owner; one open card per incident, rewritten in place; Telegram by ladder"
+    state: unverified
+    terms: ['role_idle', 'chief_idle', 'launcher_silent', 'alert_undelivered', 'dropped_jobs', 'one incident, one card']
+    evidence: "tabstax#1683 merged 2026-12-07 18:18Z (#1681, ADR 0030 slice 2). tabstax#1719 merged 2026-12-08 13:27Z (ADR 0031; DRJ-015 never-seen launchers; DRJ-016 one card per incident, message keyed by card); Release run 48070342155 on d6d0a57 succeeded 2026-12-08. tabstax-webapps#401 and #402 merged 2026-12-07 (Vercel watchdog checks the dropped-jobs check). Server side only; no card observed from outside on 2026-12-08."
+    wording: "if a role, your Chief or a launcher stops, one card says so, to the Chief or to you, and stays current until you close it"
+
+  - id: routine-exec
+    name: "heystax routine exec: wraps a machine job as a HeyStax routine run that leaves a receipt (ok, empty or failed); a slot with no receipt is a missed slot"
+    state: partial
+    terms: ['heystax routine exec', 'routine exec']
+    evidence: "tabstax#1719 merged 2026-12-08 (CLI 0.10.0, gate machine-job-is-routine). Repo CLI only; npm heystax-cli latest still 0.1.13. Machine timers not yet all moved onto it."
+    wording: "wrap a machine job with heystax routine exec so it leaves a receipt; this is in the repo CLI, not on npm"
+
+  - id: mission-universe
+    name: "Mission universe: dash.heystax.ai/universe draws every mission as a planet around the revenue goal, with moves left, frozen missions, roles as moons and questions between roles"
+    state: live
+    terms: ['mission universe', '/universe']
+    evidence: "tabstax-webapps#403 merged 2026-12-08 13:44Z (tabstax#1720). https://dash.heystax.ai/universe returns 200 on 2026-12-08 18:58Z. No signed-in browser walk from here."
+    wording: "open dash.heystax.ai/universe to see every mission at once and the one move that is yours"
+
+  - id: decision-packet
+    name: "decision_packet: a bounded brief of what changed on a stax (most urgent first, about 8k tokens, 12k guard, no model call on a no-op); every item needs one valid disposition"
+    state: live
+    terms: ['decision_packet', 'decision packets?']
+    evidence: "tabstax#1709 (ADRs 0020, 0023, 0024, 0025, 0030 amended) and #1711 merged 2026-12-08 (#1704 slice 0, #1702). decision_packet is in the production MCP tool list seen through a connected HeyStax client on 2026-12-08. Read only; the durable server-side pending set is a later slice (card bdc528ec). Not called from here."
+    wording: "your Chief wakes on a decision packet of what changed, and answers each item once"
+
+  - id: run-usage-report
+    name: "Runs report their tokens and cost on run_end: Claude Code from its own result, custom runners through HEYSTAX_USAGE_FILE; nothing reported stays unknown, never zero"
+    state: partial
+    terms: ['HEYSTAX_USAGE_FILE']
+    evidence: "tabstax#1710 merged 2026-12-08 (CLI 0.9.3, #1703 closed). Repo CLI only. The OpenRouter runner on the worker machine still has to write the usage file; not observed in agent_runs from here."
+    wording: "workers on CLI 0.9.3 or later send tokens and cost when a run ends"
+
+  - id: read-guard
+    name: "Read guard: listener Claude runs refuse a whole read of a file over 200 KB and are told to read a slice; slash commands off"
+    state: partial
+    terms: ['read guard', 'read-guard']
+    evidence: "tabstax#1726 merged 2026-12-08 (CLI 0.10.1, #1724). Repo CLI; listeners pick it up after heystax update and a restart."
+    wording: "a listener run reads big files in slices, not whole"
+
+  - id: llm-card-runner
+    name: "heystax llm card: a bounded per-card runner for cheap workers, listener tool allowlist only, never delete, revoke, key or billing tools"
+    state: partial
+    terms: ['heystax llm card']
+    evidence: "tabstax#1729 merged 2026-12-08 (CLI 0.11.0, #1721). #1721 stays open: the 80% fewer input tokens replay is not yet shown."
+    wording: "cheap workers run each card through heystax llm card, with a bounded context"
+
+  - id: llm-failover
+    name: "heystax llm init, check, run: one model setting with failover (OpenRouter, a provider direct, local Ollama); exhausted chain hands the card back as a quota stop"
+    state: partial
+    terms: ['heystax llm (init|check|run)']
+    evidence: "tabstax#1668 merged 2026-12-07 (CLI 0.9.0, #1554). Repo CLI only; llm.env holds no keys."
+    wording: "set one model chain with heystax llm init; if every endpoint is down the card goes to another worker"
+
+  - id: listen-every-stax
+    name: "A listener takes its role's cards on every stax the role is on; --only-stax keeps one"
+    state: partial
+    terms: ['--only-stax']
+    evidence: "tabstax#1696 merged 2026-12-08 02:35Z (CLI 0.9.2, #1695, #1685 open). Server already treated a null stax as every stax. Repo CLI."
+    wording: "a listener serves its role on every stax it is on"
+
+  - id: frontier-swap
+    name: "Frontier swap: a build listener's hard runs go to Claude Code or Codex by one setting file, read on every run, no restart"
+    state: partial
+    terms: ['frontier\.json', 'HEYSTAX_FRONTIER']
+    evidence: "tabstax#1735 merged 2026-12-08 15:45Z (CLI 0.10.3); first live swap at 16:51 failed on two content roles and was set back at 16:56; tabstax#1741 merged 17:08Z (CLI 0.12.1) limits the swap to runs with their own worktree and adds --skip-git-repo-check. #1734 open; no successful swapped run observed yet."
+    wording: "set the frontier runner in one file; only build runs with their own worktree swap"
+
+  - id: media-toolkit
+    name: "Media toolkit on media listeners: HyperFrames, Manim, headless Blender and Python scripts (librosa, Lemo-Opuscar) through heystax media; media-toolkit, media-production and platform-native-craft skills"
+    state: partial
+    terms: ['heystax media', 'HyperFrames', 'Manim', 'Lemo-Opuscar', 'librosa', 'media-toolkit']
+    evidence: "tabstax#1656 merged 2026-12-07 (CLI 0.8.6, HyperFrames). tabstax#1733 (0.10.2), #1739 (0.12.0, Python and Blender only through heystax media) and #1743 (0.12.1, Blender render options only, factory startup, scrubbed env) merged 2026-12-08; #1732 closed. skills_list on 2026-12-08: media-toolkit 1.0.0, media-production 1.0.0, platform-native-craft 1.0.0 attached to the media roles, uses_7d 0. Toolkit install on the media machine is on a Chief card."
+    wording: "your media role picks a code-built toolkit and renders on your own machine; the skills are attached, not yet used on a card"
+
+  - id: campaign-media-gate
+    name: "Campaign media gate: a campaign that starts running gives @content-intelligence one Plan media for card; NO VIDEO: needs a reason; 24 hours undecided alarms the Chief"
+    state: unverified
+    terms: ['Plan media for', 'NO VIDEO:']
+    evidence: "tabstax#1656 merged 2026-12-07 (#1657 closed; workers/campaign-media, hourly). Timer installed on the worker machine 2026-12-07 per the thread that set it up; no Plan media for card observed from here."
+    wording: "when a campaign starts, Content Intelligence gets a card to decide its media"
+
+  - id: ci-listen
+    name: "Conversation listening: LISTEN lines on a stax card drive Bluesky, Reddit and X searches every 30 minutes with no model; fresh threads become Join? cards for @content-intelligence, capped per day"
+    state: partial
+    terms: ['LISTEN card', 'Join\? card']
+    evidence: "tabstax#1652 merged 2026-12-07 (#1651, #1650); #1718 merged 2026-12-08 (one-line card titles, a refused card no longer crashes listen). Timer installed 2026-12-07; Bluesky, Reddit and X were off in its config and no LISTEN card was wired in on that date."
+    wording: "put LISTEN lines on a card and fresh matching threads come back as Join? cards"
+
+  - id: x-budget
+    name: "X spend cap: one daily budget x_daily_usd (default $0.66, about $20 a month) for mentions and search; first blocked call each day alarms the Chief"
+    state: partial
+    terms: ['x_daily_usd']
+    evidence: "tabstax#1654 merged 2026-12-07 (#1653 closed). X search is off by default in the worker config."
+    wording: "X reads share one daily budget, and a hit cards your Chief"
+
+  - id: postiz-video-channels
+    name: "Posting finished video to TikTok and YouTube through Postiz"
+    state: planned
+    terms: ['post(ing)? .{0,30}to TikTok']
+    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel; connected channels on that date were X (personal) and the Flout Labs LinkedIn Page only."
+    wording: "posting video to TikTok and YouTube comes once those channels are connected in Postiz"
+
+  - id: memory-capture-grant
+    name: "An ordinary agent (the owner's ChatGPT role) can memory_capture only on a stax where the owner gave it a live memory_capture_only grant; revoke stops the next write"
+    state: unverified
+    terms: ['memory_capture_only']
+    evidence: "tabstax#1663 merged 2026-12-07 14:08Z (#1441, #1012), migration 20261207140000_agent_memory_capture_grant_1441. Not observed from outside."
+    wording: "give your ChatGPT role a memory_capture_only grant on one stax, and it can save memories there only"
