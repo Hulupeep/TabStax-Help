@@ -1,0 +1,32 @@
+# Ledger evidence observed by the help nightly on 2026-12-08.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused (twelfth night),
+# and the ledger plus its rendered page (about 180 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-08, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-07.yml.
+
+evidence_for_existing_entries:
+  action-messages:
+    - "2026-12-08: tabstax#1670 merged 2026-12-07 17:40Z (#1669). Seen tonight in the production tool list: next_actions_comment takes answer_card (default true; a question to a role that does not hold the card also files an answer card in that role's queue); comments_for_me without since returns the newest comments first; chief_digest lists unanswered_questions (questions to roles nobody answered within 24 hours). CLI 0.8.7 adds heystax task reply (repo CLI only). Stays live. Suggested terms: 'answer card'."
+  goal-plan:
+    - "2026-12-08: tabstax#1665 merged 2026-12-07 14:16Z and #1667 at 18:53Z (#1664). Seen tonight in the production tool list: plan_check levers carry route_to (lead or chief) and steps (each naming who does it); plan_apply sends owner levers (price, mailboxes, date) to @chief-of-staff as decision cards with a Recommendation line, lead levers to the plan's lead role, and an unknown role leaves the card unassigned. plan_set, plan_check and plan_apply are all in the production tool list, which the entry names as the condition for live. Suggested state: live."
+  stax-board:
+    - "2026-12-08: tabstax-webapps#391 merged 2026-12-07 10:14Z: dark is the default with a sun and moon switch in the stax header (kept in this browser); cards are flight strips with the state in a cell down the left; Needs you is one list with one action per row, amber for a decision or setup, red for failed, the top item keeps the recommendation and the only filled button; empty state 'Nothing needs you.' Vercel production deploy READY for 22e4fff (#391). Not yet seen signed in. Stays partial."
+  board-needs-you-now:
+    - "2026-12-08: the compact Needs you list from tabstax-webapps#391 replaces the large top card plus two rows; Vercel production READY for 22e4fff. Suggested wording: 'Needs you now is one short list, decisions first, the top one with its recommendation and Decide on the card'."
+  worker-routing:
+    - "2026-12-08: tabstax#1688 merged 2026-12-07 22:05Z (#1556): worker tier (frontier when the runtime is claude-code, codex or grok-bot, the model names Claude, GPT-5, Codex or Grok, or cost per run is $0.40 or more; else cheap); cheap cards go only to cheap live workers; cards that need a go-ahead or carry an ESCALATE: comment go only to frontier; at most 4 frontier runs per role per rolling hour (FRONTIER_RUNS_PER_HOUR); kill switch ROUTER_TIERS=off. tabstax#1692 merged 2026-12-08 00:04Z: the cheap worker's triage escalates below a majority (p < 0.5). Release deploys mcp on merge; no outside observation possible (no schema change). Suggested terms: 'cheap first', 'frontier'. Stays partial."
+  cli:
+    - "2026-12-08: npm registry: heystax-cli latest is still 0.1.13 (modified 2026-03-14). Repo CLI reached 0.9.0 (tabstax#1668, heystax llm)."
+
+new_capabilities_not_added:
+  - "tabstax#1683 (merged 2026-12-07 18:18Z) and tabstax-webapps#401, #402: no silent failures. A role with ready cards and no claim for 60 minutes is carded to the Chief; a Chief that takes nothing for 120 minutes, or a launcher gone silent, is carded to the owner; Telegram goes to the owner once per kind per day only when the card is theirs, there is no Chief, or the Chief left its card unclaimed for 2 hours. Vercel production READY for b4bcc6d (#402 watchdog). Not observed from outside: stax_get tonight shows no dropped-jobs field. Suggested new entry: no-silent-failures, state unverified."
+  - "tabstax#1668 heystax llm (CLI 0.9.0): one model config with OpenRouter, a direct provider and local Ollama failover. Repo CLI only. Suggested new entry, state partial."
+
+not_user_visible_tonight:
+  - "tabstax#1663 grant-fenced memory capture for one owner's ChatGPT role: owner-applied grant, no reader step."
+  - "tabstax#1599 claim_errors carry a one-line hint: listener log text."
+  - "tabstax#1656 CLI 0.8.6 HyperFrames for media listeners, campaign media gate: worker-side."
+  - "tabstax#1652, #1654 outside-conversation listening and X spend cap: worker-side."
+  - "tabstax#1643 dropped_jobs slice 1, #1647, #1649, #1660, #1588, #1580: internal, CI, audit or docs."
+  - "Tabstax-web#76: blog article. Marketing site only."
