@@ -17,7 +17,7 @@ Colm sets "€20k a month by 30 January" for Hubduck. Nobody nags him in Februar
 1. **Write the plan.** Ask your AI app to run `plan_set` on the stax: the target (amount, currency, date) and one or more routes. A route is a set of campaigns, a price per organisation, and how many organisations one yes brings.
 2. **Say what you expect.** Give a reply, demo and close rate for any stage with no data yet. HeyStax marks them as assumed and swaps in the real rate once there is enough volume.
 3. **Check it.** `plan_check` walks the engine (find, reach, talk, match, close): what each stage needs per day, what it does, and the stage that holds the goal back.
-4. **Turn it into work.** `plan_apply` opens one card per top move for your lead role. Moves only you can make (price, more mailboxes, the date) come to you as a decision with a recommendation.
+4. **Turn it into work.** `plan_apply` opens one card per top move, each with its own short plan of who does which step. Your lead role gets its moves and does one step per run. Moves only you can make (price, more mailboxes, the date) go to your Chief, who writes the recommendation. You only decide.
 5. **Let it run nightly.** Your lead role checks the plan each night and works the narrowest stage.
 6. **Look at it.** Open [dash.heystax.ai/plans](https://dash.heystax.ai/plans). Every goal, its verdict and what changes the answer, on one page.
 

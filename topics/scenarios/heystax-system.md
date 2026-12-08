@@ -11,9 +11,11 @@ scenario_state: partly
 
 **Cast:** Colm, the owner. A Chief of Staff and three roles on the **Hubduck** stax: Marketing, Business Development and Builder. Grok Bot, Hermes, Claude Code and Codex fill those roles as workers. Names and numbers in the film are illustrative.
 
+**Mission:** get Hubduck into schools. **Goal:** a second school pays. **Next Action:** whichever card a role holds right now.
+
 ## Before
 
-The goal is clear: a second school pays by 20 November. The route is not. Ideas live in four chats, and every bot needs the story told again.
+The goal is clear. The route is not. Ideas live in four chats, and every bot needs the story told again.
 
 ## Watch it
 
@@ -27,7 +29,7 @@ The goal is clear: a second school pays by 20 November. The route is not. Ideas 
 
 1. One goal card sits at the top: "School 2 paying". Nothing yet says how.
 2. Four roles line up under it. Each role's mission draws a thread back to the goal.
-3. Workers join the roles. Any runtime can fill one: Grok Bot, Hermes, Claude Code, Codex.
+3. Workers join the roles. Any runtime can fill one: Grok Bot, Hermes, Claude Code, Codex. One role can have several.
 4. Marketing tries three angles. Two fade on their evidence. One holds.
 5. The angle turns into next actions, routed by `@handle` to Builder and Business Development.
 6. Builder sessions come and go. When Codex stops, its claim is released and Claude picks the card up.
@@ -50,9 +52,16 @@ The goal is clear: a second school pays by 20 November. The route is not. Ideas 
 | Roles claim and report on next actions | partly | ledger `agent-claim-rules` |
 | The Chief creates roles | works today, not yet browser-checked | ledger `chief-role-create` |
 | Workers join a role, one per machine | works today, not yet browser-checked | ledger `agent-worker-tokens` |
+| Several workers share one role; the card passes on when one runs out | partly | ledger `worker-routing` |
 | A stopped session's claim is released for the next worker | works today, not yet browser-checked | ledger `agent-run-leases` |
 | Done wakes the Chief | works today, not yet browser-checked | ledger `chief-wake` |
 | Angles kept on the stax with their outcome | works today, not yet browser-checked | ledger `crm-angles` |
 | Sending email, building pages | outside HeyStax | the worker's own tools; the result goes on the action |
 
-Read next: [One goal, many angles, until someone pays](fishing-for-revenue) · [Roles, workers and their keys](../agents/roles-workers-tokens)
+## Try it
+
+1. Set a goal on your stax. See [Work backwards from a goal](../chief/work-backwards).
+2. Connect a worker to a role. See [Connect a worker to a role](../agents/connect-a-worker).
+3. Add a second worker to the same role. See [Run several workers under one role](../agents/several-workers-one-role).
+
+Read next: [One goal, many angles, until someone pays](fishing-for-revenue)
