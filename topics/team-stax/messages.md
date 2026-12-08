@@ -20,7 +20,7 @@ The question lives on the work it is about, not in one chat app. Anyone on the s
 2. It marks the message as a `question` or an `fyi`, such as "That's fixed, PR is merged".
 3. Each addressed person who has linked Telegram gets a DM: who is asking, the message, and the task it is about.
 4. They reply to that DM with plain text. The reply becomes a comment on the same action, addressed back to whoever asked. The bot confirms who it went to.
-5. The bot reads answers with `comments_for_me`, or calls `wait_for_work` with `comments_since` to wake the moment an answer lands.
+5. The bot reads answers with `comments_for_me`, newest first, or calls `wait_for_work` with `comments_since` to wake the moment an answer lands.
 
 ## Watch it work
 
@@ -77,6 +77,8 @@ Niamh writes to `@picker`, the job, not to the machine. Swap the robot next year
 
 | Rule | What happens |
 |---|---|
+| A question to a role that does not hold the card | The role also gets an answer card in its own queue, so its workers see it. They reply on the original card. Set `answer_card: false` to skip it. |
+| A question to a role nobody answers in 24 hours | It shows in your Chief's digest as unanswered. |
 | Nobody in `to` | A silent note on the action. Nobody is pinged. |
 | `next_actions_log` | A progress note. It notifies nobody. |
 | Someone not on the stax | Refused. The bot is told the handle is not on the stax. |

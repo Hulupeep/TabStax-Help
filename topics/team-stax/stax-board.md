@@ -69,6 +69,7 @@ In the top right of the stax header sit your **In mind** chips: stax you pinned,
 | Scroll rail with **‹ ›** above the columns | live in the product, not yet seen signed in |
 | Moving · Stuck · Needs you, one-line goals with **Stale**, quiet roles folded | live in the product, not yet seen signed in |
 | Needs you now: decisions first, with the recommendation and **Decide on the card** | released, not yet seen signed in |
+| Dark by default with a light switch; cards show their state in a strip down the left | released 7 Dec, not yet seen signed in |
 
 ## Start with what needs you
 
@@ -77,7 +78,8 @@ In the top right of the stax header sit your **In mind** chips: stax you pinned,
 Monday, 08:00. You open Hubduck · Sell and want three answers before coffee.
 
 - **Moving · Stuck · Needs you** sits at the top. "Moving 3" counts roles that acted in the last hour, so the board never says nothing is happening while your bots work.
-- **Needs you now** puts decisions first. A card a role marked as a decision for you sits on top, large, with the recommendation from its brief. **Decide on the card** opens it. Two more follow as rows, then what only you can unblock: a role holding work that nothing runs, cards waiting for a brain's next turn, work nobody holds. The rest wait behind **+N more need you**.
+- **Needs you now** is one short list, decisions first. The top item keeps the recommendation from its brief and the page's only filled button, **Decide on the card**. Each row has one action. Amber means a decision or a setup step, red means something failed. The rest wait behind **+N more need you**. Nothing waiting? It says "Nothing needs you."
+- **Dark is the default.** The sun and moon switch in the stax header picks light, and this browser keeps your choice.
 - **Goals** fit on one line each, three at a time. Tap one to read it whole. A goal that names a date that has passed says **Stale**. Goals are set by you and the Chief. When your AI app sets one, it asks "By when?" and keeps that target date with the goal, so any bot reading the stax sees which goals are late or due soon. An older goal whose words name a date ("by 31 Dec") gets that date as its target the next time you or your Chief open the stax.
 - **Quiet roles** with no work and nothing listening for a week fold to a thin strip at the end. Tap one to open it.
 
