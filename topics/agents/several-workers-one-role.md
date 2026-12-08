@@ -8,13 +8,13 @@ nav_order: 17
 
 {% include badge-partial.html %}
 
-One role, say your builder, can have several workers: Codex, Claude Code, Kimi, or a model running on your own machine. When one runs out of quota or hangs, the card passes to another, and the try does not count against it.
+One role, say your builder, can have several workers: Codex, Claude Code, Kimi, or a model on your own machine. When one runs out of quota or hangs, the card passes to another, and the try does not count against it.
 
-The server side is live. Each listener needs a rebuild to 0.6.0 before it hands work on.
+The server side is live. Each listener runs from the repo CLI: run `heystax update` to get the latest.
 
 ## Why it matters to you
 
-It is Thursday, 15:00. Claude has used its week. The builder card it was halfway through just sat there, and the listener kept retrying the same exhausted CLI until the card showed Escalated.
+Thursday, 15:00. Claude has used its week. Before, the builder card it was halfway through sat there while the listener retried until the card showed Escalated.
 
 Now Claude commits what it had, hands the card back, and sleeps until its quota resets. Codex picks the card up from the same branch.
 
@@ -25,29 +25,46 @@ Now Claude commits what it had, hands the card back, and sleeps until its quota 
 3. To change the limits, use `--idle-minutes` (default 45) and `--max-run-minutes` (default 240).
 4. Leave it running. You do nothing when a worker runs out.
 
-## What happens when something goes wrong
+## When something goes wrong
 
-| What happens | What the listener does | Does it count as a failed try? |
+| What happens | What the listener does | Counts as a failed try? |
 |---|---|---|
-| A worker hits its usage limit | Commits its work to the card's branch, hands the card back, sleeps until the reset time it read (or an hour) | No |
-| A worker goes quiet: no output, no file changes, for the idle limit | Stops the run and hands the card back | Yes, one try |
-| A worker runs past the max limit | Stops the run and hands the card back | Yes, one try |
-| A worker's run fails | The card goes to another worker of the role for the next 30 minutes, if one is listening. If it is the only one, it keeps the card. | Yes, one try |
-| A worker lost the card while it was working | Pushes its work to a separate `-stale-` branch, with no pull request, so it never overwrites the worker that took over | No |
+| A worker hits its usage limit | Commits to the card's branch, hands the card back, sleeps until the reset (or an hour) | No |
+| A worker goes quiet (no output, no file changes) for the idle limit | Stops the run, hands the card back | Yes |
+| A worker runs past the max limit | Stops the run, hands the card back | Yes |
+| A worker's run fails | Another worker of the role gets the card for 30 minutes, if one is listening | Yes |
+| A worker lost the card mid-run | Pushes to a separate `-stale-` branch with no pull request | No |
 
-A slow model that keeps writing output or changing files is never stopped for being slow. Only silence or the max limit stops it.
-
-You can check what each run did: every handback says why on the run, and the card keeps its branch.
+A slow model that keeps writing output is never stopped for being slow. Every handback says why on the run, so you can check.
 
 ## Which worker gets a card
 
-When several workers of a role are listening, HeyStax offers each card to the one with the best record on checked cards in the last 30 days. A passed check counts for a worker. A failed one counts against it.
+HeyStax offers each card to the worker with the best record on checked cards in the last 30 days.
 
 | Rule | What it means for you |
 |---|---|
-| Only checked, low-risk cards are used to try a weaker worker, about 1 in 10 | A card that needs your go-ahead, or has no check, always goes to the strongest |
+| About 1 in 10 checked, low-risk cards go to a weaker worker | A card that needs your go-ahead, or has no check, always goes to the strongest |
 | The card has waited more than 10 minutes | Any worker of the role can take it |
 | A worker is out of quota, revoked or silent for 15 minutes | It is never chosen |
 | The role has one worker | Nothing changes |
 
-Now you can put every CLI you pay for behind one role. The work keeps moving when one runs out, and the one with the best checked record gets most of it.
+## Cheap first, frontier when needed
+
+Released 7 December. Not yet seen in a browser.
+
+When a role has both a cheap worker (Kimi, Qwen) and a frontier one (Claude Code, Codex, Grok Bot), cheap work goes to the cheap worker. It reads the card and decides: do it, or comment `ESCALATE:` with why. Escalated cards, and cards that need your go-ahead, go to the frontier worker. Each role gets at most 4 frontier runs an hour, so spend stays bounded.
+
+{% capture s %}
+{% include anim/node.html x=70 y=60 label="Card" sub="@builder" kind="action" w=110 d=0.2 %}
+{% include anim/edge.html x1=125 y1=60 x2=205 y2=60 kind="dispatch" d=0.6 %}
+{% include anim/node.html x=280 y=60 label="Kimi" sub="cheap worker" kind="agent" w=140 d=0.9 %}
+{% include anim/edge.html x1=350 y1=60 x2=410 y2=60 kind="write" d=1.3 %}
+{% include anim/node.html x=440 y=60 label="Done" kind="record" w=60 d=1.6 %}
+{% include anim/edge.html x1=280 y1=86 x2=280 y2=150 kind="dispatch" d=2.0 %}
+{% include anim/node.html x=280 y=176 label="Claude Code" sub="ESCALATE: needs judgment" kind="agent" w=200 d=2.3 %}
+{% include anim/node.html x=70 y=176 label="Go-ahead card" kind="action" w=120 d=2.6 %}
+{% include anim/edge.html x1=130 y1=176 x2=180 y2=176 kind="dispatch" d=2.9 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 480 220" label="Cheap work goes to the cheap worker; escalated and go-ahead cards go to the frontier worker" caption="A builder card goes to Kimi, the cheap worker, which finishes it. When Kimi comments ESCALATE with why, the card goes to Claude Code. A card that needs your go-ahead always goes to Claude Code." svg=s %}
+
+Now you can put every model you pay for behind one role, and let the cheap one do the routine work.
