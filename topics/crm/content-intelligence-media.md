@@ -46,7 +46,6 @@ The **media-toolkit** skill tells the role which one fits the job and the channe
 
 The skills are attached to the media roles and have not been used on a card yet. The toolkit install on the media machine is on a Chief card.
 
-{% include badge-planned.html %}
-**Coming next:** posting finished videos to TikTok and YouTube will go through Postiz once those channels are connected there.
+TikTok and YouTube are connected in Postiz; the first video post has not gone out yet. To connect Postiz channels and HeyGen presenter clips, see [Connect Postiz and HeyGen](connect-media-tools.html).
 
 Now you can launch a campaign and know its media has been decided, made and checked.

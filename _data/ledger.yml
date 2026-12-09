@@ -1097,10 +1097,24 @@ capabilities:
 
   - id: postiz-video-channels
     name: "Posting finished video to TikTok and YouTube through Postiz"
-    state: planned
+    state: partial
     terms: ['post(ing)? .{0,30}to TikTok']
-    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel; connected channels on that date were X (personal) and the Flout Labs LinkedIn Page only."
-    wording: "posting video to TikTok and YouTube comes once those channels are connected in Postiz"
+    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel. 2026-12-08 17:53 (seen in Postiz by the owner's thread): X, LinkedIn (personal and Flout Labs page), Reddit, a YouTube channel and a TikTok Business account connected; no Instagram. No video posted through Postiz yet."
+    wording: "TikTok and YouTube are connected in Postiz; the first video post has not gone out yet"
+
+  - id: postiz-connect
+    name: "Postiz as the posting layer: channels added with Add Channel in Postiz, the publisher role posts through the Postiz API with a key kept on the worker machine"
+    state: partial
+    terms: ['Add Channel', 'Postiz API key']
+    evidence: "2026-12-07: publisher and media roles posted to X and LinkedIn through Postiz from the main worker machine. 2026-12-08: six channels connected (see postiz-video-channels)."
+    wording: "connect a channel in Postiz once, and your publisher role can post to it"
+
+  - id: heygen-mcp
+    name: "HeyGen over MCP for media runs: the HeyGen MCP server (OAuth) signed in for both Codex and Claude Code on the media worker, billed to the HeyGen web plan's credits, not the API wallet"
+    state: partial
+    terms: ['HeyGen']
+    evidence: "2026-12-09 13:26Z: codex mcp login heygen succeeded and codex mcp list shows heygen enabled with OAuth in the personal Codex home. 2026-12-09 ~13:31Z: the owner approved HeyGen for Claude Code on the same machine. No avatar render on a card yet; per-card cap of 2 avatar minutes on card f33dba15."
+    wording: "HeyGen is signed in for your media role on Codex and Claude; no clip has been made on a card yet"
 
   - id: memory-capture-grant
     name: "An ordinary agent (the owner's ChatGPT role) can memory_capture only on a stax where the owner gave it a live memory_capture_only grant; revoke stops the next write"
