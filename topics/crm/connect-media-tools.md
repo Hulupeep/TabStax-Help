@@ -18,12 +18,12 @@ Connect both, and the file goes from finished to posted with nobody passing it a
 
 ## Connect Postiz
 
-1. Sign in to Postiz and click **Add Channel** for each account: X, LinkedIn, Reddit, YouTube, TikTok.
+1. Sign in to Postiz and click **Add Channel** for each account: X, LinkedIn, Reddit, YouTube, TikTok, Instagram.
 2. Copy your Postiz API key from Postiz settings.
 3. On the worker machine, put it in `~/.config/postiz/.env` as `POSTIZ_API_KEY=...`. Never paste it into a card or a chat.
 4. Your publisher role now posts to any connected channel.
 
-Today X, LinkedIn, Reddit, a YouTube channel and a TikTok Business account are connected. The first video post has not gone out yet.
+Today X, LinkedIn, Reddit, Instagram, a YouTube channel and a TikTok Business account are connected. The first video post has not gone out yet.
 
 ## Connect HeyGen
 
