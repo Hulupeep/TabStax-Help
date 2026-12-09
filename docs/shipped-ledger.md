@@ -17,7 +17,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 75 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 30 |
-| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 36 |
+| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 37 |
 | `planned` | Not in production. Needs the Planned badge and future tense. | 15 |
 
 ## Shipped
@@ -182,6 +182,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Media toolkit on media listeners: HyperFrames, Manim, headless Blender and Python scripts (librosa, Lemo-Opuscar) through heystax media; media-toolkit, media-production and platform-native-craft skills | your media role picks a code-built toolkit and renders on your own machine; the skills are attached, not yet used on a card | tabstax#1656 merged 2026-12-07 (CLI 0.8.6, HyperFrames). tabstax#1733 (0.10.2), #1739 (0.12.0, Python and Blender only through heystax media) and #1743 (0.12.1, Blender render options only, factory startup, scrubbed env) merged 2026-12-08; #1732 closed. skills_list on 2026-12-08: media-toolkit 1.0.0, media-production 1.0.0, platform-native-craft 1.0.0 attached to the media roles, uses_7d 0. Toolkit install on the media machine is on a Chief card. |
 | Conversation listening: LISTEN lines on a stax card drive Bluesky, Reddit and X searches every 30 minutes with no model; fresh threads become Join? cards for @content-intelligence, capped per day | put LISTEN lines on a card and fresh matching threads come back as Join? cards | tabstax#1652 merged 2026-12-07 (#1651, #1650); #1718 merged 2026-12-08 (one-line card titles, a refused card no longer crashes listen). Timer installed 2026-12-07; Bluesky, Reddit and X were off in its config and no LISTEN card was wired in on that date. |
 | X spend cap: one daily budget x_daily_usd (default $0.66, about $20 a month) for mentions and search; first blocked call each day alarms the Chief | X reads share one daily budget, and a hit cards your Chief | tabstax#1654 merged 2026-12-07 (#1653 closed). X search is off by default in the worker config. |
+| HeyGen avatar video through HeyGen's own MCP, signed in once with the owner's HeyGen account, for media runs on Codex and on Claude; bills the HeyGen web plan's credits, not the HeyGen API wallet | your media role can reach HeyGen once you sign in; it is connected, not yet used on a card | 2026-12-09 on the media machine: codex mcp login heygen reported 'Successfully logged in to MCP server heygen' (personal Codex home) and claude mcp list showed 'heygen ... Connected' for the socialpost-media folder; both media listener units start Claude runs with --mcp heygen. HeyGen developer pricing page states its MCP is billed through the web subscription, separate from API pricing. No avatar render on a card yet. |
 
 ## Planned
 
