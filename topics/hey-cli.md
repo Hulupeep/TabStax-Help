@@ -14,7 +14,7 @@ hey "check rate limits on /api/users"
 
 ## Why it matters to you
 
-You are mid-debug and a thought surfaces. In three seconds it is either written down or gone. `hey` writes it down, and you go back to the bug.
+You are mid-debug and a thought surfaces. In three seconds it is written down or gone. `hey` writes it down, and you go back to the bug.
 
 {% capture s %}
 {% include anim/node.html x=240 y=36 label='hey "check rate limits"' sub="your terminal" kind="surface" w=220 %}
@@ -57,11 +57,12 @@ You are mid-debug and a thought surfaces. In three seconds it is either written 
 | `hey mv 3 1` | Move action 3 to the top |
 | `hey use "stax"` · `hey which` | Switch the current stax, or show it |
 | `hey pri "stax" must` | Set priority: `must`, `should`, `good` or `meh` |
+| `hey ts` | Your week's timesheet: log hours, submit, list. See [Timesheets](surfaces/timesheets) |
 | `hey login` · `hey logout` · `hey whoami` · `hey status` | Sign in and check who you are |
 
 ## Seven open actions per stax
 
-On a stax only you work on, `hey` stops at seven open actions. Finish one, remove one, or add anyway with `--force`. A short list keeps the next move obvious. A shared stax has no cap.
+On a stax only you work on, `hey` stops at seven open actions, so the next move stays obvious. Finish one, remove one, or add anyway with `--force`. A shared stax has no cap.
 
 ## When it goes wrong
 

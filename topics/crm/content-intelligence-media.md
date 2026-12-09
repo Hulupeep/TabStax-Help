@@ -42,6 +42,7 @@ The **media-toolkit** skill tells the role which one fits the job and the channe
 - Nothing that spends money or publishes runs from a listener: no cloud render, share or paid generation.
 - Python runs only scripts in the media scripts folder, through `heystax media py`.
 - Blender runs headless with render options only, from factory settings, through `heystax media blender`.
+- A whole Blender scene the role wrote runs only through `heystax media blender-build`, in a locked box: no network, no home folder, no keys, one writable job folder, 20 minutes at most.
 
 The skills are attached to the media roles and have not been used on a card yet. The toolkit install on the media machine is on a Chief card.
 
