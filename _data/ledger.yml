@@ -1095,6 +1095,13 @@ capabilities:
     evidence: "tabstax#1654 merged 2026-12-07 (#1653 closed). X search is off by default in the worker config."
     wording: "X reads share one daily budget, and a hit cards your Chief"
 
+  - id: heygen-mcp
+    name: "HeyGen avatar video through HeyGen's own MCP, signed in once with the owner's HeyGen account, for media runs on Codex and on Claude; bills the HeyGen web plan's credits, not the HeyGen API wallet"
+    state: partial
+    terms: ['HeyGen']
+    evidence: "2026-12-09 on the media machine: codex mcp login heygen reported 'Successfully logged in to MCP server heygen' (personal Codex home) and claude mcp list showed 'heygen ... Connected' for the socialpost-media folder; both media listener units start Claude runs with --mcp heygen. HeyGen developer pricing page states its MCP is billed through the web subscription, separate from API pricing. No avatar render on a card yet."
+    wording: "your media role can reach HeyGen once you sign in; it is connected, not yet used on a card"
+
   - id: postiz-video-channels
     name: "Posting finished video to TikTok and YouTube through Postiz"
     state: planned

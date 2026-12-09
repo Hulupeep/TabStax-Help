@@ -49,4 +49,6 @@ The skills are attached to the media roles and have not been used on a card yet.
 {% include badge-planned.html %}
 **Coming next:** posting finished videos to TikTok and YouTube will go through Postiz once those channels are connected there.
 
+To put you on screen and to post, [connect HeyGen and Postiz](connect-heygen-postiz.html).
+
 Now you can launch a campaign and know its media has been decided, made and checked.
