@@ -35,10 +35,10 @@ Postiz holds your social accounts. Your publisher role posts through it, inside 
 2. Keep the Postiz API key on the publisher's machine. Never paste it in a chat or a card.
 3. Every post stays a draft until it passes its check and you say yes.
 
-Today X and the Flout Labs LinkedIn Page are connected.
+Connected in Postiz on 9 December: Instagram, your LinkedIn and the Flout Labs LinkedIn Page, X, Reddit, TikTok and YouTube.
 
 {% include badge-planned.html %}
-**Coming next:** posting video to TikTok and YouTube comes once those channels are connected in Postiz.
+**Coming next:** the first video posted to TikTok, YouTube or Instagram through Postiz.
 
 ## Good to know
 

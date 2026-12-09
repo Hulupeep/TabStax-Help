@@ -202,7 +202,7 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Executive Function Layer, hey next, Capacity Share | planned | Roadmap #739, #740, #741 not started |
 | Stax composition and cascade awareness | planned | Roadmap #737, #738 not started |
 | A comment addressed to a role wakes that role's launchers by push | a comment addressed to a role will wake that role's launchers by push | 2026-11-14: push today fires on work assigned and on Chief events (#1008); no event for a comment addressed to a role. The Chief filed card 65e56771 for @heystax-builder. Workers that long-poll already wake on comments (wait_for_work comments_since, #1159). |
-| Posting finished video to TikTok and YouTube through Postiz | posting video to TikTok and YouTube comes once those channels are connected in Postiz | 2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel; connected channels on that date were X (personal) and the Flout Labs LinkedIn Page only. |
+| Posting finished video to TikTok and YouTube through Postiz | the channels are connected in Postiz; the first video post through Postiz is still to come | 2026-12-07: connected channels were X (personal) and the Flout Labs LinkedIn Page only. 2026-12-09: Colm's Postiz calendar screenshot shows Instagram, LinkedIn (personal and Flout Labs), Reddit, TikTok, X and YouTube connected. No video posted through Postiz yet. |
 
 ## Browser checks for Colm
 

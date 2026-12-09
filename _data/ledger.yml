@@ -1106,8 +1106,8 @@ capabilities:
     name: "Posting finished video to TikTok and YouTube through Postiz"
     state: planned
     terms: ['post(ing)? .{0,30}to TikTok']
-    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel; connected channels on that date were X (personal) and the Flout Labs LinkedIn Page only."
-    wording: "posting video to TikTok and YouTube comes once those channels are connected in Postiz"
+    evidence: "2026-12-07: connected channels were X (personal) and the Flout Labs LinkedIn Page only. 2026-12-09: Colm's Postiz calendar screenshot shows Instagram, LinkedIn (personal and Flout Labs), Reddit, TikTok, X and YouTube connected. No video posted through Postiz yet."
+    wording: "the channels are connected in Postiz; the first video post through Postiz is still to come"
 
   - id: memory-capture-grant
     name: "An ordinary agent (the owner's ChatGPT role) can memory_capture only on a stax where the owner gave it a live memory_capture_only grant; revoke stops the next write"
