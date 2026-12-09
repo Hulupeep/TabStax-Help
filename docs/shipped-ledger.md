@@ -17,8 +17,8 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | `shipped` | Seen working in production by a person in a browser. Describe it as live. | 2 |
 | `live` | Observed in production from outside. Describe it, but it still needs a browser check. | 75 |
 | `unverified` | Code or data says it exists. Nobody has seen it in production yet. | 30 |
-| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 36 |
-| `planned` | Not in production. Needs the Planned badge and future tense. | 15 |
+| `partial` | Part of it is live, or it is merged and waiting for production. Needs the Partial badge. | 39 |
+| `planned` | Not in production. Needs the Planned badge and future tense. | 14 |
 
 ## Shipped
 
@@ -182,6 +182,9 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Media toolkit on media listeners: HyperFrames, Manim, headless Blender and Python scripts (librosa, Lemo-Opuscar) through heystax media; media-toolkit, media-production and platform-native-craft skills | your media role picks a code-built toolkit and renders on your own machine; the skills are attached, not yet used on a card | tabstax#1656 merged 2026-12-07 (CLI 0.8.6, HyperFrames). tabstax#1733 (0.10.2), #1739 (0.12.0, Python and Blender only through heystax media) and #1743 (0.12.1, Blender render options only, factory startup, scrubbed env) merged 2026-12-08; #1732 closed. skills_list on 2026-12-08: media-toolkit 1.0.0, media-production 1.0.0, platform-native-craft 1.0.0 attached to the media roles, uses_7d 0. Toolkit install on the media machine is on a Chief card. |
 | Conversation listening: LISTEN lines on a stax card drive Bluesky, Reddit and X searches every 30 minutes with no model; fresh threads become Join? cards for @content-intelligence, capped per day | put LISTEN lines on a card and fresh matching threads come back as Join? cards | tabstax#1652 merged 2026-12-07 (#1651, #1650); #1718 merged 2026-12-08 (one-line card titles, a refused card no longer crashes listen). Timer installed 2026-12-07; Bluesky, Reddit and X were off in its config and no LISTEN card was wired in on that date. |
 | X spend cap: one daily budget x_daily_usd (default $0.66, about $20 a month) for mentions and search; first blocked call each day alarms the Chief | X reads share one daily budget, and a hit cards your Chief | tabstax#1654 merged 2026-12-07 (#1653 closed). X search is off by default in the worker config. |
+| Posting finished video to TikTok and YouTube through Postiz | TikTok and YouTube are connected in Postiz; the first video post has not gone out yet | 2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel. 2026-12-08 17:53 (seen in Postiz by the owner's thread): X, LinkedIn (personal and Flout Labs page), Reddit, a YouTube channel and a TikTok Business account connected; no Instagram. No video posted through Postiz yet. |
+| Postiz as the posting layer: channels added with Add Channel in Postiz, the publisher role posts through the Postiz API with a key kept on the worker machine | connect a channel in Postiz once, and your publisher role can post to it | 2026-12-07: publisher and media roles posted to X and LinkedIn through Postiz from the main worker machine. 2026-12-08: six channels connected (see postiz-video-channels). |
+| HeyGen over MCP for media runs: the HeyGen MCP server (OAuth) signed in for both Codex and Claude Code on the media worker, billed to the HeyGen web plan's credits, not the API wallet | HeyGen is signed in for your media role on Codex and Claude; no clip has been made on a card yet | 2026-12-09 13:26Z: codex mcp login heygen succeeded and codex mcp list shows heygen enabled with OAuth in the personal Codex home. 2026-12-09 ~13:31Z: the owner approved HeyGen for Claude Code on the same machine. No avatar render on a card yet; per-card cap of 2 avatar minutes on card f33dba15. |
 
 ## Planned
 
@@ -201,7 +204,6 @@ Help pages may only describe what this ledger says is live. `scripts/check_truth
 | Executive Function Layer, hey next, Capacity Share | planned | Roadmap #739, #740, #741 not started |
 | Stax composition and cascade awareness | planned | Roadmap #737, #738 not started |
 | A comment addressed to a role wakes that role's launchers by push | a comment addressed to a role will wake that role's launchers by push | 2026-11-14: push today fires on work assigned and on Chief events (#1008); no event for a comment addressed to a role. The Chief filed card 65e56771 for @heystax-builder. Workers that long-poll already wake on comments (wait_for_work comments_since, #1159). |
-| Posting finished video to TikTok and YouTube through Postiz | posting video to TikTok and YouTube comes once those channels are connected in Postiz | 2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel; connected channels on that date were X (personal) and the Flout Labs LinkedIn Page only. |
 
 ## Browser checks for Colm
 
