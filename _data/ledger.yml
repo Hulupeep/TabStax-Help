@@ -1099,7 +1099,7 @@ capabilities:
     name: "Posting finished video to TikTok and YouTube through Postiz"
     state: partial
     terms: ['post(ing)? .{0,30}to TikTok']
-    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel. 2026-12-08 17:53 (seen in Postiz by the owner's thread): X, LinkedIn (personal and Flout Labs page), Reddit, a YouTube channel and a TikTok Business account connected; no Instagram. No video posted through Postiz yet."
+    evidence: "2026-12-07: Postiz supports TikTok, YouTube and Instagram through Add Channel. 2026-12-08 17:53 (seen in Postiz by the owner's thread): X, LinkedIn (personal and Flout Labs page), Reddit, a YouTube channel and a TikTok Business account connected; no Instagram. 2026-12-09 13:55 (owner screenshot of Postiz): Instagram connected. No video posted through Postiz yet."
     wording: "TikTok and YouTube are connected in Postiz; the first video post has not gone out yet"
 
   - id: postiz-connect
