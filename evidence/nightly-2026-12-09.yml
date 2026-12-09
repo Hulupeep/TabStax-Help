@@ -1,0 +1,23 @@
+# Ledger evidence observed by the help nightly on 2026-12-09.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused (thirteenth night),
+# and the ledger plus its rendered page (about 200 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-09, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-08.yml.
+
+evidence_for_existing_entries:
+  media-toolkit:
+    - "2026-12-09: tabstax#1752 merged 2026-12-08 18:58Z (#1750) and #1760 at 19:26Z: heystax media blender-build <job-folder> runs a role-written Blender scene.py inside a bubblewrap jail (read-only root, empty tmpfs home, /tmp and /run, no network, own pid namespace, cleared env, one writable job folder under ~/.local/share/heystax/media-jobs mounted at /tmp/job, 20-minute cap; a linked or hard-linked scene.py or a missing bwrap is refused). heystax media blender stays render-only. Repo CLI only; npm heystax-cli latest is still 0.1.13. Stays partial. Suggested terms: 'blender-build'."
+  goal-plan:
+    - "2026-12-09: plan_set, plan_check and plan_apply are again in tonight's production tool list (second night running). The entry's own condition for live is met. Suggested state: live."
+  timesheets:
+    - "2026-12-09: npm pack heystax-cli@0.1.13 tonight: hey ts [args...] ('Timesheet: view, log hours, submit, list', Pro plan required). Help page hey-cli.md now lists it in the command reference."
+  cli:
+    - "2026-12-09: npm pack heystax-cli@0.1.13 confirms every command on hey-cli.md: login, logout, whoami, status, ls, done, rm, edit, pri, mv, use, which, ts; add flags -u/--now, -x, -p, -s, --force; per-stax action limit (maxActionsPerStax)."
+
+new_capabilities_not_added:
+  - "tabstax#1765 merged 2026-12-08 21:08Z (#1763): a Substack draft-only worker running as its own system user behind a file spool. It is one owner's own worker install, the install and first live draft are pending, and nothing is observable from outside. No page text; no ledger entry suggested until it is a general capability."
+
+not_user_visible_tonight:
+  - "Tabstax-web#79: blog article. Marketing site only."
+  - "All other product PRs merged in the window (tabstax#1692, #1696, #1700, #1709, #1710, #1711, #1718, #1719, #1726, #1729, #1733, #1735, #1739, #1741, #1743; tabstax-webapps#403) were covered by TabStax-Help #203 or #204."
