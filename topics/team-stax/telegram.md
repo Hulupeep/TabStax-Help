@@ -6,7 +6,7 @@ nav_order: 2
 
 # Run your stax from Telegram
 
-The HeyStax Telegram bot (`@heystax_bot`) turns a line in a chat into a Next Action in your stax. Add work, hand it to someone, tick it off, and see who is on the stax, without leaving Telegram.
+The HeyStax Telegram bot (`@heystax_bot`) turns a line in a chat into a Next Action in your stax. Add, hand off, finish and catch up without leaving Telegram.
 
 ## Why it matters to you
 
@@ -47,9 +47,7 @@ You need the bot in the group, the group connected to one stax, and every person
 
 Each link is single-use and tied to the person who made it. Never use someone else's.
 
-## Everything works on one stax
-
-In a group, that is the stax the group is connected to. In your private chat with the bot, it is your current stax. Send `/stax` to see it or switch.
+**Which stax?** In a group, the one the group is connected to. In your private chat, your current stax. Send `/stax` to see it or switch.
 
 ## Add work
 
@@ -74,9 +72,7 @@ Reply to the bot's message about that task. On a phone, swipe left on it or tap 
 | `/delete` | Removes it after you confirm, within 15 minutes |
 | Anything else | Goes on that task as a comment |
 
-Any bot message about a task works: a stuck alert, a finished notice, an answer. Your words land on that task, where the next person or agent reads them.
-
-Plain words without the slash work too. A `done` sent on its own, not as a reply, changes nothing: the bot cannot tell which task you mean.
+Any bot message about a task works: a stuck alert, a finished notice, an answer. Plain words without the slash work too. A `done` sent on its own, not as a reply, changes nothing: the bot cannot tell which task you mean.
 
 Who can change what:
 
@@ -88,7 +84,7 @@ Who can change what:
 
 ## See your work and your team
 
-Gaia is back from lunch. In the Timebreez_work group she sends `what's up`. One message: five pull requests merged, one decision, two cards new for her. The first card is now free to start, so it leads her next three moves.
+Gaia is back from lunch. She sends `what's up` in her team group. One message: five pull requests merged, one decision, two cards new for her.
 
 | Send | What you get |
 |---|---|
@@ -101,7 +97,7 @@ Gaia is back from lunch. In the Timebreez_work group she sends `what's up`. One 
 | `/morning off` | Stops the 8am message. `/morning on` starts it again. |
 | `/help` | The full command list |
 
-**The 8am message.** If you own stax, it is your receipt: what your roles moved overnight with proof links, what is stuck with one move each, and at most two things only you can answer. No model writes it, so it says only what happened. If you own no stax, you get your open actions.
+**The 8am message.** If you own stax, it is your receipt: what your roles moved overnight with proof links, what is stuck, and at most two things only you can answer. No model writes it, so it says only what happened. Otherwise you get your open actions.
 
 ## You hear back
 

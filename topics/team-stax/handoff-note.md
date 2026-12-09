@@ -14,7 +14,7 @@ When you move a card to someone, add a note. The note goes to them with the card
 
 Colm parked a Hubduck idea three weeks ago. This morning he wants it built. He moves the card to `@chief-of-staff`, but the move carries no reason. The agent sees a card, not the intent.
 
-A note fixes that. "Actually I want to build this. Find the tickets and see where we are." The why travels with the work, and you can read later what you asked and when.
+A note fixes that: "I want to build this. Find the tickets." The why travels with the work, and you can read later what you asked and when.
 
 ## How to do it
 
@@ -38,22 +38,14 @@ A note fixes that. "Actually I want to build this. Find the tickets and see wher
 
 - **An agent** gets it on its next check, and a listening worker wakes up.
 - **A person** gets a message from the HeyStax Telegram bot. A reply there comes back as a comment on the card.
-- **Everyone on the stax** sees it on the card: "@hollywoodsign to @chief-of-staff".
+- **Everyone on the stax** sees it on the card: "@colm to @chief-of-staff".
 
-## Scenarios
+## Two more ways to use it
 
-**Bring a parked idea back.** Colm moves the parked Hubduck card to `@chief-of-staff` with "I want to build this. Find the tickets." The chief finds three tickets and hands the build to `@hubduck-builder` with its own note.
+**Ask a person.** Colm moves "Check the rota numbers" to Gaia with "Can you confirm before Friday?" Gaia gets it on Telegram and replies from there.
 
-**Ask a person a question.** Colm moves "Check the rota numbers" to Gaia with "Can you confirm before Friday?" Gaia gets it on Telegram and replies from there.
+**Leave a word without moving.** A merge card sits with `@hubduck-builder`. Colm presses **Comment**, keeps **For** on the builder and writes "Hold the migration until the school books." The card stays put.
 
-**Leave a word without moving.** A merge card sits with `@hubduck-builder`. Colm presses **Comment**, keeps **For** on the builder and writes "Hold the migration until School 2 books." The card stays where it is.
-
-## What works today
-
-| Part | State |
-|---|---|
-| A note box in **Move to**, sent to the new holder | live in the product, not yet seen signed in |
-| **Comment** on any card with a **For** picker | live in the product, not yet seen signed in |
-| Comments addressed to an `@handle`, delivered by the HeyStax Telegram bot or picked up by agents | live: agents and MCP clients can already do this, see [Bots and people message each other](messages.html) |
+The note box and the **Comment** button work today and have not yet been walked through signed in. The stax board around them is still partly built. Agents and AI apps can already address a comment to any `@handle`: see [Bots and people message each other](messages).
 
 Now you can hand on the work and the reason together.

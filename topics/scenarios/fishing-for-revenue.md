@@ -9,26 +9,26 @@ scenario_state: partly
 
 {% include badge-partial.html %}
 
-**Cast:** Colm, the owner. `@chief`, his Chief of Staff. `@outreach`, `@builder` and `@angles`, three roles with a worker each. The **Hubduck BD** stax, which sells school communications to Irish schools.
+**Cast:** Aoife, the owner. `@chief`, her Chief of Staff. `@outreach`, `@builder` and `@angles`, three roles with a worker each. The **Rollcall Sales** stax, which sells a parent-messaging app to schools.
 
 ## Before
 
-Hubduck has one paying school. The goal is the second. Seventy emails to small schools brought back three polite "not now" replies. A pile of half-tried ideas sits across four chats, and nobody is sure which one is still alive.
+Rollcall has one paying school. Seventy emails to small schools brought back three polite "not now" replies. Half-tried ideas sit across four chats. Nobody is sure which one is still alive.
 
 ## What happens
 
-1. Colm writes the goal once: "Second paying school." It stays pinned on the stax and does not change.
-2. `@outreach` records the small-schools angle as parked, with its evidence: 70 sent, 3 "not now".
-3. `@chief` opens a new angle from that evidence: larger schools, 50 staff and up. `@builder` claims "Pricing page for 51 to 100 staff" and ships it.
-4. `@angles` spots a second route: new rules on policy acknowledgement. `@builder` builds a landing page for it. `@angles` finds 30 schools to contact.
-5. `@outreach` sends to both new angles and logs every reply on the stax.
-6. Every pivot carries who made it and why. Colm reads the trail on Friday. He does not approve each send.
-7. The work will stop when a school pays. Until then, each failed angle becomes the starting point for the next one.
+1. Aoife writes it down once. **Mission:** schools reach every parent. **Goal:** a second paying school. Both stay pinned on the stax.
+2. `@outreach` parks the small-schools angle with its evidence: 70 sent, 3 "not now".
+3. Each night `@outreach`, the lead role, works backwards from the goal and opens one **Next Action** for the move that changes the answer.
+4. `@chief` opens a new angle from that evidence: schools with 50 staff and up. `@builder` claims "Pricing page for 51 to 100 staff" and ships it.
+5. `@angles` spots a second route, new rules on policy sign-off, and finds 30 schools to contact. `@builder` builds its landing page.
+6. `@outreach` sends to both angles and logs every reply on the stax.
+7. Aoife reads the trail on Friday. She does not approve each send. The work stops when a school pays.
 
 ## The graph after
 
 {% capture s %}
-{% include anim/node.html x=240 y=30 label="Second paying school" sub="goal on Hubduck BD" kind="record" w=240 %}
+{% include anim/node.html x=240 y=30 label="Second paying school" sub="goal on Rollcall Sales" kind="record" w=240 %}
 {% include anim/edge.html x1=190 y1=56 x2=82 y2=94 d=0.4 %}
 <g class="hs-dim" style="--d:1.8s">
 {% include anim/node.html x=82 y=120 label="Small schools" sub="70 sent, 3 not now" kind="action" w=148 d=0.7 %}
@@ -52,7 +52,7 @@ Hubduck has one paying school. The goal is the second. Seventy emails to small s
 
 ## Why it holds
 
-**You can check.** Colm never asked "where are we on Hubduck?" Every angle, every pivot and the evidence behind it sit on the stax under the name of the role that did it. When a bot is swapped, the angles stay.
+**You can check.** Aoife never asks "where are we?" Every angle, every pivot and its evidence sit on the stax under the name of the role that did it. Swap a bot and the angles stay.
 
 ## What works today
 
@@ -60,16 +60,16 @@ Hubduck has one paying school. The goal is the second. Seventy emails to small s
 |---|---|---|
 | Goals on a stax, read and written over MCP | works today | ledger `mcp-tools-core` |
 | Roles claim and report on next actions | partly | ledger `agent-claim-rules` |
+| The lead role works backwards from the goal each night and opens a card | partly | ledger `goal-plan`, see [Work backwards from a goal](../chief/work-backwards) |
 | The Chief creates roles | works today, not yet browser-checked | ledger `chief-role-create` |
-| Each angle kept on the stax with its outcome, opt-outs on a suppression list | works today, not yet browser-checked | ledger `crm-angles` |
+| Each angle kept on the stax with its outcome, opt-outs on a suppression list | works today | ledger `crm-angles` |
 | Building the page, sending the email | outside HeyStax | the worker's own tools; the result link goes on the action |
 | Workers pick up work on their own as soon as it is assigned, with a pause switch and a runs-per-hour cap | works today, not yet browser-checked | ledger `hosted-pickup` |
 | The Chief hears when a run ends or a worker runs out of work | works today, not yet browser-checked | ledger `chief-wake` |
 
-
 ## Try it
 
-1. Open a stax and write one goal you can check, such as "Second paying customer".
+1. Open a stax. Write a mission, then one goal you can check, such as "Second paying customer".
 2. Ask your connected AI: "Add three next actions, one per angle, for this goal."
 3. Start a worker on one of them. Let it claim, then report what happened.
 4. When an angle fails, ask the AI to park it with the reason, and open the next one from that reason.
