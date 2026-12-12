@@ -54,6 +54,8 @@ Released 7 December. Not yet seen in a browser.
 
 When a role has both a cheap worker (Kimi, Qwen) and a frontier one (Claude Code, Codex, Grok Bot), cheap work goes to the cheap worker. It reads the card and decides: do it, or comment `ESCALATE:` with why. Escalated cards, and cards that need your go-ahead, go to the frontier worker. Each role gets at most 4 frontier runs an hour, so spend stays bounded.
 
+A cheap worker counts only while its listener is running. A token with no live listener no longer holds cards back from the frontier worker (since 10 December).
+
 {% capture s %}
 {% include anim/node.html x=70 y=60 label="Card" sub="@builder" kind="action" w=110 d=0.2 %}
 {% include anim/edge.html x1=125 y1=60 x2=205 y2=60 kind="dispatch" d=0.6 %}
