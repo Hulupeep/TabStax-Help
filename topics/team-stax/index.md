@@ -6,7 +6,7 @@ has_children: true
 
 # Share a stax with your team
 
-Any stax becomes a team stax when you add someone. You both see the same tabs, next actions and context, so nobody chases work through a chat that scrolled away.
+Any stax becomes a team stax when you add someone. You both see the same tabs, next actions and context. Nobody chases work through a chat that scrolled away.
 
 | Solo stax | Team stax |
 |---|---|
@@ -21,6 +21,9 @@ Any stax becomes a team stax when you add someone. You both see the same tabs, n
 2. Select **Add collaborator** and enter their email.
 3. They accept the invite and see the same stax.
 4. Assign actions with `@handle`. Each person's work shows in their column.
+5. To change someone's role or remove them, use the share panel again. If the change fails to save, the panel says so and the row stays as it was.
+
+What you see in the share panel is who has access. You can check it.
 
 Now you can see who is on what without asking.
 
