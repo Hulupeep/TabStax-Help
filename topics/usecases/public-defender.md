@@ -8,11 +8,11 @@ nav_exclude: true
 
 Los Angeles, 15:20, 38 degrees. Marcus, a public defender, sits in his car outside the courthouse with the laptop on the steering wheel.
 
-At 15:30 he argues **People v. Ramirez**. This morning he was deep in two other cases: a plea on Johnson and a bail review on Flores. His browser is 40 tabs deep, and the DA's last email is somewhere in there.
+At 15:30 he argues **People v. Ramirez**. This morning he was deep in Johnson and Flores. His browser is 40 tabs deep, and the DA's last email is somewhere in there.
 
 ## The stax
 
-Marcus keeps one stax per case.
+One stax per case. Each holds a Mission (why), a Goal (the result) and a Next Action (who does what next).
 
 | Stax | Mission | Goal | Next Action |
 |---|---|---|---|
@@ -23,16 +23,16 @@ Marcus keeps one stax per case.
 ## What happens
 
 1. **Save the tabs.** With the TabStax extension the Ramirez stax holds the court portal, the motion draft, the DA thread, his jail visit notes and the guidelines.
-2. **Share it.** Earlier in the week he shared Ramirez with Dana, his paralegal, and Luis, his investigator.
+2. **Share it.** Dana, his paralegal, and Luis, his investigator, are on the Ramirez stax. So is Claude, connected over MCP. People and agents read the same stax.
 3. **Hand on from the phone.** Leaving the jail, he types `/t @dana build the discovery timeline` in Telegram. It lands as a card with her name on it.
 4. **Switch cases.** At 15:20 he closes Johnson and Flores and opens Ramirez. Only those tabs, only that next action.
-5. **Ask without scrolling.** He asks Claude, connected to HeyStax, "what is open on Ramirez?" It answers from the stax, with Dana's timeline card marked done.
+5. **Ask without scrolling.** He asks Claude "what is open on Ramirez?" It answers from the stax, with Dana's timeline card marked done.
 
 ## After
 
 Marcus walks in hot, but not scattered. The stax did the remembering. Johnson and Flores wait in their own stax, next action and all.
 
-**It is yours.** The case context sits in his account, not in one chat window or one tired head.
+**It is yours, and it travels.** The case context sits in his account, not in one chat window or one tired head. Telegram, the browser and Claude all opened the same stax.
 
 ## What works today
 

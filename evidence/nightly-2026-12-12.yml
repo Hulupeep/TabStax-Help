@@ -1,0 +1,26 @@
+# Ledger evidence observed by the help nightly on 2026-12-12.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused,
+# and the ledger plus its rendered page (about 200 KB) are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-12, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-09.yml.
+# No help nightly merged on 2026-12-10 or 2026-12-11, so this run covers product PRs merged since 2026-12-09 01:39Z.
+
+evidence_for_existing_entries:
+  shared-stax:
+    - "2026-12-12: tabstax-webapps#404 merged 2026-12-11 18:16Z: in the share panel, a refused role change, remove, invite revoke or share mode change now shows an error in the panel and leaves the row as it was, instead of looking saved. Vercel production deployment READY for df39104 (and the later fc65433). Stays live. Help page team-stax/index.md says so in one step."
+  cli:
+    - "2026-12-12: npm view heystax-cli version returns 0.1.13. heystax and @heystax/hey still 404 on npm."
+  llm-card-runner:
+    - "2026-12-12: tabstax#1835 merged 2026-12-10 18:23Z (refs #1556): cheap-first routing counts a worker only when its role and worker are bound to an active listener within its heartbeat grace. A token with no live listener no longer withholds ordinary cards from frontier listeners. Server side; no outside observation tonight. Help page several-workers-one-role.md says so in one line under the section already marked not yet seen in a browser."
+
+new_capabilities_not_added:
+  - "tabstax#1803 merged 2026-12-09 15:30Z (#1802): extension browser actions. A card or role queues a browser job; the TabStax extension runs the signed-in owner's own jobs every 5 minutes with the browser's existing session, after a per-site Allow on a new Browser actions page. Only action: a Substack draft (never publish), at most 10 a day. The PR says real Substack is not yet proven, and no Chrome Web Store release with it was observed tonight. Suggested new entry: id browser-actions, state unverified, terms ['browser actions', 'Allow Substack']. No page text until the entry exists."
+  - "tabstax#1797 merged 2026-12-09 (#1763): Substack drafter install fix. One owner's own worker install, as in the 2026-12-09 evidence. No page text."
+
+not_user_visible_tonight:
+  - "tabstax#1874, #1867, #1855, #1805: listener reliability (held blocked cards across retries, accepted reports after a late child error, repeated failure detection, skipped cards no longer starve work)."
+  - "tabstax#1873, #1856, #1854, #1860: OI peer watchdog and roster export (internal operations)."
+  - "tabstax#1871, #1775, tabstax-webapps#405: ADR gates in CI."
+  - "tabstax#1832, #1823, #1806, #1804, #1807, #1793, #1770: routine units, receipts, wake retries, Chief fallback pin, Hermes cutover checks, CI routine runner failover, agent_events_list compact page size."
+  - "Tabstax-web#80: blog article. Marketing site only."

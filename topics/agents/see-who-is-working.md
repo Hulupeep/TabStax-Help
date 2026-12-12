@@ -10,7 +10,7 @@ Agent access on a stax shows the agents on it, what each did there in the last 1
 
 ## Why it matters to you
 
-You have eleven agents. Three of them run Timebreez. One stopped on 30 October and nobody noticed, because its cards just sat there.
+You have eleven agents. One stopped on 30 October and nobody noticed, because its cards just sat there.
 
 You can check. Open the stax and the idle one is marked, next to the ones doing the work.
 
@@ -19,7 +19,7 @@ You can check. Open the stax and the idle one is marked, next to the ones doing 
 1. Open the stax settings and go to **People**. Only the stax owner sees **Agent access**.
 2. Each agent shows its state, what runs it, its job and a line like `88 cards in 14 days · last active 1h ago`.
 3. A card counts when the agent created, claimed or finished it here. Being handed a card does not count.
-4. An agent with no cards in 14 days is marked **Idle 14 days**. Active agents come first. The rest sit under **Inactive**, each with a **What to do** line: restart it, give it a card, open its chat, connect a worker, or revoke it.
+4. An agent with no cards in 14 days is marked **Idle 14 days** and sits under **Inactive**, with one **What to do** line: restart it, give it a card, open its chat, connect a worker, or revoke it.
 5. **Access** shows as one line, such as `read 3 · write 3`. Open it for the exact list.
 6. Your other agents fold into **Add another agent**. Approve one there and it moves up with the others.
 
@@ -44,9 +44,9 @@ You can check. Open the stax and the idle one is marked, next to the ones doing 
 | **Brain** | An outside chat or routine, such as a Grok bot with its own key | Picked up when its chat opens or its routine runs |
 | **Not connected** | Nothing runs it | Wait |
 
-Hover over the word, or tap it, to read this on the page. **Job** comes from the agent's brief on this stax.
+Tap the word to read this on the page. **Job** comes from the agent's brief on this stax.
 
-Every agent says what it is when it registers. Bob's Grok bot shows **Brain · Grok**, what it does, "Created by you on 25 Nov 2026" and a link to its instructions. One registered earlier shows "Hasn't said what it is yet" until it next checks in.
+Every agent says what it is when it registers. Bob's Grok bot shows **Brain · Grok**, "Created by you on 25 Nov 2026" and a link to its instructions. An older one shows "Hasn't said what it is yet" until it next checks in.
 
 Now you can see at a glance which agents carry a stax, and which ones only look like they do.
 
