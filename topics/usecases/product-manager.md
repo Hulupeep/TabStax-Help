@@ -25,8 +25,19 @@ One stax per stream.
 1. **Save the tabs.** With the TabStax extension each stax keeps its own tabs: the PRD, the Figma file, the filtered Jira board, the Slack channel.
 2. **Share each one.** Sarah and the designers are on Mobile redesign. Omar and the engineers are on API platform. They open the same tabs and next actions.
 3. **Use the gap.** At 11:45 Priya opens Mobile redesign. Only those tabs, and one next action: ask Sarah.
-4. **Hand it on.** She types `Confirm the handoff date @sarah` in the stax. It moves to Sarah's column.
+4. **Hand it on.** She types `Confirm the handoff date @sarah`. It moves to Sarah's column.
 5. **Ask without hunting.** Before the next meeting she asks Claude, connected to HeyStax, "what is open on API platform?" It answers from the stax.
+
+{% capture s %}
+{% include anim/node.html x=70 y=40 label="Priya" sub="11:45" kind="person" w=110 d=0.2 %}
+{% include anim/edge.html x1=125 y1=40 x2=215 y2=40 kind="write" d=0.6 %}
+{% include anim/node.html x=300 y=40 label="Mobile redesign" sub="one stax" kind="stax" w=160 d=1.0 %}
+{% include anim/edge.html x1=300 y1=66 x2=300 y2=114 kind="dispatch" d=1.4 %}
+{% include anim/node.html x=300 y=140 label="Sarah" sub="confirm handoff date" kind="person" w=170 d=1.8 %}
+{% include anim/edge.html x1=230 y1=62 x2=110 y2=118 kind="read" d=2.2 %}
+{% include anim/node.html x=70 y=140 label="Claude" sub="reads the stax" kind="agent" w=110 d=2.6 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 400 185" label="Priya writes one next action to the stax, it lands with Sarah, and Claude reads the same stax" caption="Priya writes one next action into Mobile redesign. It lands in Sarah's column. Claude reads the same stax when Priya asks what is open." svg=s %}
 
 ## After
 
