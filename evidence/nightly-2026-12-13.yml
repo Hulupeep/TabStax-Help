@@ -1,0 +1,33 @@
+# Ledger evidence observed by the help nightly on 2026-12-13.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused,
+# and the ledger plus its rendered page are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-13, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-12.yml.
+# Covers product PRs merged since the 2026-12-12 nightly (#209, 01:38Z).
+
+evidence_for_existing_entries:
+  cli:
+    - "2026-12-13: npm view heystax-cli version returns 0.1.13. heystax and @heystax/cli 404 on npm. Every CLI change below is repo CLI only."
+  routine-exec:
+    - "2026-12-13: tabstax#1885 merged 2026-12-12 05:46Z (CLI 0.19.0): a routine run over limits.max_input_tokens (default 1,000,000) or limits.max_cost_usd keeps its outcome, its receipt note starts 'OVER BUDGET:', and one card goes to the routine's role. Never stops the job. Repo CLI only; stays partial. Help page agents/bounded-runs.md has one row for it."
+    - "2026-12-13: tabstax#1886 merged 2026-12-12 06:51Z (CLI 0.22.0): heystax routine doctor --stax <id> [--fix] [--install] finds the unit a missed routine names, asks systemd why, and enables, wraps or starts it; findings go on the routine's alert card. Repo CLI only; stays partial. Help page chief/no-silent-failures.md lists it as step 4 under the partial badge. Suggested wording addition: 'heystax routine doctor repairs a missed routine's timer'."
+    - "2026-12-13: tabstax#1911 merged 2026-12-12 15:07Z (CLI 0.22.4): Claude Code hook noise never becomes the receipt reason. Internal."
+  frontier-swap:
+    - "2026-12-13: tabstax#1886 (CLI 0.22.0): a starved routine fire (quota spent) runs once more on the frontier brain from ~/.config/heystax/frontier.json, same receipt naming both brains; HeyStax MCP only with the routine's worker token; delete, go-ahead, token and send tools denied; at most HEYSTAX_ROUTINE_FALLBACKS_PER_DAY (default 12) per machine; HEYSTAX_ROUTINE_FALLBACK=off disables. tabstax#1911 says the first live fallbacks ran 12 Dec 12:30Z and 14:00Z. Repo CLI only; stays partial. Help page agents/swap-frontier-brain.md has a section and a diagram, under the page's partial badge."
+  no-silent-failures:
+    - "2026-12-13: production Supabase migrations list (read tonight) includes 20261212052600 blocked_worker_handoff and 20261212090000 loop_breaker_1891, so tabstax#1877 and #1901 are applied in production. Behaviour not observed from outside; no state change."
+
+new_capabilities_not_added:
+  - "tabstax#1901 merged 2026-12-12 07:34Z (#1891): loop breaker. When one role ends 6 released claims on one card in 60 minutes with no outside input, that role's claim on that card is refused with ACTION_UNAVAILABLE and wait_for_work stops offering it, until outside input, the card is done, or 6 hours pass. Other roles unaffected. Adds role_token_burn and runs_unmetered alarms. Migration loop_breaker_1891 is applied in production (observed 2026-12-13). Suggested new entry: id loop-breaker, state unverified, terms ['loop breaker', 'card_loop_broken'], wording 'a role that keeps re-claiming one card with nothing new is held off it for up to 6 hours'. Then one line on agents/claim-errors.md under ACTION_UNAVAILABLE and on chief/no-silent-failures.md."
+  - "tabstax#1778 merged 2026-12-12 06:24Z: roles that share the same listener fix share one Needs-you item and one defer card. Seen tonight in the production MCP tool description of stax_get ('Roles with identical nonempty allow_rules and copy_text share one item and one defer card'). Suggested: add to the setup or Needs-you entry as live. No help page covers listener refusals in Needs-you yet."
+  - "tabstax#1840 merged 2026-12-12 06:23Z: default frontier cap raised from 4 to 20 runs per role per hour (FRONTIER_RUNS_PER_HOUR). No help page names the cap."
+  - "tabstax#1689 merged 2026-12-12 06:24Z (#1658): a done on a peer_review card files one review card for the named reviewer. Suggested: add to the verified-done entry as unverified."
+  - "tabstax#1872 and #1887 merged 2026-12-12: builder listener PRs request guarded auto-merge, never for a PR that carries a migration (CLI 0.22.1). Repo CLI only."
+  - "tabstax#1880 merged 2026-12-12 02:49Z: extension share viewer no longer reports 'Copy failed' when the copy worked. Not in a Chrome Web Store release observed tonight."
+
+not_user_visible_tonight:
+  - "tabstax#1913, #1883, #1863, #1856: OI watchdog and audit."
+  - "tabstax#1910, #1865, #1874, #1877, #1808, #1829, #1828, #1814, #1818, #1794, #1810, #1836, #1830, #1827, #1825: listener, Chief and worker reliability."
+  - "tabstax#1882, #1843, #1837, tabstax-webapps#407: ADR gates, docs and a bounded read with no behaviour change."
+  - "tabstax#1868, #1862, #1767, #1766, #1737, #1722, #1713, #1690, #1640, #1783, #1838, #1831: campaign, media, CI listening, replay harnesses and shadow-only checks."

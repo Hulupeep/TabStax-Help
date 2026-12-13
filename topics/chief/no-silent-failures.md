@@ -10,9 +10,9 @@ When a role stops picking up its cards, a launcher goes quiet, or a scheduled jo
 
 ## Why it matters to you
 
-On 7 December three Content Intelligence timers failed on every run for 23 hours. Nobody was told. The work just did not happen.
+On 7 December three Content Intelligence timers failed on every run for 23 hours. Nobody was told.
 
-Silence is the worst failure. A red light you can fix. An empty queue that looks calm costs you a day.
+A red light you can fix. An empty queue that looks calm costs you a day.
 
 ## What HeyStax watches
 
@@ -32,15 +32,16 @@ The same problem on day five is the same card as on day one. HeyStax rewrites th
 
 Telegram follows a ladder. You get one message per kind a day, and only when the card is yours, you have no Chief, or your Chief left its card unclaimed for 2 hours.
 
-## Jobs on your own machine
+## Jobs on your own machine {% include badge-partial.html %}
 
 A timer on your machine is a HeyStax routine. The machine only runs it and leaves a receipt.
 
 1. Wrap the job: `heystax routine exec <routine> -- <your command>`.
-2. It starts a run, runs your command inside the routine's time limit, and ends the run as ok, empty or failed.
+2. It ends the run as ok, empty or failed, inside the routine's time limit.
 3. A slot with no receipt is a missed slot, and HeyStax cards it.
+4. Run `heystax routine doctor --stax <id> --fix` to repair a missed one. It finds the timer the routine names, asks why it stopped, and restarts or wraps it. Each finding goes on the routine's alert card.
 
-{% include badge-partial.html %} `heystax routine exec` is in the repo CLI (0.10.0 and later), not on npm yet. Run `heystax update` to get it.
+These are in the repo CLI, not on npm yet. Run `heystax update` to get them. The doctor needs 0.22.0.
 
 {% capture s %}
 {% include anim/node.html x=80 y=50 label="Timer" sub="no receipt" kind="agent" w=130 d=0.2 %}
