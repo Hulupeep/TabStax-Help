@@ -6,7 +6,7 @@ nav_order: 22
 
 # Swap Claude for Codex in one setting {% include badge-partial.html %}
 
-Your build listeners can run their hard cards on Claude Code or on Codex. One small file decides which. The next run follows it, with no restart.
+Your build listeners can run their hard cards on Claude Code or on Codex. One small file decides which. The next run follows it, with no restart. One more command moves every Claude builder to a new model.
 
 ## Why it matters to you
 
@@ -17,9 +17,9 @@ The brain is a part you can change. Your roles, briefs and cards stay where they
 ## How to do it
 
 1. Sign Codex in to the account you want it to use.
-2. On the worker machine, write `~/.config/heystax/frontier.json` with `{"runner":"codex"}`. Add `codex_home` to point at a separate Codex sign-in.
+2. On the worker machine, run `heystax fleet runner set codex`. It writes `~/.config/heystax/frontier.json` and keeps a backup. Add `codex_home` to the file to point at a separate Codex sign-in.
 3. The next build run uses `codex exec` with the same prompt and the same access.
-4. To go back, set `{"runner":"claude"}` or delete the file.
+4. To go back, run `heystax fleet runner set claude`.
 5. To force one choice for a session, set `HEYSTAX_FRONTIER=codex` or `claude`.
 
 ## What never swaps
@@ -28,7 +28,7 @@ The brain is a part you can change. Your roles, briefs and cards stay where they
 - Runs held to edit-only autonomy. Only Claude can be held there.
 - Roles with a custom prompt, and listeners that already run Kimi or Codex.
 
-The first live swap on 8 December caught two content roles by mistake. CLI 0.12.1 limits the swap to build runs with their own worktree. Run `heystax update` before you switch.
+Run `heystax update` before you switch.
 
 ## When a cheap brain runs dry
 
@@ -37,6 +37,7 @@ A routine on a cheap brain can find its quota spent. With CLI 0.22.0, that run t
 - One retry per run, never a loop. The receipt names both brains.
 - The retry gets HeyStax only, with the routine's own access. Delete, go-ahead, key and send tools are off.
 - At most 12 retries a day per machine. Set `HEYSTAX_ROUTINE_FALLBACK=off` to turn it off.
+- A routine whose job lives in a machine unit is not improvised. Its receipt says so and gives the repair, `heystax routine doctor --fix --install`.
 
 {% capture s %}
 {% include anim/node.html x=80 y=40 label="Routine" sub="cheap brain" kind="agent" w=130 d=0.2 %}
@@ -49,4 +50,19 @@ A routine on a cheap brain can find its quota spent. With CLI 0.22.0, that run t
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 420 180" label="A routine whose cheap brain is out of quota runs once more on the brain frontier.json names, and leaves one receipt" caption="The routine starts on a cheap brain. Its quota is spent. It runs once more on the brain your frontier.json names, Claude or Codex, and leaves one receipt that names both." svg=s %}
 
-Now you can move your hard work to whichever plan has room, and a dry quota no longer loses the night's run.
+## Move every builder to a new model
+
+Sunday evening. You want all 20 Claude builders on a new model. Before, that was a file per listener and a restart each.
+
+With CLI 0.25.0, it is one command.
+
+1. Run `heystax fleet status`. It lists each listener's role, brain, model, and whether it is mid-card.
+2. Run `heystax fleet model set claude-opus-5-5 --dry-run` to see what would change. Then run it without `--dry-run`.
+3. HeyStax tests the model with one short call first, and stops if it does not answer.
+4. It switches one listener at a time. A listener mid-card is never restarted. It waits up to 30 minutes, and is named at the end if it is still busy.
+5. A listener that is not back within 5 minutes returns to its old model and is flagged.
+6. To undo, run `heystax fleet model rollback <tag>`.
+
+Only builders switch. Your Chief, reviewers, Codex and Kimi listeners are listed with the reason and left alone. Add `--also <role>` for another role that builds in its own worktree.
+
+Now you can move your hard work to whichever plan has room, or every builder to a new model, in one step.
