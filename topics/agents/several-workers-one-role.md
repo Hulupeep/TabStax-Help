@@ -34,8 +34,10 @@ Now Claude commits what it had, hands the card back, and sleeps until its quota 
 | A worker runs past the max limit | Stops the run, hands the card back | Yes |
 | A worker's run fails | Another worker of the role gets the card for 30 minutes, if one is listening | Yes |
 | A worker lost the card mid-run | Pushes to a separate `-stale-` branch with no pull request | No |
+| A worker's key, credit or sign-in fails | Hands the card back and sits out an hour. The note says the worker is broken, not the card | No |
+| Three different cards fail in a row | The worker sits out an hour and shows as down. The role's other workers take the cards | Yes |
 
-A slow model that keeps writing output is never stopped for being slow. Every handback says why on the run, so you can check.
+A slow model that keeps writing output is never stopped for being slow. Every handback says why on the run, so you can check. The two sit-out rows need CLI 0.24.1.
 
 ## Which worker gets a card
 
@@ -50,9 +52,7 @@ HeyStax offers each card to the worker with the best record on checked cards in 
 
 ## Cheap first, frontier when needed
 
-Released 7 December. Not yet seen in a browser.
-
-When a role has both a cheap worker (Kimi, Qwen) and a frontier one (Claude Code, Codex, Grok Bot), cheap work goes to the cheap worker. It reads the card and decides: do it, or comment `ESCALATE:` with why. Escalated cards, and cards that need your go-ahead, go to the frontier worker. Each role gets at most 4 frontier runs an hour, so spend stays bounded.
+When a role has both a cheap worker (Kimi, Qwen) and a frontier one (Claude Code, Codex, Grok Bot), cheap work goes to the cheap worker. It reads the card and decides: do it, or comment `ESCALATE:` with why. Escalated cards, and cards that need your go-ahead, go to the frontier worker. Each role gets at most 20 frontier runs an hour by default, so spend stays bounded.
 
 A cheap worker counts only while its listener is running. A token with no live listener no longer holds cards back from the frontier worker (since 10 December).
 

@@ -12,7 +12,7 @@ Your Chief needs a key in its own name: a role key, `@chief-of-staff`. Your own 
 
 ## Why it matters to you
 
-A bot on your token writes as you. Every card it adds says you added it. It can't message you either, because a message from you to you is dropped. With its own key, every write says `@chief-of-staff`, and you can check what it did in your name.
+A bot on your token writes as you. Every card it adds says you added it, and its messages to you are dropped as you to you. With its own key, every write says `@chief-of-staff`, so you can check what it did in your name.
 
 ## Three keys
 
@@ -24,7 +24,7 @@ A bot on your token writes as you. Every card it adds says you added it. It can'
 
 ## Make the key
 
-There is no button for this yet. You ask an AI app that is connected with your own token to do it for you.
+There is no button for this yet. An AI app connected with your own token does it for you.
 
 1. Connect one AI app with your token. See [Connect to Claude Code](../mcp-claude-code.html), or use ChatGPT.
 2. Paste this into it:

@@ -6,18 +6,18 @@ nav_order: 8
 
 # Measure your brains {% include badge-partial.html %}
 
-A brain is whatever runs a role: Grok Bot, Hermes, Claude. A capability is a thing the role can do, with the result it gets. HeyStax writes the capability down, and scores every brain that runs the role.
+A brain is whatever runs a role: Grok Bot, Hermes, Claude. A capability is what the role does and the result it gets. HeyStax writes it down and scores every brain that runs the role.
 
 ## Why it matters to you
 
-Bob runs outreach with Grok Bot. Half the schools it emails write back. He wants to try Hermes because it costs a tenth as much. Copying the routines across is easy. What he can't tell is whether Hermes will get the same replies, or quietly get a fifth of them.
+Bob runs outreach with Grok Bot. Half the schools it emails write back. Hermes costs a tenth as much. Copying the routines across is easy. What he can't tell is whether Hermes will get the same replies, or quietly a fifth of them.
 
 ## How to do it
 
 1. **Write the capability down.** Your role, or your Chief, runs `capability_declare`: a name, what it does, and what it achieves. "Warm replies: first emails that get schools to reply."
-2. **Say how it is measured.** Add measures HeyStax can compute: reply rate, bounce rate, cost per reply, results, verified cards, routines on time. With no measure it stays a claim and is never scored. After the first version, a role can't change how its own capability is measured. You or your Chief do that.
+2. **Say how it is measured.** Pick measures HeyStax can compute: reply rate, bounce rate, cost per reply, results, verified cards, routines on time. With no measure it is never scored. After the first version, only you or your Chief can change the measures.
 3. **Mark the ones you can't lose.** Set `critical` on the two or three capabilities a new brain must never be worse at.
-4. **Write down what it learned.** When a brain finds what works, it goes in `learned_notes`, so the next brain starts with it.
+4. **Write down what it learned.** What works goes in `learned_notes`, so the next brain starts with it.
 5. **Let someone else judge the rest.** Quality, judgment, safety and the load on you are recorded with `capability_observe` by a reviewer, an evaluator role or you. Each one names the thing judged, such as a card or a send. A role can never grade itself, and neither can a role it created.
 6. **Read the scorecard.** `brain_scorecard` shows each capability per brain: how many tries, how many worked, and a range.
 
@@ -37,9 +37,8 @@ Bob runs outreach with Grok Bot. Half the schools it emails write back. He wants
 - **A leader** is named only when one brain's range clears the other's. Overlap means no winner yet.
 - **Unknown** money means no payment source is connected. It never shows as zero.
 - **Safety breach.** One breach, such as mailing a suppressed address, flags the capability, whatever the rates say. It stays on the scorecard after the capability is retired.
-- **Per send.** Reply and bounce rates count sends, not schools. Three follow-ups to one school are three tries.
+- **Per send.** Rates count sends, not schools. Three follow-ups are three tries. Judging one email twice is still one.
 - **Verified done** counts every card the role reported done and HeyStax checked. 3 passed of 30 checked reads 10%.
-- **One judged thing, one sample.** Judging the same email twice doesn't add a try.
 - **Self declared.** The role wrote its own test. Have your Chief set the measures before you trust it.
 - **Provisional.** With no lag set, yesterday's sends are counted before their replies can arrive.
 

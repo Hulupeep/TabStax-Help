@@ -1,0 +1,26 @@
+# Ledger evidence observed by the help nightly on 2026-12-14.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused,
+# and the ledger plus its rendered page are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-14, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-13.yml.
+# Covers product PRs merged since the 2026-12-13 nightly (#210, 01:38Z).
+
+evidence_for_existing_entries:
+  cli:
+    - "2026-12-14: npm view heystax-cli version returns 0.1.13 (last published 2026-03-14). Every CLI change below is repo CLI only."
+  frontier-swap:
+    - "2026-12-14: tabstax#1961 merged 2026-12-13 18:46Z (CLI 0.25.0, #1907): heystax fleet status; heystax fleet model set <model|default> tests the model with one claude call, then switches Claude builder listeners one at a time by a systemd drop-in, never restarts a mid-card listener (waits --wait-minutes, default 30), restores a listener not back within 5 minutes, then worker_profile_set; --dry-run, --only, --also; heystax fleet model rollback <tag>; heystax fleet runner set claude|codex writes frontier.json with a backup. Repo CLI only; stays partial. Help page agents/swap-frontier-brain.md has a section under the page's partial badge."
+    - "2026-12-14: tabstax#1933 merged 2026-12-13 (CLI 0.23.1, #1932): a routine fallback that meets a unit-only routine says so on the receipt and gives the repair (heystax routine doctor --fix --install). Repo CLI only. One bullet on agents/swap-frontier-brain.md."
+  worker-routing:
+    - "2026-12-14: tabstax#1951 merged 2026-12-13 13:26Z (CLI 0.24.1, #1950): a key, credit, sign-in or 401 failure hands the card back like a quota stop (no failed try) and the worker sits out an hour; three different cards failing in a row sit the worker out an hour and report it down through worker_health_report. Repo CLI only; stays partial. Two rows on agents/several-workers-one-role.md."
+    - "2026-12-14: tabstax#1840 (merged 2026-12-12, evidence 2026-12-13) raised the default frontier cap from 4 to 20 runs per role per hour. agents/several-workers-one-role.md now says 20."
+
+new_capabilities_not_added:
+  - "tabstax#1944 and #1952 merged 2026-12-13 (CLI 0.24.0, #1943): the named reviewer of a peer_review card can record its verdict from a listener run; heystax task review pass|fail '<reason>' --card <id> for Codex or Kimi runs. Needs the MCP deployment from the same PR; not observed tonight. Suggested: add to the verified-done or peer-review entry as unverified, then one line on agents/asks-and-checks.md."
+  - "tabstax#1947 merged 2026-12-13 (CLI 0.23.3, #1905): listener runs may call agent_brief_get and agent_brief_update for their own role. Fix; no help page names the refusal."
+
+not_user_visible_tonight:
+  - "tabstax#1948 (role_token_burn alarm wording), #1929 (ADR 0022), #1921 (wait_for_work skips cards waiting on their check), #1949 (tests), #1942, #1940 (builder branches): internal."
+  - "tabstax-webapps#409 (ADR 0022 lint): internal. tabstax-webapps#406: Team timesheets no longer show last week's sheets under this week's header; a fix with no help page change."
+  - "Tabstax-web#87: a blog post on the marketing site. No help page change."
