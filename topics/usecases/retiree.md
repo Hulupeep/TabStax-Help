@@ -32,7 +32,20 @@ Mary keeps two stax. She shares **Foundations** with her daughter Sinead, and **
 
 Mary opens one stax and moves one thing. Retirement is a plan, not an absence of work.
 
-**You set the edges.** Sinead sees Foundations. Joan sees Second Act. Neither sees the other.
+**You set the edges.**
+
+{% capture s %}
+{% include anim/node.html x=200 y=40 label="Mary" sub="one next step each" kind="person" w=160 d=0.2 %}
+{% include anim/edge.html x1=170 y1=66 x2=110 y2=104 kind="write" d=0.6 %}
+{% include anim/edge.html x1=230 y1=66 x2=290 y2=104 kind="write" d=0.8 %}
+{% include anim/node.html x=100 y=130 label="Foundations" sub="pension, health" kind="stax" w=150 d=1.1 %}
+{% include anim/node.html x=300 y=130 label="Second Act" sub="volunteering, course" kind="stax" w=150 d=1.3 %}
+{% include anim/edge.html x1=100 y1=156 x2=100 y2=184 kind="read" d=1.7 %}
+{% include anim/edge.html x1=300 y1=156 x2=300 y2=184 kind="read" d=1.9 %}
+{% include anim/node.html x=100 y=210 label="Sinead" sub="sees Foundations" kind="person" w=150 d=2.2 %}
+{% include anim/node.html x=300 y=210 label="Joan" sub="sees Second Act" kind="person" w=150 d=2.4 %}
+{% endcapture %}
+{% include anim/figure.html viewbox="0 0 400 250" label="Mary shares Foundations with Sinead and Second Act with Joan; neither sees the other stax" caption="Mary keeps one next step on each stax. Sinead sees Foundations. Joan sees Second Act. Neither sees the other." svg=s %}
 
 ## What works today
 

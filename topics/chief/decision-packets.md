@@ -12,7 +12,7 @@ A decision packet is a short brief of what changed on a stax since your Chief la
 
 On 8 December a cheap card run read 924,000 tokens to do one small job. Most of it was the same history, sent again on every call.
 
-Your Chief does not need the whole world each time it wakes. It needs what moved. That keeps it fast, cheap and swappable.
+Your Chief does not need the whole world each time it wakes. It needs what moved.
 
 ## How it works
 
@@ -28,6 +28,6 @@ The packet only shows what your Chief can already read. It grants nothing new.
 
 ## What each run cost
 
-A worker on CLI 0.9.3 or later sends its tokens and cost on `run_end`. Claude Code runs report their own. A custom runner writes one line per model call to the file named in `HEYSTAX_USAGE_FILE`. Nothing reported stays unknown, never zero.
+A worker on CLI 0.9.3 or later sends its tokens and cost on `run_end`. A custom runner writes one line per model call to the file named in `HEYSTAX_USAGE_FILE`. A run that reports nothing shows as unknown, never zero.
 
 Now you can let any brain run your Chief and know what each wake cost.

@@ -12,7 +12,7 @@ A new key can't see anything. You grant it each stax it should run, once per sta
 
 ## Why it matters to you
 
-You set the edges. The Chief works on the stax you name and nowhere else. You can take any stax back in one call.
+You set the edges. The Chief works on the stax you name and nowhere else. You take any stax back in one call.
 
 ## Grant it
 
@@ -40,6 +40,8 @@ A grant covers one stax. When you make a new stax, grant it again.
 
 ## Take it back
 
-Ask your app to call `agent_deauthorize` for chief-of-staff on that stax. Its open claims there are released. Roles it created on that stax stop with it.
+Ask your app to call `agent_deauthorize` for chief-of-staff on that stax. Its open claims there are released.
+
+Want the grant to end on its own? Add `expires_at` with a date when you grant it.
 
 Now you can hand a stax to your Chief and know exactly where its reach ends.
