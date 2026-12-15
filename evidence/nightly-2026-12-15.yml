@@ -1,0 +1,28 @@
+# Ledger evidence observed by the help nightly on 2026-12-15.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused,
+# and the ledger plus its rendered page are too large to retype through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-15, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-14.yml.
+# Covers product PRs merged since the 2026-12-14 nightly (#211, 01:39Z).
+
+evidence_for_existing_entries:
+  cli:
+    - "2026-12-15: npm view heystax-cli version returns 0.1.13. Every CLI change below (0.25.1 to 0.25.3) is repo CLI only."
+  card-references:
+    - "2026-12-15: the production HeyStax MCP server's instructions, seen through a connected HeyStax client, say every card in a tool result carries display_ref and card_url. The MCP half is live; the board, Find a card and /card/<ref> page are still not browser-checked, so the entry stays partial. team-stax/card-references.md now has a What works today table that says so."
+  verified-done:
+    - "2026-12-15: tabstax#1958 merged 2026-12-14 02:26Z (#1956, after #1921). The production wait_for_work schema now reads: a card you reported done that still waits on its check (a reviewer's verdict or a proof) is not offered back to you until the verdict; a fail offers it again, a pass closes it; waiting_on_check counts those. Schema only; no card was claimed. One line and one table row on agents/asks-and-checks.md."
+  chief-role-create:
+    - "2026-12-15: tabstax supabase/functions/mcp/role-packs.ts has MAX_ROLES_PER_STAX = 10, which matches 'up to 10 roles' on chief/stax-access.md. The production agent_authorize schema offers access read, work or full, crm_read, go_ahead, manage_roles and an optional expires_at. chief/stax-access.md now names expires_at."
+
+new_capabilities_not_added:
+  - "tabstax#1965 merged 2026-12-14 07:07Z (#1937): outcome_inventory is in the production MCP tool list seen through a connected HeyStax client: what finished on a stax in a UTC day or window, from HeyStax's own rows (card closures with who closed them, routine receipts and missed fires), paginated, one stax per call, owner or a role with actions_read; diagnose true lists which read tools you can reach. Schema only; not called. Suggested: new entry outcome-inventory, state live, then one section on chief/results.md."
+  - "tabstax#1964 merged 2026-12-14 02:26Z (CLI 0.25.1): a card whose earlier PR was closed unmerged now gets a new PR from the listener, with the same guarded auto-merge request. Repo CLI only (partial). Suggested: one line on agents/ship-on-go-ahead.md once a ledger entry exists."
+  - "tabstax#1975 merged 2026-12-14 05:29Z (CLI 0.25.3): heystax routine exec names the CLI version on every routine receipt (runner 'heystax 0.25.3 routine exec on <host>'). Repo CLI only. Suggested: one line on chief/no-silent-failures.md."
+  - "tabstax#1931 and #1925 merged 2026-12-14 07:05Z: daily pollers that file one 'Screen today's X posts (N)' or 'Screen today's videos (N)' card for @content-intelligence. The X poller ships off (x_watch.enabled false). Not observed running. Suggested: planned or unverified under the conversation-listening entry."
+
+not_user_visible_tonight:
+  - "tabstax#1969 (ADR 0027 retention gate), #1967 (listener PRs keep the ADR impact line, CLI 0.25.2), #1919 (lean tool list shows routine_run_start and routine_run_end; production tools seen tonight include both): internal."
+  - "Tabstax-web#90: a blog post on the marketing site. No help page change."
+  - "TabStax-Help #211: tonight's baseline."
