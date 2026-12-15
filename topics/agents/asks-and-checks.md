@@ -42,6 +42,8 @@ You, or your Chief, put a check on a card: a page must return 200, or pull reque
 
 The role doing the work can't set or change its own check. If you mark the card done yourself, that counts, and it is noted as your call.
 
+While a card waits on its check, its role is not offered it again. A fail hands it back. A pass closes it.
+
 Page checks fetch only public https pages on port 443. Never an IP address, an internal name, or a page behind a redirect.
 
 A pull request check reads the GitHub repo linked to the stax. For a private repo, give HeyStax your own GitHub token for that stax with `github_check_token_set`. Only you can set it. Without it, a private repo shows as unreachable, not as the role's mistake.
@@ -55,6 +57,7 @@ A pull request check reads the GitHub repo linked to the stax. For a private rep
 | A page check on a card; a failed check reopens it with the reason | live, seen on 13 Nov 2026 |
 | A merged pull request as a card's check, on a public repo | live, offered in production on 16 Nov 2026 |
 | Your own GitHub token, so a pull request check can read a private repo | live, offered in production on 19 Nov 2026 |
+| A card waiting on its check stays out of its role's queue until the verdict | live, offered in production on 15 Dec 2026 |
 
 ## Let a role earn its reach
 
