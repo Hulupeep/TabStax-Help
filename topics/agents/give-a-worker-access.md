@@ -12,9 +12,9 @@ A worker uses only what its folder has been given. You choose each kind of acces
 
 ## Why it matters to you
 
-Gaia replies to a bug in Telegram. The card lands on your builder at 16:00. If the builder cannot see the data, it guesses, or stops with "can't reproduce".
+Gaia reports a bug in Telegram. The card lands on your builder at 16:00. If the builder cannot see the data, it guesses, or stops with "can't reproduce".
 
-Your Claude may be signed in to everything. A worker running alone is not, on purpose. You set the edges, so a card at 03:00 cannot change production.
+A worker running alone is not signed in to everything, on purpose. You set the edges, so a card at 03:00 cannot change production.
 
 ## What a worker can reach
 
@@ -29,7 +29,7 @@ Your Claude may be signed in to everything. A worker running alone is not, on pu
 
 1. `cd` into the worker's folder.
 2. Run `heystax db set-read-url` on its own line.
-3. In a repo linked to Supabase it shows the database and asks only for the password. Otherwise paste the `postgres://` address. Neither is shown on screen.
+3. In a repo linked to Supabase, type only the password. Otherwise paste the `postgres://` address. Neither shows on screen.
 4. Restart the listener: `systemctl --user restart 'heystax-listen-*'`.
 5. Check it: `heystax db read "select now()"` prints one row.
 
@@ -37,7 +37,7 @@ Use a staging database, ideally with a read-only login. Never point a worker at 
 
 ## Check what a worker can reach
 
-Run `heystax access` in the folder. It lists code, branch and pull request, data, and logs, with the fix for each gap. `heystax status` and `heystax listen --install` show the same list.
+Run `heystax access` in the folder. It lists each kind of access above, with the fix for each gap. `heystax status` and `heystax listen --install` show the same list.
 
 The worker runs it before it starts. A card that needs something missing comes back blocked with that fix, not a guess.
 

@@ -8,7 +8,7 @@ nav_exclude: true
 
 Ciarán's father died on Sunday. He is numb, and everyone still asks him "what happens now?"
 
-The funeral home, the priest, the death notice, the music, the photos, the relatives, the costs. Each small thing feels huge, because he has to remember it, do it and feel it.
+The funeral home, the priest, the death notice, the music, the photos, the costs. Each small thing feels huge, because he has to remember it, do it and feel it.
 
 ## The stax
 
@@ -26,7 +26,7 @@ Ciarán keeps one stax, **Dad's Farewell**, and shares it with his sister Orla.
 2. **One card in the Must lane.** "Ring the funeral home" sits at the top. Nothing else asks for him today.
 3. **A date he can see.** He adds Friday to the stax.
 4. **Orla takes her share.** She picks the music and adds "Ask Aunt Mary to do a reading" for herself.
-5. **Close it from the phone.** After the call he replies `/done` in Telegram.
+5. **Close it from the phone.** After the call he replies `/done` to the HeyStax Telegram bot.
 
 ## After
 
