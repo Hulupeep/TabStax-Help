@@ -12,7 +12,7 @@ Type `@handle` in a next action on a shared stax and it goes to that person.
 
 ## Why it helps
 
-You and Rob look at the same list. Without names on it, nobody knows who is doing what. With `@rob`, the action leaves your column and lands in his. No meeting, no Slack message.
+You and Rob look at the same list. Without names, nobody knows who is doing what. With `@rob`, the action lands in his column. No meeting, no Slack message.
 
 ## How to do it
 
@@ -21,11 +21,9 @@ You and Rob look at the same list. Without names on it, nobody knows who is doin
 3. A blue **Assigning to @rob** badge appears under the input.
 4. Press **Enter**.
 
-The action moves to Rob's column and reads "Review the DNS config". He sees it in his **Mine** filter. You stay its creator; he is its assignee.
+The action lands in Rob's column as "Review the DNS config", and in his **Mine** filter. You stay its creator. He is its assignee.
 
 ## Where it works
-
-The same badge and result on every surface that adds a next action:
 
 | Surface | Where you type |
 |---|---|
@@ -38,9 +36,9 @@ The same badge and result on every surface that adds a next action:
 
 | Rule | Detail |
 |---|---|
-| Collaborators only | Anyone else gets *"@handle is not a collaborator on this stax"*. |
-| First mention wins | With several `@` mentions, only the first assigns. |
-| Shared stax only | On a solo stax, `@handle` is plain text. |
+| Collaborators only | Anyone else gets *"@handle is not a collaborator on this stax"* |
+| First mention wins | With several `@` mentions, only the first assigns |
+| Shared stax only | On a solo stax, `@handle` is plain text |
 
 Now you can hand work to a teammate without leaving the stax you are in.
 
