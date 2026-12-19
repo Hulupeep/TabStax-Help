@@ -1,0 +1,32 @@
+# Ledger evidence observed by the help nightly on 2026-12-19.
+# Not yet applied to _data/ledger.yml: git push to this repo is still refused,
+# and the ledger (106 KB) plus its rendered page (98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-19, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-15.yml.
+# Covers product PRs merged since the 2026-12-15 nightly (#212, 01:39Z). No nightly PR ran on 16, 17 or 18 Dec.
+# Every "seen in production" line below comes from the production MCP tool list and tool
+# schemas exposed through a connected HeyStax client tonight. Schemas only; no write tool was called.
+
+evidence_for_existing_entries:
+  cli:
+    - "2026-12-19: npm view heystax-cli version returns 0.1.13 (latest). Repo CLI reached 0.43.0 (tabstax#2222). Every CLI change below is repo CLI only."
+  routine-exec:
+    - "2026-12-19: still repo CLI only (npm 0.1.13). tabstax#2222 merged 2026-12-19 00:17Z: routines read the model router on every fire (CLI 0.43.0)."
+  board-needs-you:
+    - "2026-12-19: tabstax#2143 merged 2026-12-18 12:03Z and #2144 merged 12:57Z. The production stax_get schema now folds every never-connected waiting role and every not-set-up nightly role into ONE Needs-you item (kind connect_bots). When one of the owner's signed-in computers is online, it offers a one-tap start (stax_start_waiting_roles) instead of a copy step. stax_start_waiting_roles is in the production tool list (owner only, never an agent token)."
+
+new_capabilities_not_added:
+  - "tabstax#2201 merged 2026-12-18 22:12Z (#2188): pool_scorecard is in the production tool list. One row per brain with runs, quota run-outs, spend (billed, plus list-equivalent for subscription runs), cards done, checks passed and failed, cost per accepted result and an estimated regret where a cheaper qualified model could have done the card; also lists subscriptions about to reset with half or more of their quota unused. Owner token only. Suggested entry pool-scorecard, state live; one section on chief/measure-your-brains.md."
+  - "tabstax#2210 merged 2026-12-18 22:30Z (#2199, #2200) and #2229 merged 2026-12-19 00:26Z (#2225): routines_audit is in the production tool list. It lists each routine on a stax with what its profile is missing (where it runs, outcome, acceptance, example output), flags instructions that are only a pointer, and names active routines that run outside HeyStax's runner and scheduled launchers no routine names. The production routine_set schema now requires runs_where and outcome for a new routine (ROUTINE_PROFILE_REQUIRED). Suggested entry routine-profile, state live."
+  - "tabstax-webapps#413 merged 2026-12-18 23:53Z (tabstax#2219): Routines panel on the stax page, showing each routine's state, outcome, where it runs and its last fires. Vercel production deployment dpl_2AcanCUhmRaESjNLCE7nrziN1U8z READY for commit 34e9b96. Not seen signed in. Suggested entry routines-panel, state live (deploy evidence), wording 'the stax page lists each routine with its state, outcome, where it runs and its last fires'."
+  - "tabstax#2148 merged 2026-12-18 19:16Z (#1180): the production stax_get schema carries a 3-check Setup scorecard (a mission, every dated goal has a target, every role working within 3 days), with a score of 0 to 3 and one fix that reuses the Needs-you step. Suggested entry setup-scorecard, state live (MCP); no dashboard view observed."
+  - "tabstax#2207 merged 2026-12-18 23:00Z (#2196): the production next_actions_add schema takes goal_id, 'the stax goal this card serves', defaulting to the stax's first open goal. Suggested: add to the goal-plan entry's evidence, then one line on team-stax/assigning-actions.md."
+  - "tabstax#2182 (#2181), #2209 (#2197), #2221 (#2218): the production next_actions_add schema takes needs {work_type, size}: work types ops, code, public_writing, customer_message, creative, research, review, media, planning; sizes small, medium, hard; left out, the work type is inferred. The router picks the cheapest qualified model per work type. Suggested entry card-needs-router, state live for the card field, unverified for the router choice."
+  - "tabstax#2071 merged 2026-12-17 (#2069): the production next_actions_add schema takes standing: true, a permanent log or scoreboard that stays out of worker queues and refuses new assignments and completion. Owner only. Suggested entry standing-card, state live."
+  - "tabstax#2206 (#2195), #2220 (#2217): every role's done gets an acceptance method by default, and the default follows the work type. Code merged; not observed from outside tonight. Suggested: unverified under verified-done."
+  - "tabstax#2234 merged 2026-12-19 00:50Z (#2205): outcome webhooks routed through HookTunnel count as card acceptance. Not observed from outside. Suggested: unverified."
+
+not_user_visible_tonight:
+  - "Around 120 other tabstax PRs merged 15 to 19 Dec: CI routing (Sengi, local runners), Specflow kit and replay, operational intelligence alerts, SLIs and canaries, allocator and lease fencing, budget reservations, listener fixes, agy shim. Internal; no help page change."
+  - "Tabstax-web#92, #97, #100, #102: blog posts on the marketing site. No help page change."
