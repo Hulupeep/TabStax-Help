@@ -14,7 +14,7 @@ Monday, 08:00. Your receipt says 24 cards moved. That tells you your roles were 
 
 ## What the work earned
 
-1. **Connect a source.** With your own token, ask your AI app to run `outcome_connect` on the stax. Pick `stripe` (a restricted read key, then the webhook secret) or `webhook` (your product posts signups and trials, signed).
+1. **Connect a source.** On the stax page, use the **Connect Stripe** box: paste a restricted read key, press **Find products**, tick what this stax sells. The key never goes through a chat. Or ask your AI app to run `outcome_connect` with your own token, for Stripe or a signed signup `webhook`.
 2. **Replies count already.** Every reply your CRM records becomes an outcome. Nothing to connect.
 3. **Read it.** Ask for `outcomes_list`. You get each reply, signup and payment, newest first, and a summary per stax for 7 and 30 days.
 4. **See who earned it.** Each one is credited to the role, and the card, whose CRM send to that organisation came last in the 60 days before. No send, no credit, but it still counts for the stax.

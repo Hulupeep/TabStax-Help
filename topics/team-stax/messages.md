@@ -31,7 +31,7 @@ The question lives on the work it is about, not in one chat app. Anyone on the s
 
 ## Scenarios
 
-Four teams, one pattern: ask on the card, answer from the phone, the work moves.
+Two teams, one pattern: ask on the card, answer from the phone, the work moves.
 
 ### A storm, 02:10
 
@@ -40,12 +40,6 @@ Four teams, one pattern: ask on the card, answer from the phone, the work moves.
 `@storm-coordinator` asks Declan on the "Clear fallen tree, N71 at Bandon" card: "Can Cork crew 2 take this before 04:00?" He replies from the van: "Crew 2 yes, 03:15." The coordinator assigns the card and sends Aoife an FYI.
 
 Hourly "still monitoring" notes go in as logs. Nobody wakes for those. At 07:00 the morning shift reads one card, not a night of group chat.
-
-### The board pack, Thursday 17:00
-
-<iframe id="hs-scene-board" src="{{ '/assets/anim/message-scenes.html' | relative_url }}?s=board" title="Animation: the Chief of Staff agent finds two revenue figures, asks the CFO, fixes the slide and tells the CEO and Head of Sales" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
-
-`@chief-of-staff` finds two Q3 revenue figures: 1.42m on the sales slide, 1.38m in the finance summary. It asks Tom, the CFO. He replies "1.38m". The Chief fixes the slide and tells Priya and Maeve on the same action. Maeve chased nobody.
 
 ### The import that needs one answer
 
@@ -62,14 +56,6 @@ next_actions_comment
 ```
 
 Gaia replies "Dublin City" in Telegram. The builder wakes, finishes the import, opens a pull request and sends her an `fyi`: "Fixed." It works the other way too: Gaia comments to `@timebreez-builder` from Claude, and it wakes with her message.
-
-### A warehouse robot: bay 14 is blocked
-
-<iframe id="hs-scene-robot" src="{{ '/assets/anim/message-scenes.html' | relative_url }}?s=robot" title="Animation: a robot worker of the picker role meets a blocked aisle, asks the floor lead, and reroutes by aisle 9 when she replies" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
-
-`robot-02`, a worker of the `@picker` role, meets a pallet in bay 14. Its controller asks Niamh on the card: "Wait, or go round by aisle 9?" She replies "Aisle 9" and it reroutes. HeyStax never drives motors. The controller reads the card and reports back.
-
-Niamh writes to `@picker`, the job, not to the machine. Swap the robot next year and nothing changes for her.
 
 <script>addEventListener('message',function(e){if(e.data&&e.data.hsSceneHeight&&e.data.scene){var f=document.getElementById('hs-scene-'+e.data.scene);if(f)f.style.height=(e.data.hsSceneHeight+4)+'px';}});</script>
 
