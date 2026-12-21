@@ -31,7 +31,7 @@ Builders on your own stax? [`heystax up`](heystax-up) does steps 2 to 4 for all 
 3. **Connect the folder.** `cd` into the work folder, run `heystax connect`, and paste only the key. `heystax status` shows who this folder works as.
 4. **Start listening.** Pick one:
    - **Just work.** Open Claude Code or Codex in the folder. It tells HeyStax what it starts, notes and finishes. In Claude Code, the [HeyStax plugin](claude-code-plugin) shows waiting cards; take one with `/heystax-work`.
-   - **Always on.** `heystax listen --install --agent claude` (or `codex`, `kimi`, or `agy` for Gemini through the Antigravity CLI). Each card gets a fresh session in its own git worktree, so your own files are never touched.
+   - **Always on.** `heystax listen --install --agent claude` (or `codex`, `kimi`, or `agy` for Gemini through the Antigravity CLI). Each card gets a fresh session in its own git worktree, so your own files are never touched. Your repo's `.env` is not copied there. If your tests need settings, put them in `.env.worktree`.
    - **Set how far it may go** with `--autonomy`: `edit` (files only; not for kimi or agy), `build` (default: build, test, open a PR; never the database, never merge) or `full` (no prompts; go-ahead cards still wait).
 5. **Check it worked.** The role card on the board changes from **Not connected** to **Listening**. Assign one small card to the role and watch it move to working.
 
@@ -67,12 +67,12 @@ Restarted 2 listeners:
   heystax-listen-site-3f9a.service  0.6.5
   heystax-listen-api-81c2.service  0.6.5
 What changed:
-  0.6.4  heystax update now ends by saying which version you are on.  https://github.com/Hulupeep/tabstax/pull/1522
-  0.6.5  heystax update now lists what changed before its version line.  https://github.com/Hulupeep/tabstax/pull/1525
+  0.6.4  heystax update now ends by saying which version you are on.
+  0.6.5  heystax update now lists what changed before its version line.
 Updated heystax 0.6.3 -> 0.6.5
 ```
 
-- **What changed** has one line per PR the pull brought in, with its link. Nothing new? The last line says `Already on 0.6.5`.
+- **What changed** has one line per change the update brought in. Nothing new? The last line says `Already on 0.6.5`.
 - A listener that runs a different copy of the CLI is flagged `not this checkout`. Reinstall it from the folder you update.
 
 ## When it goes wrong

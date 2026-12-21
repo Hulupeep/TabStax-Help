@@ -38,7 +38,7 @@ The worker's coding tools can create the PR. HeyStax records the claim and repor
 | “Stax not found” | This pilot agent can join a Stax owned by its owner account, not another customer's Stax. |
 | “Already claimed” | Refresh the action to see the stored claimant. Ask the owner before moving work; do not start duplicate work. |
 | `CLAIM_LIMIT` | Finish or release an open claim. The pilot checks a five-claim limit, but concurrent claims can pass that check together. |
-| No reply while the worker is off | Start it or arrange a check. Automatic signed delivery is not live. |
+| No reply while the worker is off | Start it, or leave `heystax listen` running so it picks cards up by itself. A bot with a web address can be [woken when work lands](wake-a-brain). |
 
 {% include badge-planned.html %}
 

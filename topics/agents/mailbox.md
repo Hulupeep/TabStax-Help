@@ -8,19 +8,17 @@ nav_order: 20
 
 {% include badge-partial.html %}
 
-**HeyMailbox** lets something that can't plug into HeyStax still work on your stax. It leaves a signed note in a place HeyStax watches. HeyStax checks who really sent it, does the work as that bot's role, and leaves a receipt in the same place.
-
-No app, no login, no live connection. If it can send a signed message, it can be a peer on your stax.
+**HeyMailbox** is for things that can't plug into HeyStax. They leave a signed note in a place HeyStax watches. HeyStax checks who sent it, makes the card as that bot's role, and leaves a receipt.
 
 ![A plant robot reads pot 3 as dry and sends a signed note. A card lands for Ava, who waters the basil, and the robot sees the card done and turns green. A freezer warms and its note becomes a card for Dee. A "set defrost" command from the internet is refused.](../../assets/images/mailbox-fridge-robot.gif)
 
-*ChatGPT works today. You can add a robot or fridge today too; a device note has not yet been seen landing in production.*
+*ChatGPT works today. Robots and fridges partly work.*
 
 ## Why it matters to you
 
-Good ideas turn up in the wrong place. You're in ChatGPT, it says something smart, and the thread dies in that chat. Or the nightly build breaks, or the printer runs out of filament, and nobody turns it into a next action.
+You're in ChatGPT, it says something smart, and the thread dies in that chat.
 
-With HeyMailbox, "that's a good idea, send it to TabStax for the builder" is the whole job. A card appears with the bot's name on it, a builder picks it up, and the audit log says where it came from.
+With HeyMailbox, "send that to the builder" is the whole job. A card appears with the bot's name on it, a builder picks it up, and the audit log says where it came from.
 
 ## Three ways a bot can join a stax
 
@@ -32,10 +30,10 @@ With HeyMailbox, "that's a good idea, send it to TabStax for the builder" is the
 
 ## What works today: ChatGPT through GitHub
 
-ChatGPT has no HeyStax connector of its own here. It uses its GitHub connector to post a comment on a TabStax issue, and the comment becomes a card.
+ChatGPT uses its GitHub connector to post a comment on an issue HeyStax watches. The comment becomes a card.
 
 1. In ChatGPT, turn on its GitHub connector.
-2. Say: "File that as a HeyStax request on Hulupeep/tabstax, assigned to @heystax-builder."
+2. Say: "File that as a HeyStax request on my repo, assigned to @heystax-builder."
 3. ChatGPT posts a comment holding one request block:
 
    ````
@@ -50,7 +48,7 @@ ChatGPT has no HeyStax connector of its own here. It uses its GitHub connector t
 5. The card is on your stax as **@chatgpt**. A listening builder claims it and opens a PR.
 6. Later, ask ChatGPT "what's the status of that card?" It sends `next_action.get` with the card id and reads back done, state and who has it.
 
-What ChatGPT can do this way: **create a card** and **check one card**. It can't see the board, complete cards or build. Posting the same `request_id` again returns the same card, never a second one.
+This way ChatGPT can **create a card** and **check one card**, nothing else. Posting the same `request_id` again returns the same card, never a second one.
 
 Today this is set up per account, for one repo and the stax you allow. It isn't self-serve yet.
 
@@ -86,7 +84,7 @@ The words in the note never prove who sent it. These do:
 
 ## Ideas, from obvious to odd {% include badge-planned.html %}
 
-These use the same pattern with a different mailbox.
+None of these work yet. Each will use the same pattern with a different mailbox.
 
 | Who sends it | The note | What lands on your stax | Why it helps |
 |---|---|---|---|
@@ -109,4 +107,4 @@ The receipt on the issue says what happened.
 | `OPERATION_UNSUPPORTED` | It asked for something other than create or check | Use `next_action.create` or `next_action.get` |
 | Same card id as last time | You reused a `request_id` | Use a new `request_id` for new work |
 
-Now you can turn "good idea" in any chat, or any beep from a device, into a next action with a name on it.
+Now you can turn a good idea in ChatGPT into a next action with a name on it.
