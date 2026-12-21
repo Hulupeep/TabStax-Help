@@ -31,8 +31,8 @@ Builders on your own stax? [`heystax up`](heystax-up) does steps 2 to 4 for all 
 3. **Connect the folder.** `cd` into the work folder, run `heystax connect`, and paste only the key. `heystax status` shows who this folder works as.
 4. **Start listening.** Pick one:
    - **Just work.** Open Claude Code or Codex in the folder. It tells HeyStax what it starts, notes and finishes. In Claude Code, the [HeyStax plugin](claude-code-plugin) shows waiting cards; take one with `/heystax-work`.
-   - **Always on.** `heystax listen --install --agent claude` (or `codex`, or `kimi`). Each card gets a fresh session in its own git worktree, so your own files are never touched.
-   - **Set how far it may go** with `--autonomy`: `edit` (files only), `build` (default: build, test, open a PR; never the database, never merge) or `full` (no prompts; go-ahead cards still wait).
+   - **Always on.** `heystax listen --install --agent claude` (or `codex`, `kimi`, or `agy` for Gemini through the Antigravity CLI). Each card gets a fresh session in its own git worktree, so your own files are never touched. Your repo's `.env` is not copied there. If your tests need settings, put them in `.env.worktree`.
+   - **Set how far it may go** with `--autonomy`: `edit` (files only; not for kimi or agy), `build` (default: build, test, open a PR; never the database, never merge) or `full` (no prompts; go-ahead cards still wait).
 5. **Check it worked.** The role card on the board changes from **Not connected** to **Listening**. Assign one small card to the role and watch it move to working.
 
 ## What one listener run does
@@ -60,24 +60,20 @@ Nobody has to approve a push by hand at 02:00. If Claude Code refused a step, th
 
 ## Keep it up to date
 
-Bob pulls a fix at 18:00 and wants to know it took. `heystax update` pulls the CLI, builds it and restarts every listener on the computer. Then it tells you where you landed.
+`heystax update` pulls the CLI, builds it, restarts every listener on the computer and tells you where you landed.
 
 ```
 Restarted 2 listeners:
   heystax-listen-site-3f9a.service  0.6.5
   heystax-listen-api-81c2.service  0.6.5
 What changed:
-  0.6.4  heystax update now ends by saying which version you are on.  https://github.com/Hulupeep/tabstax/pull/1522
-  0.6.5  heystax update now lists what changed before its version line.  https://github.com/Hulupeep/tabstax/pull/1525
+  0.6.4  heystax update now ends by saying which version you are on.
+  0.6.5  heystax update now lists what changed before its version line.
 Updated heystax 0.6.3 -> 0.6.5
 ```
 
-- **What changed** has one line per PR the pull brought in, with its link. Read the PR for the full story.
-- Nothing new to pull? The last line says `Already on 0.6.5`.
-- The numbers come from the build on disk, so they are what your listeners now run.
-- A listener that runs a different copy of the CLI shows that copy's version and is flagged `not this checkout`. Reinstall it from the folder you update.
-
-Now you can see in one line which version every worker on this computer is running.
+- **What changed** has one line per change the update brought in. Nothing new? The last line says `Already on 0.6.5`.
+- A listener that runs a different copy of the CLI is flagged `not this checkout`. Reinstall it from the folder you update.
 
 ## When it goes wrong
 
@@ -86,9 +82,8 @@ Now you can see in one line which version every worker on this computer is runni
 | The key prompt eats the next line | Run `heystax connect` on its own line, then paste only the key. Or `heystax connect --key-file <(read -rs K && printf %s "$K")`. |
 | The role says **Not connected** | Nothing is listening for that role. Run step 4 in the right folder. Tap the label to read why. |
 | A card says **Stalled since** | It was claimed, but no worker is alive on it. Start the worker again, or reassign the card. |
-| Codex exits with "unexpected argument '--full-auto'" | Run `heystax update`. From CLI 0.5.15 the listener runs Codex with `--sandbox workspace-write`, and older installs are fixed on their next run. |
 | A card has a note naming a refused step | Claude Code blocked it. Allow the step in the file the note names, or do it yourself. |
-| **Needs you** lists refused `heystax task show` or `heystax access` | Run `heystax update`. From CLI 0.5.17 every Claude listener allows HeyStax's own steps, with no reinstall. |
+| Codex exits on `--full-auto`, or **Needs you** lists a refused `heystax task show` | Run `heystax update`. Newer builds fix both on the next run, with no reinstall. |
 | A card says **Escalated** | It failed three times. The card's Listener note says why, and, with Telegram linked, you get one message with the reason. Fix the cause, then press **Clear** on the card. |
 | The work landed in the wrong role | You connected the wrong folder. Run `heystax connect` again in that folder. |
 | The worker says it cannot see the data | Give the folder a database to read. See [Give a worker what it needs](give-a-worker-access). |

@@ -37,7 +37,7 @@ Now Claude commits what it had, hands the card back, and sleeps until its quota 
 | A worker's key, credit or sign-in fails | Hands the card back and sits out an hour. The note says the worker is broken, not the card | No |
 | Three different cards fail in a row | The worker sits out an hour and shows as down. The role's other workers take the cards | Yes |
 
-A slow model that keeps writing output is never stopped for being slow. Every handback says why on the run, so you can check. The two sit-out rows need CLI 0.24.1.
+A stopped run opens no pull request: its branch waits for the next worker. A slow model that keeps writing is never stopped for being slow, but every run has a [token limit](bounded-runs). Every handback says why.
 
 ## Which worker gets a card
 
@@ -50,11 +50,21 @@ HeyStax offers each card to the worker with the best record on checked cards in 
 | A worker is out of quota, revoked or silent for 15 minutes | It is never chosen |
 | The role has one worker | Nothing changes |
 
+## One listener, several engines
+
+You can also give one listener a list: Codex first, then Claude Code, then Kimi. If the first is out of quota or its sign-in fails, the same card goes to the next one at once, and the card gets a note.
+
+1. Run `heystax update`.
+2. Write an engines file: a name, the runtime (`codex`, `claude-code`, `agy` or `kimi`), its command, its models and who bills it. Keep keys in a separate `envFile`; they are never logged.
+3. Start it with `heystax listen --engines <file.json>`.
+
+An engine that is out waits for its reset, or an hour when the reset is unknown. An engine whose models are too small for the card is skipped. A listener never runs Opus or Fable from this file.
+
 ## Cheap first, frontier when needed
 
 When a role has both a cheap worker (Kimi, Qwen) and a frontier one (Claude Code, Codex, Grok Bot), cheap work goes to the cheap worker. It reads the card and decides: do it, or comment `ESCALATE:` with why. Escalated cards, and cards that need your go-ahead, go to the frontier worker. Each role gets at most 20 frontier runs an hour by default, so spend stays bounded.
 
-A cheap worker counts only while its listener is running. A token with no live listener no longer holds cards back from the frontier worker (since 10 December).
+A cheap worker counts only while its listener is running.
 
 {% capture s %}
 {% include anim/node.html x=70 y=60 label="Card" sub="@builder" kind="action" w=110 d=0.2 %}

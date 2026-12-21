@@ -2,7 +2,7 @@
 nav_exclude: true
 ---
 
- #Heystax use cases
+ #HeyStax use cases
 ---
 
 ## 1. Consultant With Three Clients and No Time (Lighting Brothers / Swedish Dept of Education)
@@ -100,7 +100,7 @@ You bounce between random tabs, lose the “world state” of each project, and 
 
 Each project gets its own **world**:
 
-* **“Heystax MVP – Build”**
+* **“HeyStax MVP – Build”**
 * **“Book – Chapter 4 Editing”**
 * **“AI Tool – ClaimAlert Experiments”**
 * **“Landing Page Tests – May”**
@@ -118,7 +118,7 @@ When your focus shifts:
 * Your manuscript, references, and last edit notes pop up.
 * The Start Page says:
 
-  * *“Fix section on Heystax use cases”*
+  * *“Fix section on HeyStax use cases”*
   * *“Tighten intro paragraph”*
 
 You’re not “figuring out what to do”. You’re simply **continuing**.

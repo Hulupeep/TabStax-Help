@@ -1,0 +1,31 @@
+# Ledger evidence observed by the help nightly on 2026-12-20.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-20, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-19.yml.
+# Covers product PRs merged since the 2026-12-19 nightly (#221, 01:39Z).
+# Every "seen in production" line comes from the production MCP tool list and tool schemas
+# exposed through a connected HeyStax client tonight. Schemas only; no write tool was called.
+
+evidence_for_existing_entries:
+  decision-packet:
+    - "2026-12-20: tabstax#2269 merged 2026-12-19 07:59Z (rebuild of #1715, #1704). decision_packet_get, decision_packet_apply and decision_packet_ack are in the production tool list. get leases one packet (8k target, 12k guard) for the caller's own role, returns the same packet while the lease is live, and no_op means no model call. apply takes one decision per item keyed by idempotency_key, stores decisions before anything runs (a retry repeats nothing), and refuses a card that moved as CONFLICT. ack moves the cursor and is refused (ACK_INCOMPLETE) while an item has no decision; need_more items come back on the next get. This is the durable server-side pending set the entry called a later slice. Suggested: drop 'Read only' from the evidence; state stays live."
+  outcome-events:
+    - "2026-12-20: tabstax#2288 merged 2026-12-19 09:41Z (#2287). The production outcome_connect schema takes stripe_products (prod_ ids) to scope a Stripe connection to what one stax sells, and creates the Stripe webhook endpoint itself when the key has Webhook Endpoints: Write. tabstax-webapps#414 merged 2026-12-19 09:46Z: a Connect Stripe box on the stax page (owner only; restricted key, Find products, tick products; the key is never returned). Vercel production deployment dpl_CbmZJtLhHkfZkektTAvy1bQHoK43 READY for 07f8dd8. Not seen signed in. Suggested wording addition: 'or use the Connect Stripe box on the stax page, scoped to the products the stax sells'."
+  cli-listen:
+    - "2026-12-20: tabstax#2279 merged 2026-12-19 08:43Z (CLI 0.53.0): heystax listen --install --agent agy runs Gemini through the Antigravity CLI as a first-class worker; --autonomy edit is refused for agy as for kimi. Repo CLI only: npm view heystax-cli version returns 0.1.13 on 2026-12-20."
+  cli:
+    - "2026-12-20: npm view heystax-cli version returns 0.1.13 (last modified 2026-03-14)."
+
+new_capabilities_not_added:
+  - "tabstax#2295 merged 2026-12-19 10:18Z (#1784): next_actions_prioritise is in the production tool list. to: top makes a card the next one its assigned role takes (most recent top first); normal puts it back in normal order. Order only; go-ahead, blocked and waiting rules unchanged. Owner or the Chief. Suggested entry queue-priority, state live, wording 'put a card first in its role's queue'; one line on agents/several-workers-one-role.md or team-stax/assigning-actions.md."
+  - "tabstax-webapps#415 merged 2026-12-19 09:46Z (tabstax#2289): Clear your stax at dash.heystax.ai/stax/triage, one owned stax at a time, quietest first: Keep, Freeze, Get it working, Archive, Delete (asks twice), Skip; personal stax only ever suggested Keep. Vercel production deployment dpl_3pviMG5t8gi9d5Cgq5TZFQMy83Gz READY for 7dc3bac. Not seen signed in. Freeze is a tag only today (workers do not skip frozen stax yet). Suggested entry stax-triage, state live (deploy evidence); one section on working-with-stax.md."
+  - "tabstax#2265 merged 2026-12-19 09:44Z (rebuild #1787, #1780): attachment_upload_url, attachment_get_url, attachment_link_add and attachment_list are in the production tool list. A photo, video, audio or PDF up to 25 MB attaches to a card through a signed upload URL. Suggested entry card-attachments, state live (MCP); CLI heystax task files is repo only."
+  - "tabstax#2282 merged 2026-12-19 09:03Z (#2278): github_check_token_copy is in the production tool list (the Chief can give a new stax the owner's read-only GitHub check access). Suggested: add to pr-check-private-repo evidence."
+  - "tabstax#2275, #2332 (#2276, #2318): repeat_watch is in the production tool list. Internal loop guard; no page needed."
+  - "tabstax#2250 (#2237): next_actions_add takes outcome_id in the production schema. tabstax#2213 (#2197): work types and quality floors in the router. tabstax#2270: CRM credits signups and payments to campaign and touch. Not observed beyond schemas; evidence only."
+
+not_user_visible_tonight:
+  - "About 55 other tabstax PRs merged 19 to 20 Dec: Specflow routing profiles and pre-flight, owner model rules, per-run token stops, allocator cost per harness and model, OI loop stops and dead-man switches, ADR gates, stale-PR rebuilds, Chief recovery fixes, extension Substack auto-publish within caps (#1813, one owner's install). Internal or not observable; no help page change."
+  - "Tabstax-web: nothing merged in the window."

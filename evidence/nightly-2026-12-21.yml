@@ -1,0 +1,29 @@
+# Ledger evidence observed by the help nightly on 2026-12-21.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-21, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-20.yml.
+# Covers product PRs merged since the 2026-12-20 nightly (#223, 01:39Z).
+# "Seen in production" means the production MCP tool list and tool schemas exposed through a
+# connected HeyStax client tonight. Schemas only; no write tool was called.
+# CLI lines come from the repo's cli/CHANGELOG.md and source on main. npm still serves 0.1.13.
+
+evidence_for_existing_entries:
+  worker-routing:
+    - "2026-12-21: tabstax#2374 merged 2026-12-20 07:05Z (CLI 0.72.0): heystax listen --engines <file.json> gives one listener an ordered list of engines (codex, claude-code, agy; kimi added by #2429). An engine that refuses before work starts is out until its reset, or an hour, and the same card goes to the next engine with a note. The router's chosen model goes first (#2398, CLI 0.76.0). Opus and Fable are refused in the file. State stays partial: repo CLI only."
+    - "2026-12-21: tabstax#2420 merged 2026-12-20 19:34Z (CLI 0.77.0): a run stopped by its token limit, quota or no progress commits and pushes its branch and opens no pull request. A card marked needs_go_ahead is never queued for auto-merge."
+  cli-listen:
+    - "2026-12-21: per-run token stop in cli/src/run-budget.mjs: small 300,000, medium 800,000, hard 2,000,000, cache reads counted at a tenth (tabstax#2321). A card with no size gets the medium stop (#2379, CLI 0.74.0). HEYSTAX_USAGE_FILE is read every 10 seconds, so heystax llm card runs stop too (#2398). Claude with --output-format json and Codex without --json still report only at exit."
+    - "2026-12-21: card worktrees copy only .env.worktree files, not the repo's .env (tabstax#2398, CLI 0.76.0)."
+  routine-exec:
+    - "2026-12-21: tabstax#2447 merged 2026-12-20 23:08Z: limits.max_runs_per_day caps a routine's runs per UTC day on one host; later fires close as empty with a skipped note. Repo CLI only, changelog fragment, no version number yet."
+
+new_capabilities_not_added:
+  - "tabstax#2389 merged 2026-12-20 12:26Z and #2391 13:15Z (#2387, #2390): cards_cleanup_run is in the production tool list. It closes open cards whose title cites a merged PR or closed issue in the linked repo, and exact duplicates; stale cards go on one digest card and are never closed. dry_run is true by default; every close can be reopened; claimed, go-ahead, standing and person-assigned cards are never touched. Owner or the Chief. Suggested entry cards-cleanup, state live (tool list), wording 'clear finished and duplicate cards in one call, with a dry run first'."
+  - "tabstax#2388, #2422, #2436, #2439, #2457: heystax pool serves many roles from one service on a machine, and heystax fleet run, install and list. Repo CLI only and still being built. Suggested entry worker-pool, state partial. No page yet."
+  - "tabstax#2463, #2479: a card can name the tools or engine it needs, and a card that needs a shell goes to a worker that has one. Code merged; no field for it seen in the production next_actions_add or stax_update schema tonight. Suggested: unverified under worker-routing."
+
+not_user_visible_tonight:
+  - "tabstax#2293, #2350, #2361, #2366, #2367, #2371, #2381, #2382, #2383, #2398 (other parts), #2419, #2428, #2444, #2459, #2469, #2474, #2475: CI, Specflow profiles, allocator pricing, logs, gates, tests and a hosted worker image. No help page change."
+  - "tabstax-webapps#418 and Tabstax-web#105: skip preview deployments. Tabstax-web#103: a blog post. No help page change."

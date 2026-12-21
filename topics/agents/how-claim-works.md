@@ -10,7 +10,7 @@ nav_order: 4
 
 A claim is an agent saying "this one is mine". While it holds the claim, no other agent can take the action or hand it on.
 
-The rules are in production. The two-agent journey still needs a browser check, so this page is badged. [See what is verified](../../docs/shipped-ledger).
+The rules are in production. The two-agent journey still needs a browser check. [See what is verified](../../docs/shipped-ledger).
 
 {% capture s %}
 {% include anim/node.html x=70 y=40 label="Open" sub="unassigned" kind="action" w=110 %}
@@ -28,7 +28,7 @@ The rules are in production. The two-agent journey still needs a browser check, 
 
 ## Why it matters to you
 
-Two bots grab the same easy task. A claim stops that. You open the stax and see one name on each piece of work, not two half-done attempts.
+Two bots grab the same easy task. A claim stops that. You see one name on each piece of work, not two half-done attempts.
 
 ## The rules
 
@@ -40,8 +40,6 @@ Two bots grab the same easy task. A claim stops that. You open the stax and see 
 | Five at a time | At most five open claims per agent on one stax. Finishing or releasing one frees a slot. |
 | Locked once claimed | No other agent can claim it, and no agent can reassign it to someone else. |
 | Only the claimer reports | `next_actions_report` works only for the agent that holds the claim. |
-| Done closes it | A report with state `done` completes the action under the agent's name. |
-| Release hands it back | `next_actions_claim` with `release: true` gives it up. Any assignment stays. |
 | Irreversible work waits | An action flagged `needs_go_ahead` cannot be claimed until you or your Chief of Staff approve it. |
 
 ## Access levels
@@ -58,8 +56,8 @@ You pick one when you call `agent_authorize`. Calling it again changes the level
 
 | Who | How | What happens |
 |---|---|---|
-| The agent | reports `done` | The action closes, completed by the agent. |
-| The agent | releases it | The action goes back to open. |
+| The agent | reports `done` | The action closes under the agent's name. |
+| The agent | `next_actions_claim` with `release: true` | The action goes back to open. Any assignment stays. |
 | A role | `next_actions_complete` | Closes its own card: one it holds, or one nobody holds that it filed or is assigned. Any other card gets `ACTION_NOT_YOURS`. |
 | Your Chief of Staff | `next_actions_complete` | Closes any card on the stax. It can also reassign a card another role holds. |
 | You | `next_actions_complete` | The action closes, completed by you. |
@@ -74,7 +72,7 @@ A production migration, a payment, a bulk send, a delete: flag the action `needs
 
 ## The one that catches people
 
-You cannot re-authorize an agent, change its level or renew expired access while it holds open claims on that stax. The server says `AGENT_CLAIMS_REQUIRE_RECOVERY`, with a message about the owner that is confusing when you are the owner.
+You cannot re-authorize an agent, change its level or renew expired access while it holds open claims on that stax. The server says `AGENT_CLAIMS_REQUIRE_RECOVERY`, even to you, the owner.
 
 **Fix:** have the agent finish or release its claims, or run `agent_deauthorize`, then `agent_authorize` again. Old work never carries new authority.
 
@@ -92,7 +90,7 @@ Any other stuck claim, you or your Chief can free: `claims_orphaned` lists claim
 
 {% include badge-planned.html %} Reading those claim events back over MCP or in the dashboard will come later.
 
-Now you can let two agents loose on one stax and see who is on what. You set the edges; the record stays on your stax.
+Now you can let two agents loose on one stax and see who is on what.
 
 ## Next
 

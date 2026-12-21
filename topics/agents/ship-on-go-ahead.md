@@ -8,18 +8,18 @@ nav_order: 11
 
 {% include badge-partial.html %}
 
-A builder role writes the change and opens a pull request. Your Chief of Staff gives the go-ahead. Then the release runs itself: the database change, then the deploy.
+A builder role opens a pull request. Your Chief of Staff gives the go-ahead. The last step, a release that runs itself, is only partly built.
 
 ## Why it matters to you
 
-Today the builder stops at the pull request. You open a terminal, paste a release script and watch it run. You are the last step of every change.
+Today the builder stops at the pull request. You paste a release script and watch it run. You are the last step of every change.
 
-With this, the change goes live while you are on the school run.
+The go-ahead works today. The release that runs itself is coming.
 
 ## How it works
 
 1. **The builder ships the PR.** A card assigned to `@timebreez-builder` ends with a branch and a pull request, noted on the card.
-2. **The card asks for a go-ahead.** Anything that touches production is flagged as needing one. Workers cannot approve their own work.
+2. **The card asks for a go-ahead.** Anything that touches production is flagged as needing one. Workers cannot approve their own work, and a flagged card's pull request is never set to merge by itself (repo CLI 0.77.0).
 3. **The Chief gives the go-ahead.** It checks the change against your mission and Never rules. You can give it yourself instead.
 4. **CI applies it.** {% include badge-partial.html %} For HeyStax itself, the release job is built: each merge gets a plan, and it applies only when the owner runs it. For your own products, this will come later.
 5. **The card closes with proof.** {% include badge-planned.html %} The release job will note what went live and when, on the same card.
@@ -46,9 +46,9 @@ With this, the change goes live while you are on the school run.
 
 Bob runs a small payroll product. At 13:40 he tells his Chief, "staff need to see their leave balance on the payslip."
 
-The Chief adds a card for `@timebreez-builder`. The builder writes the change, with a new database column, and opens a pull request by 14:02. The card asks for a go-ahead because it touches production.
+The Chief adds a card for `@timebreez-builder`. By 14:02 there is a pull request with a new database column, so the card asks for a go-ahead.
 
-The Chief checks it against "never touch a closed pay period" and gives the go-ahead at 14:09. Today Bob still runs the release himself.
+The Chief checks it against "never touch a closed pay period" and says yes at 14:09. Bob runs the release himself.
 
 ## What stays yours
 
@@ -60,6 +60,6 @@ The Chief checks it against "never touch a closed pay period" and gives the go-a
 
 {% include badge-planned.html %} Deploy on merge for your own products, such as Timebreez. A release that fails will stop, put the error on the card and message you.
 
-Now you can hand a change to a role and see it reach production, with every step signed on the card.
+Now you can hand a change to a role and approve it once, with every step signed on the card.
 
 **Read next:** [Connect a worker to a role](connect-a-worker) · [Roles, workers and their keys](roles-workers-tokens)
