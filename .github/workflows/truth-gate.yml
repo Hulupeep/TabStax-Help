@@ -7,7 +7,7 @@ on:
 
 jobs:
   truth:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.SENGI_ENABLED == 'false' && 'ubuntu-latest' || fromJSON(vars.SENGI_RUNS_ON || '["sengi-basic-2-ubuntu-2404"]') }}
     steps:
       - uses: actions/checkout@v4
         with:
