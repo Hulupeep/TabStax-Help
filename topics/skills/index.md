@@ -6,20 +6,20 @@ has_children: true
 
 # Teach your roles skills
 
-A **skill** is how a role does its work, written once in plain words. It lives in your HeyStax account. Every brain that takes the role's seat loads it at the start of each card.
+A **skill** is how a role does its work, written once in plain words. It lives in your HeyStax account, and every brain in the role's seat loads it on each card.
 
 ## Why it matters to you
 
 Tuesday, 16:40. You correct @sales-bot's follow-up for the third time, the same way. Next week a cheaper model takes the seat and you explain it again.
 
-Write the correction once as a skill. Whoever works the role reads it on every card: Claude, Codex, Grok Bot, a person. You never paste it, and nobody needs your repo.
+Write the correction once as a skill. Whoever works the role reads it on every card: Claude, Codex, a person. You never paste it again.
 
 ## How to do it
 
-1. **Open [dash.heystax.ai/skills](https://dash.heystax.ai/skills).** Sign in. Your roles start on house rules only.
-2. **Start from the library, or write your own.** The library has proven skills, like `sales-call` and `cold-call-phone`. Press **New skill** to write one in your own words.
+1. **Open [dash.heystax.ai/skills](https://dash.heystax.ai/skills).** Your roles start on house rules only.
+2. **Start from the library, or write your own.** The library has skills like `sales-call` and `cold-call-phone`. Press **New skill** to write your own.
 3. **Press Give to a role.** Pick the role. Its next card loads the skill.
-4. **Fix it when the role gets it wrong.** Open the skill, press **Edit the method**, say what changed and save. You get a new version, and the roles move to it.
+4. **Fix it when the role gets it wrong.** Press **Edit the method**, say what changed and save. The roles move to the new version.
 5. **Check it runs.** Each skill shows which roles have it and when it was last used.
 
 <img src="{{ "/screenshots/skills/after-phone.jpg" | relative_url }}" alt="The Skills page on a phone: each skill on one row with its version, the roles that have it, and a Give to a role button" width="260" style="display: block; margin: 20px auto;">
@@ -41,8 +41,8 @@ Or ask your Chief: "Give @sales-bot a skill for follow-ups." It writes the skill
 
 - **Private by default.** Your skills are only in your account. Another HeyStax account never sees them.
 - **The library is read-only.** Giving a library skill to a role copies it into your skills, so you can change your copy.
-- **Saved versions never change.** A fix is a new version. You can see who saved each one, you or a role.
-- **Facts stay on the stax.** A skill that holds an email address, a phone number, a key or a big euro figure is refused on save, with the line that broke the rule. Put those on the stax as cards and dates.
+- **Saved versions never change.** A fix is a new version, and you can see who saved each one.
+- **Facts stay on the stax.** A skill holding an email address, a phone number, a key or a big euro figure is refused on save, with the line that broke the rule.
 
 Now you can teach a role once, swap its brain, and see which method ran on every card.
 
