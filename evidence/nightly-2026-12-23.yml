@@ -1,0 +1,30 @@
+# Ledger evidence observed by the help nightly on 2026-12-23.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-23, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-22.yml.
+# Covers product PRs merged since the 2026-12-22 nightly (#236, opened 01:35Z).
+# "Seen in production" means the production MCP tool list and tool schemas exposed through a
+# connected HeyStax client tonight, and Vercel production deployments of tabstax-webapps.
+# Reads only; no write tool was called. npm still serves heystax-cli 0.1.13.
+
+evidence_for_existing_entries:
+  goal-plan:
+    - "2026-12-23: plan_set, plan_check and plan_apply are all in the production MCP tool list. The ledger entry says to flip to live when they show there: suggested state live. tabstax#2615 merged 2026-12-22 13:44Z (from the PR title): plan routes beyond cold email, a kill rule and a retire lever. The production plan_check schema tonight describes routes with orgs_per_deal (one yes from an association, insurer, district or franchise brings many). Kill rule and retire lever not stated in the schema: unverified."
+  decision-packet:
+    - "2026-12-23: tabstax#2640 merged 2026-12-22 17:59Z (from the PR title): the decision packet carries the stax story. Not stated in the production decision_packet schema tonight. Suggested: unverified until seen."
+
+new_capabilities_not_added:
+  - "tabstax#2579 merged 2026-12-22 08:46Z: route_to_done_plan is in the production tool list. Dry run only, writes nothing. Per open unclaimed card it plans split (into child cards), reroute (to a role that has the tool), ask (one precise question) or none, with a reason. Never plans a claimed card, one waiting on a go-ahead or one assigned to a person. Suggested entry route-to-done, state live, wording 'see, card by card, whether work should be split, rerouted, asked about or left, before anything changes'."
+  - "tabstax#2633 and #2636 merged 2026-12-22: mission_goals_trigger and mission_goals_apply are in the production tool list. A mission edit, a completed goal or an incident fires one synthesis card for @chief-of-staff (nothing when the mission and goals are unchanged). Each proposed goal needs a probe, a target date and an expected effect; spend, send or publish commitments need a go-ahead; a conflict with the stax's rules holds the goal. Suggested entry mission-goals, state live."
+  - "tabstax-webapps#423, #424 and #425 merged 2026-12-22: a stax story page at /stax/<id>/story (mission, goals, the route from the last plan check, roles with run state, a live line of real events; then what needs you, edit mission, goals and rules in place, give a plan suggestion to the Chief; then campaigns and Working now). Vercel production deployments for 7e1d12a, 34bd9a1 and ba95388 are READY. Not seen signed in. Suggested entry stax-story, state live (deploy observed), page text only after the entry exists."
+  - "tabstax#2531 merged 2026-12-22 13:37Z: run and routine receipts carry cost fields. The production receipt_get schema tonight has a cost section (status none_reported when no run reported a cost). Suggested: evidence under the receipt entry, live."
+  - "tabstax#2617 merged 2026-12-22 13:39Z (from the PR title): parked cards are never offered or claimable. Not stated in the production work_next schema tonight. Suggested: unverified under plan-states."
+  - "tabstax#2634 merged 2026-12-22 16:22Z (from the PR title): a zero-token pre-flight gate before a listener run, and a card that keeps bouncing is quarantined. Repo CLI. Suggested: partial under cli-listen."
+  - "tabstax#2588, #2584, #2580, #2606 (from PR titles): two Codex logins count as separate pools; idle listeners back off (40 s after an empty poll, 5 min while a role has no work). Repo CLI. Suggested: partial under cli-listen."
+  - "tabstax#2569 merged 2026-12-22 07:34Z (from the PR title): a 429 handback marks the worker out until the provider resets. Suggested: unverified under worker-routing."
+
+not_user_visible_tonight:
+  - "tabstax#2570, #2572, #2574, #2577, #2581, #2587, #2597, #2602, #2620, #2624, #2629, #2635, #2637, #2638: ops digests, an ADR, performance, Specflow and engine routing fixes. No help page change."
+  - "Tabstax-web: nothing merged."
