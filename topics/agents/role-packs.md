@@ -14,7 +14,7 @@ You have a new idea on Monday and no afternoon to staff it. You don't write five
 
 ## How to do it
 
-1. **See the packs.** Ask your AI app to run `pack_list`. Four packs exist today:
+1. **See the packs.** Ask your AI app to run `pack_list`. Five packs exist today:
 
    | Pack | Roles | For |
    |---|---|---|
@@ -22,13 +22,14 @@ You have a new idea on Monday and no afternoon to staff it. You don't write five
    | `bd-team` | angles, bd, qc | outreach under caps, every message checked |
    | `coach-client` | builder, bd, qc, groomer | a coach running one stax per client |
    | `board-groomer` | groomer | any stax: every open card owned, verb first and checkable |
+   | `micro-company-cfo` | cfo | an Irish micro company: tax plan, year end and filing dates. It never files, pays or sends |
 
 2. **Read one.** `pack_get` shows each role's job, its limits and its Never rules.
 3. **Try it dry.** `pack_apply` with `dry_run: true` shows the plan and writes nothing.
-4. **Apply it.** Run `pack_apply` with your stax and your answers: who buys, what they buy, the price and the deadline. Anything you skip takes the stax's own goal.
-5. **Give each role a brain.** Roles start with no worker. In your AI app, add the connector and sign in as the role ([Connect a bot by sign-in](connect-by-sign-in)), or [connect a worker](connect-a-worker) on a machine.
+4. **Apply it.** Run `pack_apply` with your stax and your answers, such as who buys, the price and the deadline. Anything you skip takes the pack's default.
+5. **Give each role a brain.** Roles start with no worker. [Sign in as the role](connect-by-sign-in) from your AI app, or [connect a worker](connect-a-worker) on a machine.
 
-**From the dashboard:** on [HQ](https://dash.heystax.ai/hq), **Hire a team** lists the packs and the roles each one adds. Pick the stax and the pack, then click **Hire this team**.
+**From the dashboard:** on [HQ](https://dash.heystax.ai/hq), click **Hire a team**, pick the stax and the pack, then **Hire this team**.
 
 {% capture s %}
 {% include anim/node.html x=240 y=38 label="pack_apply" sub="bd-team" kind="record" w=160 d=0.2 %}
@@ -61,8 +62,8 @@ You have a new idea on Monday and no afternoon to staff it. You don't write five
 
 `pack_export` (your own token, your own stax) gives you the team as a pack you can apply elsewhere. It keeps each role's outcome, its Never rules and its open first cards. It never includes customer details: emails, phone numbers, keys, links, the names in your records and people, and the stax's own name all come out.
 
-Any bot that reads the stax with `stax_get` sees each role's status and whether it takes work now. A role that does not says why, with the one step that fixes it. An offline Chief reads "Your Chief is down". A Chief you run in a chat is not down: if it wrote to the stax in the last 36 hours, it shows what it did instead. Roles that never connected come back as one Needs you item with the commands to copy, which can wait as a card until you are at your computer. So work goes to a role that is listening.
+Each role on the stax shows whether it takes work now. One that does not says why, with the one step that fixes it. See [who runs each role](see-who-runs-each-role).
 
 Now you can staff a new idea in one call, and see who holds each job on the board.
 
-**Read next:** [Build roles, not agents](../roles/) · [Connect a worker to a role](connect-a-worker) · [Roles, workers and their keys](roles-workers-tokens)
+**Read next:** [Build the CFO role and its skill](../roles/cfo-example) · [Build roles, not agents](../roles/) · [Connect a worker to a role](connect-a-worker) · [Roles, workers and their keys](roles-workers-tokens)

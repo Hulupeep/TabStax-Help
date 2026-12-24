@@ -1,0 +1,30 @@
+# Ledger evidence observed by the help nightly on 2026-12-24.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-24, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-23.yml.
+# Covers product PRs merged from 2026-12-22 23:00Z to 2026-12-24 01:30Z.
+# "Seen in production" means the production MCP tool list and tool schemas exposed through a
+# connected HeyStax client tonight. Reads only; no write tool was called.
+# npm still serves heystax-cli 0.1.13 (published 2026-03-14), so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  worker-profile:
+    - "2026-12-24: tabstax#2659 merged 2026-12-23 14:17Z (from the PR title): a worker's activity and model, and the agent roster with the Chief badge. The production worker_profile_set schema tonight has activity and model fields and describes the Registered agents page showing each brain behind a role (e.g. the Chief with two workers). Matches the existing entry; no state change."
+  verified-done:
+    - "2026-12-24: tabstax#2662 merged 2026-12-23 18:43Z (from the PR title): a typed github_pr_merged check at add for code, ops and media cards. The production next_actions_add check parameter tonight lists github_pr_merged with number and repo. Whether it is required at add for those work types is not stated in the schema: unverified."
+
+new_capabilities_not_added:
+  - "tabstax#2677 merged 2026-12-23 18:44Z: outcome_ledger is in the production MCP tool list. Read-only. For a stax over a window: per role, served model, worker and host, the cards closed, how many passed their check, and the runner and self-reported cost and tokens; cost stays null where unknown. Owner token or an agent with actions_read on the stax. Suggested entry outcome-ledger, state live, wording 'see, per role and model, the cards closed, how many passed their check, and what they cost'. The reserve-at-run_start, settle-at-run_end half is not visible in schemas: unverified."
+  - "tabstax#2681 merged 2026-12-23 17:02Z (from the PR title): a claim reserves typical (p75) tokens per work type and size. Not stated in production schemas tonight. Suggested: unverified under worker-routing."
+  - "tabstax#2657 merged 2026-12-23 14:41Z (from the PR title): new feature cards are held while a freeze card is open on the stax. Not stated in the production next_actions_add schema tonight. Suggested entry feature-freeze, unverified."
+  - "tabstax#2621 merged 2026-12-23 18:34Z (from the PR title): a dated commercial goal files a back-solve card for @business-maker. Not stated in production goals_add schema tonight. Suggested: unverified under goal-plan."
+  - "tabstax#2671 merged 2026-12-23 17:12Z (from the PR title): Stripe outcome scope follows the product's heystax_stax metadata. Suggested: unverified under the Stripe outcomes entry."
+  - "tabstax#2688 merged 2026-12-23 23:56Z (from the PR title): heystax task commands take --file for multiline reports. Repo CLI only (npm 0.1.13). Suggested: partial under the CLI entry."
+  - "tabstax#2656, #2628, #2643, #2649, #2654, #2673, #2675, #2676, #2691, #2693, #2658, #2667 (from PR titles): listener fixes (token stop mid-run for claude-code engines, stream-json usage, quota handback marks the refused provider, hard cards fall back to a medium engine, batch claims handed to the fleet pass). Repo CLI. Suggested: partial under cli-listen."
+  - "tabstax-webapps#419 and #422 merged 2026-12-23 02:30Z (from PR titles): a failed access-role save no longer looks saved, and adding a collaborator says when sharing could not be switched on. Same behaviour the share panel page already describes from #209. Deploys not checked tonight."
+
+not_user_visible_tonight:
+  - "tabstax#2528, #2530, #2536, #2359, #2541, #2627, #2641, #2642, #2644, #2645, #2647, #2655, #2660, #2661, #2663, #2664, #2665, #2666, #2668, #2669, #2670, #2672, #2674, #2678, #2679, #2680, #2682, #2683, #2684, #2685: ops and incident detectors, ADRs, CI, preview builds, audit fixes and branch merges. No help page change."
+  - "Tabstax-web: nothing merged."

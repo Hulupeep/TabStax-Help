@@ -1,0 +1,33 @@
+# Ledger evidence observed by the help nightly on 2026-12-22.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-22, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-21.yml.
+# Covers product PRs merged since the 2026-12-21 nightly (#235, 01:38Z).
+# "Seen in production" means the production MCP tool list and tool schemas exposed through a
+# connected HeyStax client tonight, the Supabase migration list of the production project, and
+# Vercel production deployments of tabstax-webapps. Reads only; no write tool was called.
+# npm still serves heystax-cli 0.1.13.
+
+evidence_for_existing_entries:
+  role-packs:
+    - "2026-12-22: pack_list on production returns five packs: venture-starter v2, bd-team v2, coach-client v1, board-groomer v1 and micro-company-cfo v1 (one cfo role for an Irish owner-managed micro company; it never files, pays or sends). Page topics/agents/role-packs.md updated to five packs. Suggested: add 'micro-company-cfo' to terms."
+  verified-done:
+    - "2026-12-22: tabstax#2556 merged 2026-12-21 16:37Z. The production next_actions_add and next_actions_check_set schemas say the worker can never set or loosen its own card's check (CHECK_NOT_YOURS). topics/agents/asks-and-checks.md already says so; nothing to change."
+  mcp-signin-connect:
+    - "2026-12-22: tabstax#2559 merged 2026-12-21 16:54Z; migration 20261221183700_assistant_stax_cap_2557 is in the production migration list. Connecting your own AI app as your assistant now covers up to 200 stax (was 50), and your own assistant is not held to the 10-roles-per-stax cap (still work access only: no role management, no go-ahead). tabstax-webapps#421: the stax list on the assistant connect page is sorted A to Z; Vercel production deployment for commit 6676ed0 is READY. No help page describes the assistant path yet: suggested entry or wording before a page names it."
+
+new_capabilities_not_added:
+  - "tabstax#2560 merged 2026-12-21 17:40Z: queue_rank_stamp is in the production tool list. It ranks every role queue by goal value (the stax's attention lane, doubled when the stax is about paying customers), then the nearest goal deadline. A manual top stays first. dry_run is true by default. Owner or the Chief. Suggested entry queue-rank, state live, wording 'rank each role's queue by goal value, with a dry run first'."
+  - "tabstax#2438 merged 2026-12-21 13:17Z: work_next_batch is in the production tool list. One call takes up to one card for each of several workers, each with its own token. Suggested: evidence under worker-routing or a new entry, state live."
+  - "tabstax#2454 merged 2026-12-21 13:01Z: cards_cleanup_run in production now has a 'wip' rule and wip_limit (default 25) that reports roles over their limit. Add to the suggested cards-cleanup entry from 2026-12-21."
+  - "tabstax#2476 merged 2026-12-21 13:39Z (from the PR title): work_next holds feature cards while a repo has over 10 open heystax/* pull requests. Not stated in the production work_next schema tonight. Suggested: unverified."
+  - "tabstax#2472, #2470, #2491, #2464 (from PR titles): a pay-per-token run over budget is refused before it starts; a tenant card never runs on a personal subscription; tokens are reserved at claim by work type and size; waiting workers wake with up to 120 seconds of jitter. Repo CLI or server code; migration 20261222044000_reserve_at_claim_2407 is in the production list. Suggested: evidence under cli-listen and worker-routing, partial."
+  - "tabstax#2334 merged 2026-12-21 13:42Z (from the PR title): a card blocked twice in 24 hours needs a person to reset it. Not seen in a production schema tonight. Suggested: unverified."
+  - "tabstax#2384 merged 2026-12-21 14:03Z (from the PR title): replies on X can be sent through the inbound path with OAuth user context. Not observed in production. Suggested: unverified under the inbound entry."
+
+not_user_visible_tonight:
+  - "tabstax#2297, #2337, #2338, #2341, #2344, #2335, #2152, #2183, #2015, #2239, #2384 (code only), #2437, #2441, #2443, #2446, #2449, #2460, #2461, #2467, #2478, #2480, #2481, #2482, #2483, #2484, #2486, #2487, #2488, #2489, #2490, #2493, #2495, #2500, #2501, #2503, #2506, #2508, #2509, #2511, #2512, #2513, #2515, #2516, #2518, #2519, #2529, #2532, #2534, #2540, #2542, #2544, #2546, #2549, #2551, #2553, #2555, #2558, #2562, #2564, #2565, #2566, #2568, #2570: CI and review gates, operations watchdogs, fixes, specs, fleet tooling and builder branches. No help page change."
+  - "tabstax-webapps#420 and #416: CI gates and runners. Tabstax-web#107: a blog post. No help page change."
+  - "TabStax-Help#222 (CI runners): no page change."

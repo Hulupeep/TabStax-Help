@@ -44,32 +44,15 @@ In the top right of the stax header sit your **In mind** chips: stax you pinned,
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 300" label="A stax board: Unassigned, two people and an agent role as columns, with a card moving from Unassigned to the agent. A CRM contact has no column." caption="Unassigned, then people, then agent roles. A card moves from Unassigned to @builder. Sandra is a contact in the stax's CRM, so she has no column." svg=s %}
 
-## Scenarios
-
-**The onboarding stax.** Gaia runs onboarding on Colm's timebreez stax. Sandra and Mella, the customer's staff, are CRM contacts, so they get no column. "Ask Sandra for the rota" is Gaia's work, so Colm moves it to Gaia.
-
-**The quiet view.** Colm wants only his agent roles tonight. He drags the builder role to the front and hides the rest. Tomorrow he taps **Show all**.
-
-**The phone check.** Bob opens the stax on the train. The columns stack. He moves one card to `@hubduck-bd` and taps his next stax in **In mind**.
-
 ## What works today
 
 | Part | State |
 |---|---|
 | Unassigned, people and agent role columns, with add in place and Move to | live in the product |
-| No columns for CRM contacts; work assigned to a contact shows in Unassigned | live in the product, not yet seen signed in |
-| The board fits the window and each column scrolls on its own | live in the product, not yet seen signed in |
-| Reorder columns by drag or ‹ ›, kept per stax in this browser | live in the product, not yet seen signed in |
-| Hide a column with its ×, kept per stax in this browser | live in the product, not yet seen signed in |
-| "assigned … by @agent" on cards an agent assigned; a person's assign shows no "by" yet | live in the product, not yet seen signed in |
-| **You** tag on your column; **Working** or **Stuck** with a blocked count on role cards | live in the product, not yet seen signed in |
-| **Open PR** buttons on cards that name a PR, issue or link | live in the product, not yet seen signed in |
-| **In mind** chips, kept in this browser | live in the product, not yet seen signed in |
-| Agent role columns showing whether a worker is connected | web code deployed; signed-in display still to verify |
-| Scroll rail with **‹ ›** above the columns | live in the product, not yet seen signed in |
+| No columns for CRM contacts; reorder, hide and scroll columns; the scroll rail; **You**, **Working** and **Stuck** tags; **Open PR** buttons; "assigned … by @agent" (a person's assign shows no "by" yet); **In mind** chips | live in the product, not yet seen signed in |
 | Moving · Stuck · Needs you, one-line goals with **Stale**, quiet roles folded | live in the product, not yet seen signed in |
-| Needs you now: decisions first, with the recommendation and **Decide on the card** | released, not yet seen signed in |
-| Dark by default with a light switch; cards show their state in a strip down the left | released 7 Dec, not yet seen signed in |
+| Needs you now, decisions first; dark by default with a light switch | released, not yet seen signed in |
+| Agent role columns showing whether a worker is connected | web code deployed; signed-in display still to verify |
 
 ## Start with what needs you
 
@@ -78,11 +61,10 @@ In the top right of the stax header sit your **In mind** chips: stax you pinned,
 Monday, 08:00. You open Hubduck · Sell and want three answers before coffee.
 
 - **Moving · Stuck · Needs you** sits at the top. "Moving 3" counts roles that acted in the last hour, so the board never says nothing is happening while your bots work.
-- **Needs you now** is one short list, decisions first. The top item keeps the recommendation from its brief and the page's only filled button, **Decide on the card**. Each row has one action. Amber means a decision or a setup step, red means something failed. The rest wait behind **+N more need you**. Nothing waiting? It says "Nothing needs you."
-- **Dark is the default.** The sun and moon switch in the stax header picks light, and this browser keeps your choice.
-- **Goals** fit on one line each, three at a time. Tap one to read it whole. A goal that names a date that has passed says **Stale**. Goals are set by you and the Chief. When your AI app sets one, it asks "By when?" and keeps that target date with the goal, so any bot reading the stax sees which goals are late or due soon. An older goal whose words name a date ("by 31 Dec") gets that date as its target the next time you or your Chief open the stax.
+- **Needs you now** is one short list, decisions first. The top item shows its recommendation and one button, **Decide on the card**. Amber means a decision or a setup step, red means something failed. Nothing waiting? It says "Nothing needs you."
+- **Dark is the default.** The sun and moon switch picks light, and this browser keeps your choice.
+- **Goals** fit on one line each, three at a time. Tap one to read it whole. A goal whose date has passed says **Stale**.
+- **Goals keep a target date.** When your AI app sets a goal, it asks "By when?". An older goal that names a date ("by 31 Dec") takes that date the next time you or your Chief open the stax.
 - **Quiet roles** with no work and nothing listening for a week fold to a thin strip at the end. Tap one to open it.
-
-This is live in the product. It has not yet been seen signed in on a real stax.
 
 Now you can see who holds every piece of work on a stax in one look.
