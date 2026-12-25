@@ -6,11 +6,11 @@ has_children: true
 
 # Set up your Chief of Staff
 
-Your Chief of Staff is an agent that runs your stax while you are busy. It reads the mission and goal, staffs the work with roles, unblocks them, and only comes to you when it needs a yes.
+Your Chief of Staff is an agent that runs your stax while you are busy. It reads the mission and goal, staffs the work with roles, unblocks them, and comes to you only for a yes.
 
 ## Why it matters to you
 
-Without a Chief, every blocked card waits for you. With one, a blocker goes to the Chief first. You get one message when something needs you.
+Without a Chief, every blocked card waits for you. With one, the Chief sees the blocker first, and you get one message when something truly needs you.
 
 {% capture s %}
 {% include anim/node.html x=80 y=36 label="You" sub="give the direction" kind="person" w=140 %}
@@ -30,7 +30,7 @@ Without a Chief, every blocked card waits for you. With one, a blocker goes to t
 
 ## The quick path
 
-Your Chief already exists. [Set up in three minutes on HQ](built-in-chief.html), then connect any AI app as your Chief by signing in.
+Your Chief already exists. [Set it up in three minutes on HQ](built-in-chief.html), then sign in from any AI app to run it.
 
 ## The full path
 
@@ -41,7 +41,7 @@ Your Chief already exists. [Set up in three minutes on HQ](built-in-chief.html),
 5. **[Give it a standing brief](standing-brief.html).** What to do on every run.
 6. **[Link Telegram](../team-stax/telegram.html)** so it can reach you. See [Bots ask you questions](../team-stax/messages.html).
 
-Plan about 20 minutes the first time. Once it runs, [see what the work earned and cost](results.html) and [have it make skills](make-skills.html).
+About 20 minutes the first time. Then [see what the work earned and cost](results.html) and [have it make skills](make-skills.html).
 
 ## HQ: you and your Chief in one place
 

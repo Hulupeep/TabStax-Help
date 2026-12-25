@@ -1,0 +1,27 @@
+# Ledger evidence observed by the help nightly on 2026-12-25.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) plus its rendered page (about 98 KB) are too large to send through the API.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-25, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-24.yml.
+# Covers product PRs merged from 2026-12-24 01:30Z to 2026-12-25 01:30Z.
+# "Seen in production" means the production MCP tool list and tool schemas exposed through a
+# connected HeyStax client tonight. Reads only; no write tool was called.
+# npm still serves heystax-cli 0.1.13 (published 2026-03-14), so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  no-silent-failures:
+    - "2026-12-25: tabstax#2712, #2719, #2723 merged 2026-12-24 (from PR titles): alarm cards never wake a model; an alarm with no handler stays held; quiet 'ran a different model' alarms close without a model wake. The production next_actions_add alert parameter tonight still says a new alert card is filed unassigned and parked, so no role is offered it. The no-model-wake rule is not stated in schemas: unverified. No state change."
+
+new_capabilities_not_added:
+  - "tabstax#2717 merged 2026-12-24 18:24Z: coverage tiers. The production stax_update schema tonight has coverage_tier with commercial, owner_priority, support, personal and parked; owner_priority is a non-revenue stax that must not go quiet, such as taxes or a mortgage; personal and parked raise no findings; owner only. The production silent_stax tool tonight says it skips personal and parked stax. Suggested entry coverage-tier, state live, wording 'mark a stax that must never go quiet, such as taxes, and it is watched like a paying one'."
+  - "silent_stax (no single PR tonight, #1204): in the production tool list. Lists stax with no open card or no card movement in 3 days, one card each to move it, and files them with file: true. No ledger entry or page yet. Suggested entry silent-stax, state live."
+  - "tabstax#2718 merged 2026-12-24 16:33Z (from the PR title): a mission coverage detector raises a mission_gap finding. Not stated in production schemas tonight. Suggested: unverified."
+  - "tabstax#2716 merged 2026-12-24 16:07Z (from the PR title): a builder that may complete a card may store and read back its own proof. Not stated in production schemas tonight. Suggested: unverified under verified-done."
+  - "tabstax#2708 merged 2026-12-24 12:04Z (from the PR title): no empty run for a checker claim when the check has not changed. Not visible in schemas. Suggested: unverified under verified-done."
+  - "tabstax#2714, #2713, #2696, #2698, #2702, #2704, #2694 (from PR titles): repo CLI changes. A separate checker accepts each checked build's plan; fleet --batch runs every claimed card before it polls again, in calls of 6 roles with a per-role fallback; the planner pre-fetches the card's GitHub evidence; a failover brain names the tools it was refused instead of reporting quota; a per-engine allow_opus switch for builders; the owner can grant one engine build tools on Claude from the first stage. Repo CLI only (npm 0.1.13). Suggested: partial under cli-listen."
+
+not_user_visible_tonight:
+  - "tabstax#2700: an ADR review gate for new tables. No help page change."
+  - "tabstax-webapps and Tabstax-web: nothing merged."
+  - "TabStax-Help#236 merged by hand 2026-12-24 11:44Z (the 22 to 24 Dec nightly). Nothing to correct elsewhere."
