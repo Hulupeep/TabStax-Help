@@ -1,0 +1,20 @@
+# Ledger evidence observed by the help nightly on 2026-12-26.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-26, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-25.yml.
+# Covers product PRs merged from 2026-12-25 01:30Z to 2026-12-26 01:30Z.
+# npm still serves heystax-cli 0.1.13 (published 2026-03-14) tonight, so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  cli-listen:
+    - "2026-12-26: tabstax#2721 merged 2026-12-25 07:32Z: the checker that accepts a builder's test plan now gets the card's done condition and up to four linked GitHub issues, read by the listener itself, and rejects a plan that covers only part of the card, naming what is left. Repo CLI only (npm 0.1.13); takes effect when listeners are rebuilt and restarted. Suggested: evidence under cli-listen, stays partial."
+
+not_user_visible_tonight:
+  - "tabstax#2728 merged 2026-12-25 02:46Z: queue_rank_stamp writes ranks in chunks of 100 ids. queue_rank_stamp is in the production tool list tonight; a reliability fix with no change to what a reader does."
+  - "tabstax#2730 merged 2026-12-25 04:49Z: an ADR numbering gate in the product repo's CI. No help page change."
+  - "tabstax-webapps, Tabstax-web and TabStax-Help: nothing merged in the window."
+
+still_undocumented:
+  - "silent_stax is still in the production tool list tonight. Coverage tiers (tabstax#2717) were seen in the stax_update schema on 2026-12-25 (see evidence/nightly-2026-12-25.yml). Neither has a ledger entry or page until the ledger can be pushed."
