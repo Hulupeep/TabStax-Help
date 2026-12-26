@@ -6,11 +6,11 @@ has_children: true
 
 # Build roles, not agents
 
-A **role** is a seat on your org chart. It has a job, limits and a record. Any agent can take the seat: Claude today, Grok tomorrow, a person on Friday. The role tells it how to be.
+A **role** is a seat on your org chart. It has a job, limits and a record. Claude can take the seat today, Grok tomorrow, a person on Friday.
 
 ## Why it matters to you
 
-A skill tells an agent how. It does not say what the agent is for, what it must never touch, or who checks. A role does.
+A skill tells an agent how. A role says what it is for, what it must never touch, and who checks.
 
 Bob swaps his tax bot for a cheaper one in March. The new one starts on Monday with the same job, the same red lines and every draft the last one left. Nobody re-explains anything.
 
@@ -31,7 +31,7 @@ Bob swaps his tax bot for a cheaper one in March. The new one starts on Monday w
 ## The three parts of a seat
 
 1. **Job.** The outcome the role is accountable for, in its brief. "Least legal tax, on time."
-2. **Limits.** The Never rules and what it does not handle. These sit outside the model: the role's key lists only the tools for its job, and work that cannot be undone waits for a go-ahead from you or your Chief.
+2. **Limits.** The Never rules and what it does not handle. They sit outside the model: the role's key lists only the tools for its job, and work that cannot be undone waits for a go-ahead from you or your Chief.
 3. **Record.** Every claim, draft and result lands on a card, signed by the role and the worker that did it.
 
 Skills plug into the seat. There are four kinds: **house**, **craft**, **expertise** and **context**. [Keep method in skills, facts on the stax](../agents/four-kinds-of-skill).

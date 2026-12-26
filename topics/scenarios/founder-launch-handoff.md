@@ -13,11 +13,11 @@ scenario_state: partly
 
 ## Before
 
-A checkout release and a sales demo in the same afternoon. Failed payments do not retry. Mara has forty minutes and one pair of hands.
+A checkout release and a sales demo in the same afternoon. Launch's goal reads "Checkout takes payment before the 16:00 demo". Failed payments do not retry, and Mara has forty minutes.
 
 ## What happens
 
-1. Mara writes one Next Action on Launch: "Fix failed-payment retry." She puts a check on it: done means the pull request is merged.
+1. Mara writes one Next Action under that goal: "Fix failed-payment retry." Its check: done means the pull request is merged.
 2. Her Codex listener, started once with `heystax listen --install --agent codex`, claims the card as `@launch-builder`.
 3. Codex needs one fact: which decline message to show. It asks `@mara` on the card, with its recommendation.
 4. Mara gets a Telegram DM between meetings. She replies in plain words. The answer lands on the card.
@@ -43,7 +43,7 @@ A checkout release and a sales demo in the same afternoon. Failed payments do no
 
 ## Why it holds
 
-**You can check.** Before the demo, Mara opens Launch. The question, her answer and the pull request sit on one card, signed by who did each. The Codex session is long gone. The proof is not.
+**You can check.** Before the demo, Mara opens Launch. The question, her answer and the pull request sit on one card, each signed by who did it. The Codex session is gone. The proof is not.
 
 ## What works today
 

@@ -12,7 +12,7 @@ nav_order: 9
 
 ## Why it matters to you
 
-Friday, 18:00. Three stax, three builders. That used to mean three keys, three folders and three `connect` runs. Now it is one command, and you close the laptop knowing which builders are listening.
+Friday, 18:00. Three stax, three builders. One command, and you close the laptop knowing which builders are listening.
 
 ## How to do it
 
@@ -42,19 +42,19 @@ Friday, 18:00. Three stax, three builders. That used to mean three keys, three f
 - **The key.** It saves the builder's own key in that folder, readable only by you. The key is never printed.
 - **The listener.** It installs one listener per folder, so cards run while you are away.
 - **The plugin.** If Claude Code is on this computer, it adds the HeyStax plugin.
-- **Linger.** If your computer needs one `sudo` line so listeners keep running after you log out, it prints that line. Run it once.
+- **Linger.** If listeners need one `sudo` line to keep running after you log out, it prints it. Run it once.
 
 Running it again is safe: same folders, same workers, new keys.
 
 ## Scheduled roles get a nightly run
 
-Some roles do not wait for cards. A reviewer reads at night and files what it found. If your Chief registers a role as Scheduled, on Claude Code or Codex, `heystax up` also brings it back from the same sign-in.
+Some roles do not wait for cards: a reviewer reads at night and files what it found. If your Chief registers a role as Scheduled, on Claude Code or Codex, `heystax up` also starts it from the same sign-in.
 
 - **Its own empty folder.** Never a clone, so it has no code to change.
 - **A nightly run, not a listener.** Once a night at 02:30, or the time you pick with `--at 06:15`. On Linux it is a systemd timer; on a Mac, launchd.
 - **Read and report only.** The run cannot write files, run git or open a pull request. It reads, reports on its standing card and files cards.
 
-The table shows it as **nightly 02:30**. The Chief makes the role. `heystax up` runs it.
+The table shows it as **nightly 02:30**.
 
 ## When a listener goes wrong
 
@@ -63,7 +63,7 @@ A listener fixes the common breaks itself:
 - **Its launcher was revoked.** It registers a new one and carries on, with no restart. The log says "the launcher was revoked; registered a new one and carried on".
 - **Its role was taken off the stax.** It joins the stax once and tries again.
 
-When it cannot fix the break, the builder's chip on the stax page says **Down** or **Restarting**. Hover over it to see why and the one step that fixes it, such as "run heystax up". Three failed starts in ten minutes are reported once, not on every try.
+When it cannot, the builder's chip on the stax page says **Down** or **Restarting**. Hover for why, and the one step that fixes it, such as "run heystax up". Three failed starts in ten minutes are reported once.
 
 You can check that it is your listener. The chip shows when it started listening, and every card it takes is signed as the builder role, not as you.
 
