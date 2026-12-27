@@ -1,0 +1,35 @@
+# Ledger evidence observed by the help nightly on 2026-12-27.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-27, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-26.yml.
+# Covers product PRs merged from 2026-12-26 01:30Z to 2026-12-27 01:30Z.
+# npm still serves heystax-cli 0.1.13 (modified 2026-03-14) tonight, and has no heystax package,
+# so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  no-silent-failures:
+    - "2026-12-27: tabstax#2741 merged 2026-12-26 09:32Z: a card filed because a routine failed is an alarm card and never wakes a model. tabstax#2756 merged 14:58Z: a changed card count no longer stops the alarm handler. Neither is stated in production tool schemas tonight. Suggested: evidence only, no state change."
+  work-next:
+    - "2026-12-27: tabstax#2734 merged 2026-12-26 07:50Z: when wait_for_work or work_next finds no card because the role's cards are escalated, it returns hold_reasons naming them. The production wait_for_work and work_next descriptions tonight do not mention hold_reasons. Suggested: unverified detail, no state change."
+  cli-listen:
+    - "2026-12-27: tabstax#2739 merged 2026-12-26 05:36Z: host routine daily caps are written one at a time and atomically. tabstax#2754 merged 14:49Z: a pool entry keeps its listener's --specflow mode. Repo CLI only (npm 0.1.13). Suggested: evidence under cli-listen, stays partial."
+
+suggested_new_entries:
+  block-addressee:
+    name: "A card reported blocked with no one named gets who must answer: an @handle on the stax, else the owner for sign-in, money, password or permission steps, else the Chief"
+    suggested_state: unverified
+    evidence: "2026-12-27: tabstax#2742 merged 2026-12-26 11:45Z (production migration; the PR asked for the owner's go by name). Not visible in any production tool schema tonight. The same PR makes setup_status R7 red only for a role that holds an open card; the production setup_status description tonight still reads 'every role has a live worker', with no mention of open cards."
+
+not_user_visible_tonight:
+  - "tabstax#2764 merged 2026-12-26 21:41Z: a card blocked on a role no longer counts against that role's work-in-progress cap. Scheduling detail, no help page names the cap."
+  - "tabstax#2758, #2749, #2746, #2744: peer checks and monitors for the owner's own machines. Internal."
+  - "tabstax#2752: CI waits for a cancelled run to restart. tabstax#2737: ADR gate on retry loops with no cap. Internal."
+  - "tabstax#2735: the extension nightly logs a bookkeeping failure instead of hiding it. Internal."
+  - "tabstax#2726 merged 2026-12-26 10:19Z: stale escalations are swept when the role has a live listener. Internal tidy-up, nothing a reader does differently."
+  - "Tabstax-web#113 merged 2026-12-26 02:17Z: a blog post, 'Save a Review Slot for the Quiet Failures'. Marketing content, no help page change."
+  - "tabstax-webapps: nothing merged in the window."
+
+still_undocumented:
+  - "silent_stax and coverage tiers (see evidence/nightly-2026-12-25.yml): no ledger entry or page until the ledger can be pushed."

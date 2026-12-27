@@ -10,7 +10,7 @@ Claude Code reads and writes your stax from the terminal, while you code.
 
 ## Why it matters to you
 
-You are deep in a branch at 23:00 and remember a bug. Tell Claude Code. The next action lands on the stax, and it is there in the morning on the dashboard and in Telegram.
+23:00, deep in a branch, you remember a bug. Tell Claude Code. In the morning the next action is on the dashboard and in Telegram.
 
 ## You need
 
@@ -29,7 +29,7 @@ You are deep in a branch at 23:00 and remember a bug. Tell Claude Code. The next
      --header "Authorization: Bearer YOUR_TOKEN"
    ```
 
-   For one project only, add `--scope project`. That writes `.mcp.json` in the project root, so keep it out of git.
+   For one project only, add `--scope project`. That writes `.mcp.json` with your token, so keep it out of git.
 3. Run `claude`, then type `/mcp`. HeyStax shows as connected.
 4. Type `List my stax`. Claude lists your stax by name.
 
@@ -39,7 +39,7 @@ You are deep in a branch at 23:00 and remember a bug. Tell Claude Code. The next
 - "Add 'fix the auth timeout bug' to WebApp"
 - "Log that I deployed v2.3 on WebApp"
 
-For quick capture without Claude, the [hey CLI](hey-cli) writes to the same stax. Want Claude Code to work under its own name instead of yours? See [Connect a worker to a role](agents/connect-a-worker).
+No Claude needed for quick capture: the [hey CLI](hey-cli) writes to the same stax. To have Claude Code work under its own name, see [Connect a worker to a role](agents/connect-a-worker).
 
 ## If it goes wrong
 
