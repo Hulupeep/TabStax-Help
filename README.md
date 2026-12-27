@@ -44,7 +44,7 @@ HeyStax is the **operational plane** for your work. One graph holds why the work
 | **Goal** | What result counts? | 5 paying users by March |
 | **Next Action** | Who does what next? | Bob calls Ana's school |
 
-Three clear moves beat thirty vague ones. → [What is a stax?](topics/what_is_a_stax)
+→ [What is a stax?](topics/what_is_a_stax)
 
 ## Own your own cognition
 
@@ -58,8 +58,6 @@ Three clear moves beat thirty vague ones. → [What is a stax?](topics/what_is_a
 Agents extend your thinking. They never take custody of it.
 
 ## Where HeyStax lives
-
-Add an action in the terminal and it shows in the dashboard.
 
 | Surface | What it does |
 |---|---|

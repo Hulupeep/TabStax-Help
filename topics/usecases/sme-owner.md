@@ -8,7 +8,7 @@ nav_exclude: true
 
 {% include badge-partial.html %}
 
-Maya runs **BrightPixel Studio**. Xero, the bank portal, Asana, email, Figma and WhatsApp Web are open by 08:30. She rebuilds the picture by hand each morning, and some mornings an overdue invoice slips through.
+Maya runs **BrightPixel Studio**. By 08:30 she has six apps open: Xero, the bank, Asana, email, Figma, WhatsApp Web. She rebuilds the picture by hand, and some mornings an overdue invoice slips through.
 
 ## What Maya sets up
 
@@ -20,9 +20,9 @@ Maya runs **BrightPixel Studio**. Xero, the bank portal, Asana, email, Figma and
 
 1. She makes a **BrightPixel Daily Ops** stax. The TabStax extension saves the six tabs with it.
 2. Each client gets its own stax: **Atlas Retail Website**, **Nova Branding**, with only that client's tabs.
-3. Daily Ops goes in **Must**, the quieter client in **Good**. The dashboard opens on today.
+3. Daily Ops goes in **Must**, the quieter client in **Good**.
 4. She shares Nova Branding with her freelancer, @tom. He sees the same tabs and next actions.
-5. An agent, @pixel-agent, claims "Chase the Atlas invoice" under its own name and drafts the reminder. The send is flagged `needs_go_ahead`, so nothing goes out until Maya says yes.
+5. An agent, @pixel-agent, claims "Chase the Atlas invoice" under its own name and drafts the reminder. Nothing is sent until Maya gives the go-ahead.
 
 {% capture s %}
 {% include anim/node.html x=110 y=38 label="TabStax" sub="6 tabs saved" kind="surface" w=150 d=0.2 %}
@@ -48,7 +48,7 @@ Maya runs **BrightPixel Studio**. Xero, the bank portal, Asana, email, Figma and
 |---|---|
 | Stax, tabs, next actions, attention lanes | Works today |
 | Sharing a stax with @handles | Works today |
-| Go-ahead before irreversible work | Works today over MCP |
+| Go-ahead before irreversible work, from Maya or a Chief she granted it | Works today |
 | An agent claiming and reporting under its own name | Partly works today: in production, not yet checked in a browser |
 
 ## Try it
