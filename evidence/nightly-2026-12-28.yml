@@ -1,0 +1,26 @@
+# Ledger evidence observed by the help nightly on 2026-12-28.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-28, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-27.yml.
+# Covers product PRs merged from 2026-12-27 01:30Z to 2026-12-28 01:30Z.
+# npm still serves heystax-cli 0.1.13 (modified 2026-03-14) tonight, and has no heystax package,
+# so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  routine-exec:
+    - "2026-12-28: tabstax#2781 merged in the window: a routine that stays failing with the same failure sends the owner one alert, then silence with one reminder every 6 hours, and one RECOVERED message when it goes green. Every run's receipt is still recorded. Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. Page topics/chief/no-silent-failures.md gains one step under its partial-badged section."
+  mcp-endpoint:
+    - "2026-12-28: tabstax#2766 merged in the window: tools/list now sets destructiveHint and openWorldHint false on read and additive tools, so AI apps stop asking permission for every read. Tool annotations are not visible in the tool schemas this nightly can see. Suggested: evidence only, no state change."
+  agents-as-peers:
+    - "2026-12-28: tabstax#2768 merged in the window: agent_whoami answers in one pass for a worker on many stax (it made one grant check per stax, 54 round trips then a 504). agent_whoami is in the production MCP tool list tonight. Suggested: evidence only, no state change."
+
+not_user_visible_tonight:
+  - "tabstax#2778: CLI auto-update on the owner's machine pulls fragment-only CLI commits and ignores submodule drift. Internal."
+  - "tabstax#2771: builder prompts ask for Security review and Expected behaviour sections in PR bodies. Internal."
+  - "tabstax#2773: ADR gate on variable .in() lists in edge functions. Internal."
+  - "tabstax#2769: isolated CI stack start names its failure and retries once. Internal."
+  - "tabstax#2740: model price table refreshed (Kimi row). Routing data, no help page names prices."
+  - "Tabstax-web#114: a blog post, 'Write Down What Would Let Work Resume'. Marketing content, no help page change."
+  - "tabstax-webapps and TabStax-Help: nothing merged in the window after #238."

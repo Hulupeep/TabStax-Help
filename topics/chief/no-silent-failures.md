@@ -40,6 +40,7 @@ A timer on your machine is a HeyStax routine. The machine only runs it and leave
 2. It ends the run as ok, empty or failed, inside the routine's time limit.
 3. A slot with no receipt is a missed slot, and HeyStax cards it.
 4. Run `heystax routine doctor --stax <id> --fix` to repair a missed one. It finds the timer the routine names, asks why it stopped, and restarts or wraps it. Each finding goes on the routine's alert card.
+5. A job that keeps failing the same way messages you once. Then it stays quiet, with one reminder every 6 hours, and sends one more message when it recovers. Every run still leaves its receipt.
 
 These are in the repo CLI, not on npm yet. Run `heystax update` to get them. The doctor needs 0.22.0.
 
