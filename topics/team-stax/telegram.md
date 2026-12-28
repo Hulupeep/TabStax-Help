@@ -30,8 +30,6 @@ Nobody pasted anything. The work was already in the stax, and it travelled to th
 
 ## Set it up once
 
-You need the bot in the group, the group connected to one stax, and every person linked to their own HeyStax account.
-
 **Connect the group** (an owner or editor, once):
 
 1. Open the stax at [dash.heystax.ai](https://dash.heystax.ai), then **Project Settings**, then **Telegram**.
@@ -45,9 +43,9 @@ You need the bot in the group, the group connected to one stax, and every person
 3. Send the prepared `/start` message to `@heystax_bot` within 15 minutes.
 4. Wait for `Telegram is linked to this Stax.`
 
-Each link is single-use and tied to the person who made it. Never use someone else's.
+Each link works once, for the person who made it.
 
-**Which stax?** In a group, the one the group is connected to. In your private chat, your current stax. Send `/stax` to see it or switch.
+**Which stax?** In a group, the group's stax. In a private chat, your current stax. `/stax` shows or switches it.
 
 ## Add work
 
@@ -72,7 +70,7 @@ Reply to the bot's message about that task. On a phone, swipe left on it or tap 
 | `/delete` | Removes it after you confirm, within 15 minutes |
 | Anything else | Goes on that task as a comment |
 
-Any bot message about a task works: a stuck alert, a finished notice, an answer. Plain words without the slash work too. A `done` sent on its own, not as a reply, changes nothing: the bot cannot tell which task you mean.
+Any bot message about a task works, and plain words without the slash work too. A `done` sent on its own, not as a reply, changes nothing: the bot cannot tell which task you mean.
 
 Who can change what:
 
@@ -84,11 +82,11 @@ Who can change what:
 
 ## See your work and your team
 
-Gaia is back from lunch. She sends `what's up` in her team group. One message: five pull requests merged, one decision, two cards new for her.
+Back from lunch, Gaia sends `what's up`. One message: five pull requests merged, one decision, two new cards for her.
 
 | Send | What you get |
 |---|---|
-| `what's up` | What moved on this stax since you last asked (first time: the last 3 days). Merges, builder results, decisions, notes to you, new cards. Built from the stax, nothing made up. |
+| `what's up` | What moved on this stax since you last asked (first time: the last 3 days), built only from the stax |
 | `what's up hubduck` | The same catch-up for another stax you are on |
 | `/status` | Your open tasks here, newest first, your goal and up to three done this week. In a group, it comes by DM. |
 | Reply `/done 1,3` to a status list | Ticks off tasks 1 and 3 and sends the list back |
@@ -97,13 +95,13 @@ Gaia is back from lunch. She sends `what's up` in her team group. One message: f
 | `/morning off` | Stops the 8am message. `/morning on` starts it again. |
 | `/help` | The full command list |
 
-**The 8am message.** If you own stax, it is your receipt: what your roles moved overnight with proof links, what is stuck, and at most two things only you can answer. No model writes it, so it says only what happened. Otherwise you get your open actions.
+**The 8am message.** If you own stax, it is your receipt: what your roles moved overnight with proof links, what is stuck, and at most two things only you can answer. No model writes it. Otherwise it lists your open actions.
 
 ## You hear back
 
 | When | You get |
 |---|---|
-| Someone assigns you a task, anywhere | A notice in the stax's group, or a DM with no group. Reply `/done` to it when you finish. |
+| Someone assigns you a task, anywhere | A notice in the stax's group, or a DM with no group. Reply `/done` when you finish. |
 | A task you assigned is finished | A notice. From an agent, it ends with its result. |
 | An agent picks up your Telegram task | `picked up` in the group |
 | An agent asks you a question | A DM. See [Bots ask you questions](messages). |
@@ -114,20 +112,20 @@ An agent's result leads with one bold line of state, then what you need to do. M
 
 ## Run a standup
 
-In a connected group, `/join` puts you on the roster and `/leave` takes you off. `/sup` starts a standup. Each person replies to the prompt in two lines:
+`/join` and `/leave` set the group's roster. `/sup` starts a standup. Each person replies in two lines:
 
 ```text
 Next: confirm the policy dates
 Blocked: waiting for the insurer
 ```
 
-Use `Blocked: none` when nothing is in the way. The `Next:` line becomes your action, and the blocker is attached to it. After 24 hours the group gets a summary of who answered and who is missing.
+Use `Blocked: none` when nothing is in the way. The `Next:` line becomes your action, with the blocker attached. After 24 hours the group sees who answered and who is missing.
 
 ## When it does not work
 
 | You see | Do this |
 |---|---|
-| "This group or sender is not authorized for HeyStax actions" | Check that the bot is in the group, the group is connected to the right stax, you linked your own account, and you are still an owner or editor. |
+| "This group or sender is not authorized for HeyStax actions" | Check the bot is in the group, the group is on the right stax, you linked your own account, and you are still an owner or editor. |
 | A link is invalid or expired | Make a new **Link account** link and use it within 15 minutes. |
 | The wrong bot answers | The chat header must say **Heystax** and `@heystax_bot`. Remove `@heystax_test_bot` from working groups. |
 | A reply did nothing | Reply to the bot's message for that exact task. Messages from before 10 November 2026 in private chats cannot be replied to. |

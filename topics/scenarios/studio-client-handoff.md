@@ -13,7 +13,7 @@ scenario_state: partly
 
 ## Before
 
-The client review is Thursday, 10:00. The mobile menu still fails with a keyboard. The focus colour lives in Jo's head, the fix in a terminal, and the preview link in a scrolled-away chat.
+Client review: Thursday, 10:00. The mobile menu still fails with a keyboard. The focus colour is in Jo's head, the fix in a terminal, the preview link in a scrolled-away chat.
 
 ## What happens
 
@@ -27,7 +27,7 @@ The client review is Thursday, 10:00. The mobile menu still fails with a keyboar
 2. `@atlas-builder` claims it. The card now names who is on it.
 3. It needs Jo's focus-ring colour. It comments on the card to `@jo`. The HeyStax Telegram bot sends Jo the question.
 4. Jo replies in Telegram with the colour. Her reply lands on the card as a comment.
-5. `@atlas-builder` makes the fix and reports done with the preview link. HeyStax loads the preview itself. The card closes only when that check passes.
+5. `@atlas-builder` reports done with the preview link. HeyStax loads the preview itself. A pass closes the card; a fail reopens it with the reason.
 6. Nadia opens Atlas, checks the preview and decides what to tell the client.
 
 ## The graph after
@@ -50,13 +50,13 @@ The client review is Thursday, 10:00. The mobile menu still fails with a keyboar
 
 ## Why it holds
 
-**You can check.** On Thursday Nadia answers "where are we?" from Atlas. She does not ask two chats or the builder. Every line says who did it, and done means HeyStax checked the preview.
+**You can check.** On Thursday Nadia answers "where are we?" from Atlas, not from two chats. Every line says who did it, and done means HeyStax checked the preview.
 
 ## What works today
 
 | Step | State | Note |
 |---|---|---|
-| A card with a check that closes only when it passes | works today | `verified-done` |
+| A card with a check that closes only when it passes, and reopens with the reason on a fail | works today | `verified-done` |
 | A comment to `@jo` reaches her in Telegram, and her reply comes back | works today | `action-messages` |
 | A worker claims the card under its own name | partly | `agent-claim-rules`: in production, the full owner and two-agent journey still needs a browser check |
 | The builder makes the change and the preview | outside HeyStax | Claude Code's own tools; HeyStax keeps the link |

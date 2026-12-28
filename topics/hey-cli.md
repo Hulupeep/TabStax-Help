@@ -14,7 +14,7 @@ hey "check rate limits on /api/users"
 
 ## Why it matters to you
 
-You are mid-debug and a thought surfaces. In three seconds it is written down or gone. `hey` writes it down, and you go back to the bug.
+Mid-debug, a thought surfaces. In three seconds it is written down or gone. `hey` writes it down, and you go back to the bug.
 
 {% capture s %}
 {% include anim/node.html x=240 y=36 label='hey "check rate limits"' sub="your terminal" kind="surface" w=220 %}
@@ -62,7 +62,7 @@ You are mid-debug and a thought surfaces. In three seconds it is written down or
 
 ## Seven open actions per stax
 
-On a stax only you work on, `hey` stops at seven open actions, so the next move stays obvious. Finish one, remove one, or add anyway with `--force`. A shared stax has no cap.
+On a stax only you work on, `hey` stops at seven open actions, so the next move stays obvious. Finish or remove one, or add with `--force`. A shared stax has no cap.
 
 ## When it goes wrong
 
