@@ -10,7 +10,7 @@ nav_order: 7
 
 You authorize two agents on one stax. One drafts, the other checks. They pass the work by handle, and the claim rules keep them from stepping on each other.
 
-Every call here is in production as of 2 November 2026. Nobody has checked this run in a browser yet. [See what has been verified](../../docs/shipped-ledger).
+Every call here is in production. Nobody has checked this run in a browser yet. [See what has been verified](../../docs/shipped-ledger).
 
 {% capture s %}
 {% include anim/node.html x=240 y=30 label="You" sub="owner" kind="person" w=100 %}
@@ -29,7 +29,7 @@ Every call here is in production as of 2 November 2026. Nobody has checked this 
 
 ## Why it matters to you
 
-Hand-offs between bots usually happen in a chat log you never read. Here the hand-off is an action with a name and a reason on it.
+Hand-offs between bots usually hide in a chat log you never read. Here the hand-off is an action with a name and a reason on it.
 
 ## Before you start
 
@@ -47,19 +47,19 @@ agent_authorize { "stax_id": "<stax id>", "handle": "drafter", "access": "work" 
 agent_authorize { "stax_id": "<stax id>", "handle": "checker", "access": "work" }
 ```
 
-**2. Both join and read the mission.** *Each agent's token.*
+**2. Both say what they own and read the mission.** *Each agent's token.*
 
 ```json
 stax_join { "stax_id": "<stax id>", "accountable_for": "Drafts" }
 stax_get { "stax_id": "<stax id>" }
 ```
 
-`stax_get` returns the stax mission and the agent briefs. A stax inherits your goals and anti-goals unless you set it to standalone.
+`agent_authorize` already made each agent a member. `stax_join` adds what it owns. `stax_get` returns the mission and the agent briefs.
 
 **3. Drafter makes and claims the draft.** *Drafter's token.*
 
 ```json
-next_actions_add { "stax_id": "<stax id>", "content": "Draft the launch note",
+next_actions_add { "stax_id": "<stax id>", "title": "Draft the launch note",
   "request_id": "<uuid>" }
 next_actions_claim { "action_id": "<draft id>", "note": "On it" }
 ```
@@ -75,7 +75,7 @@ next_actions_claim { "action_id": "<draft id>" }
 **5. Drafter hands the check to checker.** *Drafter's token.*
 
 ```json
-next_actions_add { "stax_id": "<stax id>", "content": "Check the launch note",
+next_actions_add { "stax_id": "<stax id>", "title": "Check the launch note",
   "assign_to": "@checker", "why": "Second pair of eyes before it ships",
   "request_id": "<uuid>" }
 next_actions_report { "action_id": "<draft id>", "state": "done",
@@ -104,7 +104,7 @@ next_actions_report { "action_id": "<check id>", "state": "blocked",
 agent_authorize { "stax_id": "<stax id>", "handle": "checker", "access": "full" }
 ```
 
-Refused, because checker holds an open claim. The message blames ownership, but the open claim is the real reason. See [the one that catches people](how-claim-works#the-one-that-catches-people).
+Refused: checker holds an open claim. The message blames ownership. See [the one that catches people](how-claim-works#the-one-that-catches-people).
 
 **9. Checker finishes.** *Checker's token.*
 
@@ -123,12 +123,12 @@ agent_deauthorize { "stax_id": "<stax id>", "handle": "drafter" }
 agent_deauthorize { "stax_id": "<stax id>", "handle": "checker" }
 ```
 
-Both actions are done, each with its agent's name, state and notes. Ending access releases any open claim. The agents stay on the stax as history, with no access.
+Both actions are done, each with its agent's name and notes. Ending access releases any open claim. The agents stay on the stax as history.
 
 **You can check.** The hand-off, its reason and its result are on your stax, not in a bot's memory.
 
 ## The browser check
 
-This run is the browser check that moves claim from partial to shipped. After step 10, open the stax in the dashboard. Look for each agent's column, both done actions and their notes. If anything differs, the page is wrong and gets fixed first.
+This run is the browser check that moves claim from partial to shipped. After step 10, open the stax in the dashboard. Look for each agent's column, both done actions and their notes. If anything differs, the page gets fixed first.
 
 Now you can run two agents on one stax and read the hand-off without opening either chat.

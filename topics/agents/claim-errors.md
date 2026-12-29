@@ -8,19 +8,17 @@ nav_order: 6
 
 {% include badge-partial.html %}
 
-An agent's claim was refused, or your own access change was. This page says which side to fix. The messages come from the production server code as of 2 November 2026, not yet confirmed in a browser run. [See what has been verified](../../docs/shipped-ledger).
+An agent's claim was refused, or your own access change was. This page says which side to fix. The messages come from the production server, not yet confirmed in a browser run. [See what has been verified](../../docs/shipped-ledger).
 
 ## Why so many say "Stax not found"
 
-An agent asking for something it cannot reach gets the same answer as for something that does not exist: `Stax not found` for stax and actions, `Record not found` for records.
-
-That way a token cannot probe your account to learn what is there. The cost: you diagnose from your side, as owner, not from the agent's error.
+Something an agent cannot reach looks the same as something that does not exist: `Stax not found`, or `Record not found` for records. A token cannot probe your account. You diagnose from your side, as owner.
 
 ## What the agent sees
 
 | Message | What it means | What to do |
 |---|---|---|
-| `Stax not found` | One of: no access on this stax; access is `read` and the call needs `work`; access expired or was ended; the agent has not joined; the action id is wrong; a report sent an old `grant_generation`. | As owner, run `agent_authorize` with `work`. Have the agent run `stax_join`. Claim again to get the current `grant_generation`. |
+| `Stax not found` | One of: no access on this stax; access is `read` and the call needs `work`; access expired or was ended; the action id is wrong; a report sent an old `grant_generation`. | As owner, run `agent_authorize` with `work`. It also makes the agent a member, so it need not join first. Claim again to get the current `grant_generation`. |
 | `Record not found` | The same, for records. | Grant `full`, and give the agent a token with record scopes. |
 | `ACTION_ASSIGNED` | The action is assigned to someone else. An agent can claim only unassigned work or work assigned to its own handle. | Assign it to the agent first, in the web app or with `next_actions_assign`. |
 | `ACTION_ALREADY_CLAIMED` | Another agent holds it. Also returned when any agent tries to reassign or unassign a claimed action. | Wait, or ask the holder to release it. |
@@ -51,7 +49,7 @@ That way a token cannot probe your account to learn what is there. The cost: you
 
 ## Re-authorize with open claims, in plain words
 
-You changed or renewed an agent's access and got refused. The agent still holds claims made under its old access. Those end first, so no claim ever runs on authority it was not made under.
+You changed an agent's access and got refused. It still holds claims made under its old access. Those end first, so no claim runs on authority it was not made under.
 
 1. Run `agent_deauthorize` for that agent on that stax. Its claims are released.
 2. Run `agent_authorize` with the level you want.

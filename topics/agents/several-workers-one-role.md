@@ -58,7 +58,7 @@ You can also give one listener a list: Codex first, then Claude Code, then Kimi.
 2. Write an engines file: a name, the runtime (`codex`, `claude-code`, `agy` or `kimi`), its command, its models and who bills it. Keep keys in a separate `envFile`; they are never logged.
 3. Start it with `heystax listen --engines <file.json>`.
 
-An engine that is out waits for its reset, or an hour when the reset is unknown. An engine whose models are too small for the card is skipped. A listener never runs Opus or Fable from this file.
+When the listener starts, it tries each engine once. One that cannot start sits out, and you get one alert naming it. An engine that is out waits for its reset, or an hour when the reset is unknown. An engine whose models are too small for the card is skipped. A listener never runs Opus or Fable from this file.
 
 ## Cheap first, frontier when needed
 

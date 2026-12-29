@@ -36,6 +36,7 @@ A routine on a cheap brain can find its quota spent. With CLI 0.22.0, that run t
 
 - One retry per run, never a loop. The receipt names both brains.
 - The retry gets HeyStax only, with the routine's own access. Delete, go-ahead, key and send tools are off.
+- An expired Claude sign-in counts as spent too. The receipt shows the real error, not a bare exit code.
 - At most 12 retries a day per machine. Set `HEYSTAX_ROUTINE_FALLBACK=off` to turn it off.
 - A routine whose job lives in a machine unit is not improvised. Its receipt says so and gives the repair, `heystax routine doctor --fix --install`.
 
