@@ -6,9 +6,7 @@ nav_exclude: true
 
 [← Back to Use Cases](index.md)
 
-Aoife is finishing a pricing pack for **Brightline Lighting**. It must go in two minutes.
-
-In five minutes she is on a call with a schools agency. Different people, different tabs, different questions.
+Aoife's pricing pack for **Brightline Lighting** must go in two minutes. In five she is on a call with a schools agency. Different people, different tabs, different questions.
 
 ## What Aoife sets up
 
@@ -26,9 +24,10 @@ The TabStax extension saves each client's tabs with its stax: deck, dashboard, e
 
 1. In Brightline, she ticks off the last two next actions and sends the email.
 2. She opens the **Schools agency pilot** stax. The call link, the agenda and her notes open together.
-3. The first next action tells her how to open the call.
-4. After the call she adds the agreed scope as the next action, from the call or later from Telegram.
+3. The first next action tells her how to open: a two-minute recap.
+4. After the call she adds the agreed scope as the next action, then or later from Telegram.
 5. She shares the pilot stax with her colleague @ben. He sees the same tabs and next actions, not a forwarded summary.
+6. On the train she asks Claude what is left on Brightline. Claude reads the same stax over MCP. She pastes nothing.
 
 {% capture s %}
 {% include anim/plane.html x=20 y=80 w=440 h=100 label="Aoife's stax" %}
@@ -44,7 +43,7 @@ The TabStax extension saves each client's tabs with its stax: deck, dashboard, e
 
 ## Why it holds
 
-**It is yours.** Each client's state sits in its own stax, not in Aoife's head or one chat app. She walks into the call already knowing the next move.
+**It is yours.** Each client's state sits in its own stax, not in Aoife's head or one chat app. **It travels:** the same stax opens in Chrome, Telegram and Claude.
 
 ## What works today
 
@@ -54,6 +53,7 @@ The TabStax extension saves each client's tabs with its stax: deck, dashboard, e
 | Mission and goal on a stax | Works today |
 | Adding a next action from Telegram | Works today |
 | Sharing a stax with an @handle | Works today |
+| Reading the stax in Claude over MCP | Works today |
 
 ## Try it
 
