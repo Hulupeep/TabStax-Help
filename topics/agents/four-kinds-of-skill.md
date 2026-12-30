@@ -6,15 +6,15 @@ nav_order: 18
 
 # Keep method in skills, facts on the stax
 
-A **role** is the seat: its job, its limits and its record. A **skill** is the know-how the role's worker loads to do that job. There are four kinds. Three are know-how, saved in your HeyStax account: House, Craft and Expertise. The fourth, Context, is facts, and facts never go in a file. They sit on your stax.
+A **role** is the seat: its job, its limits and its record. A **skill** is the know-how its worker loads. Three kinds are know-how, saved in your account: House, Craft and Expertise. The fourth, Context, is facts. Facts sit on your stax, never in a skill.
 
 ## Why it matters to you
 
-Bob wrote one long file for his tax bot. The red lines, the year-end checklist, and his own figures, his accountant's name and ten open items, all in one place.
+Bob wrote one long file for his tax bot: the year-end checklist, his figures, his accountant's name and ten open items.
 
-Then a figure changed. Then Bob wanted the same method for a second company. The file was wrong in one place and private in another.
+Then a figure changed, and Bob wanted the same method for a second company. The file was wrong in one place and private in another.
 
-Split it. The CFO know-how becomes an expertise skill that works for any company. The figures stay on Bob's stax, where they change without anyone touching the method.
+Split it. The CFO method becomes an expertise skill for any company. The figures stay on Bob's stax, where they change without touching the method.
 
 ## The four kinds
 
@@ -25,11 +25,9 @@ Split it. The CFO know-how becomes an expertise skill that works for any company
 | **Expertise** | The judgement of a profession | A micro-company CFO, a cold caller, a blog in your voice | Your skills, versioned, given to the role |
 | **Context** | Facts about this case | Figures, people, open items, deadlines | **Your stax**: cards, notes and dates |
 
-A skill holds method, never facts. A rule a model guessed doesn't go in either. Each rule in a skill says why it exists.
+A skill holds method, never facts, and each rule says why it exists.
 
 ## How to do it
-
-You don't run scripts. You ask, or you press one button.
 
 1. **Split what you have.** Know-how goes in the skill. Every figure, name and open item becomes a card or a date on your stax.
 2. **Ask the Chief, or write it yourself.** "Give @acme-cfo a skill for year-end tax." The Chief checks the library first, then writes the skill. Or press **New skill** on [dash.heystax.ai/skills](https://dash.heystax.ai/skills).
@@ -60,12 +58,7 @@ Every account can read these and copy them. Giving one to a role copies it into 
 | `rule-page-writer` | One landing page per rule a buyer must meet |
 | `chief-daily-run` | Your Chief's daily pass over every stax |
 
-## What HeyStax does for you
-
-- **Every role gets the house skill.** The work packet carries the skills' text: the house skill first, then the ones given to the role.
-- **Workers record it.** `skills_used` on a report writes the Skill used lines onto the card.
-- **A skills page.** [dash.heystax.ai/skills](https://dash.heystax.ai/skills) shows your skills and the library, who has each one and when it last ran. Agent access shows each role's skills next to its job.
-- **Role packs carry skills.** Hiring a role from a pack gives it the pack's library skills in the same step.
+[dash.heystax.ai/skills](https://dash.heystax.ai/skills) shows who has each skill and when it last ran. Hiring a role from a pack gives it the pack's library skills in the same step.
 
 Now you can keep a profession's method in one versioned skill, keep your own figures on your stax, and see which method each card used.
 

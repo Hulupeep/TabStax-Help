@@ -6,15 +6,15 @@ nav_order: 1
 
 # Set up a campaign
 
-One stax per market holds the campaign, for example **Hubduck Business Development** for Irish schools. The bot works in that stax with its own key.
+One stax per market holds the campaign, for example **Hubduck Business Development** for Irish schools. The bot works there with its own key.
 
 ## Why it matters to you
 
-Every record the bot writes carries its name. If a send looks wrong, you can see which role and which worker made it.
+Every record the bot writes carries its name. If a send looks wrong, you see which role and which worker made it.
 
 ## Before the bot starts
 
-1. **Give the bot its own key** and grant it the stax with `access: full`. See [Set up your Chief of Staff](../chief/). Then the bot joins the stax.
+1. **Give the bot its own key** and grant it the stax with `access: full`. That also makes it a member. See [Set up your Chief of Staff](../chief/).
 2. **Let it use the do-not-contact list.** With your own token: `crm_suppression_grant` for its handle, with `suppression_read` and `suppression_add`.
 3. **Load the do-not-contact list first.** Every known opt-out, bounce and "never again" goes in with `crm_suppression_add`, before the first import.
 4. **Create the campaign** with `crm_campaign_upsert`: a key such as `hubduck-ie-2026`, a name, the goal and the audience. Only a running campaign takes new prospects.
