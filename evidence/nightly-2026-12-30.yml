@@ -1,0 +1,24 @@
+# Ledger evidence observed by the help nightly on 2026-12-30.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-30, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-29.yml.
+# Covers product PRs merged from 2026-12-29 01:30Z to 2026-12-30 01:30Z.
+# npm still serves heystax-cli 0.1.13 (registry checked tonight), so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  cli-listen:
+    - "2026-12-30: tabstax#2799 merged 2026-12-29 02:41Z: an engine that cannot start on a machine is no longer treated as a provider quota hold. It no longer hands cards back as quota, no longer marks the shared provider out for other roles, and no longer shortens a real provider reset. Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. Page topics/agents/several-workers-one-role.md (partial-badged) gains one sentence."
+    - "2026-12-30: tabstax#2805 merged 2026-12-29 05:28Z: a worker now reads clock-style reset times from pacer, Kimi and Codex limit messages and hands the card back with that reset, instead of a blind one-hour hold. Repo CLI only. Suggested: evidence only, stays partial. Same page gains one sentence."
+  routine-exec:
+    - "2026-12-30: tabstax#2797 merged 2026-12-29 02:44Z: routine alert state is kept per routine, so two routines finishing in the same minute no longer overwrite each other's alert. A red routine pages once and its recovery message is sent. Repo CLI only. Suggested: evidence only, stays partial. Matches what the stopped-work page already says; no page change."
+  glenda:
+    - "2026-12-30: tabstax-webapps#427 merged 2026-12-29 02:44Z: merging duplicate next actions reports only the merges the database accepted, and undo says 'Couldn't undo that yet. Try again?' until every restore succeeds. Not observed in production tonight. Suggested: evidence only, stays unverified. No help page describes this merge; no page change."
+  agent-claim-rules:
+    - "2026-12-30: the production agent_authorize schema seen tonight still says the agent also becomes a member of the stax (member: true) without its own stax_join. Page topics/crm/setup.md updated to match (it said the bot joins after the grant)."
+
+not_user_visible_tonight:
+  - "tabstax#2801: ADR gate that names green PRs left unmerged for a day. Internal CI advice."
+  - "Tabstax-web#116: a blog post, 'The Backup Has to Start'. Marketing content, no help page change."
+  - "TabStax-Help: only #240 (last night's nightly)."

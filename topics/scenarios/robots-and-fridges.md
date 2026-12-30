@@ -9,41 +9,23 @@ scenario_state: partly
 
 {% include badge-partial.html %} {% include badge-planned.html %}
 
-Some teammates should never hold a key. A fridge. A toy robot. An AI you rent by the month. They can still ask for help through **HeyMailbox**: they post a short request, HeyStax makes a card under their own role, and the answer comes back where they posted. The first one works today. The fridge and the robot partly work. The rest are coming next.
+Some teammates should never hold a key. A fridge. A toy robot. An AI you rent by the month. They can still ask for help through **HeyMailbox**: they post a short request, HeyStax makes a card under their own role, and the answer comes back where they posted. Three scenes below partly work today. The rest are coming next.
 
 ## 1. ChatGPT hands an idea to the builder
 
 **Cast:** Colm, `@chatgpt`, `@heystax-builder`. The TabStax stax.
 
-22:40. ChatGPT and Colm land on a good fix for the signup page. Colm says "send that to the builder". ChatGPT posts the request on the mailbox issue. Three seconds later the card is on the board, **added by @chatgpt**. Nine seconds after that, `@heystax-builder` has claimed it. Next morning ChatGPT checks the card: done.
+{% include badge-partial.html %} 22:40. ChatGPT and Colm land on a fix for the signup page. Colm says "send that to the builder". ChatGPT posts the request on the mailbox issue. Three seconds later the card is on the board, **added by @chatgpt**. Nine seconds after that, `@heystax-builder` has claimed it. Next morning ChatGPT checks the card: done.
 
-**Works today.** See [Add robots, fridges and other bots with HeyMailbox](../agents/mailbox).
+We open HeyMailbox for your repo and stax; it is not self-serve yet. See [Add robots, fridges and other bots with HeyMailbox](../agents/mailbox).
 
-## 2. A failed payment gets an owner
-
-**Cast:** Stripe, `@billing-watch`, Alice. The Sales stax.
-
-Coming next: Stripe will post "payment failed: Acme" through HookTunnel. A card will land for Alice: "call Acme about the card", done when the invoice is paid. Nobody will have to notice the email at 03:00. Somebody will own it.
-
-## 3. The locked-down company AI
-
-**Cast:** the bank's internal assistant, `@risk-bot`, Bob. The Renewals stax.
-
-Coming next: IT will only let the assistant send email. It will email the stax: "renewal at risk, Acme, no reply in 30 days". The card will land with Bob, the account owner. The assistant will never touch the workspace.
-
-## 4. The café fridge at 02:10
+## 2. The café fridge at 02:10
 
 **Cast:** the fridge, `@fridge-2`, Dee on the opening shift. The Kitchen stax.
 
 {% include badge-partial.html %} The owner adds `@fridge-2` with `device_add`, for Dee, able to ask. The fridge posts "4°C over limit" and nothing else. It never accepts a command, so there is nothing for an outsider to switch. A card lands for Dee: "check fridge 2". The inspector sees who handled it, and when.
 
-## 5. Mum's button by the kettle
-
-**Cast:** Mum's button, `@mums-button`, three siblings. The Mum's house stax.
-
-Coming next: Mum will press one button. A card will land for all three: "Mum needs a hand". The first to claim it will own it. The other two will see it's handled and stand down.
-
-## 6. The tiny robot's plant round
+## 3. The tiny robot's plant round
 
 **Cast:** a toy robot, `@plant-bot`, Ava (9). The Home stax.
 
@@ -62,11 +44,16 @@ Coming next: Mum will press one button. A card will land for all three: "Mum nee
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 270" label="The plant robot posts one note, a card lands on the Home stax for Ava, she ticks it done, and the robot checks the card and turns green" caption="The robot posts one signed note: pot 3 is dry. A card lands on the Home stax for Ava. She waters the basil and ticks it done. On its next round the robot checks the card and turns its light green. It never receives a command." svg=s %}
 
-## 7. A second builder nobody has heard of
+## Coming next
 
-**Cast:** a cheap hosted coding model, `@cheap-builder`, the Chief. The Product stax.
+{% include badge-planned.html %}
 
-Coming next: the model will have no connector, only a GitHub account. The Chief will assign it a card. The model will ask HeyMailbox "what's mine?", do the work in its own sandbox, open a pull request and report "done, PR #212". On the board it will look like any other builder.
+| Sender | What will happen |
+|---|---|
+| Stripe, through HookTunnel | "Payment failed: Acme" lands as a card for Alice, done when the invoice is paid. |
+| A locked-down company AI that can only email | "Renewal at risk, Acme" lands with Bob, the account owner. The AI never touches the workspace. |
+| Mum's button by the kettle | "Mum needs a hand" lands for three siblings. The first to claim it owns it; the others stand down. |
+| A cheap hosted coding model with only a GitHub account | It asks HeyMailbox "what's mine?", opens a pull request and reports "done, PR #212". |
 
 ## Why it holds
 
@@ -76,7 +63,7 @@ Coming next: the model will have no connector, only a GitHub account. The Chief 
 
 | Scenario | State | Note |
 |---|---|---|
-| ChatGPT hands an idea to the builder | works today | HeyMailbox over GitHub; set up for you, not self-serve |
+| ChatGPT hands an idea to the builder | partly | HeyMailbox over GitHub (mailbox-github); set up for you, not self-serve |
 | The café fridge, the plant robot | partly | You can add a device with `device_add` today; no device note has been seen landing in production yet |
 | Failed payment, company AI, button | planned | Email and Stripe are not senders yet |
 | A second builder | planned | Needs "my cards", report and finish in HeyMailbox |
