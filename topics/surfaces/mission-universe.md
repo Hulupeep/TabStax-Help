@@ -10,9 +10,9 @@ The mission universe at **dash.heystax.ai/universe** draws every mission you run
 
 ## Why it matters to you
 
-Monday, 08:00. You run nine stax. Opening each one to find the stuck card takes twenty minutes and most of your attention.
+Monday, 08:00. You run nine stax. Opening each one to find the stuck card takes twenty minutes.
 
-The universe gives you that in one look. Then one button opens the move that is yours.
+The universe shows it in one look, and one button opens the move that is yours.
 
 ## How to read it
 
@@ -35,8 +35,6 @@ The universe gives you that in one look. Then one button opens the move that is 
 3. Click a planet to zoom in and see each role's last cards.
 4. Click a role to read its mission and the questions to and from it.
 
-On a phone the map sits above the panel. Tap instead of hover.
-
-Mark a stax as revenue on the goal board to put it on the green line.
+Mark a stax as revenue on the goal board to put it on the green line. On a phone, tap instead of hover.
 
 Now you can see the whole of your work in one screen and make the one move that is yours.
