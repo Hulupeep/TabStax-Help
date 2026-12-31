@@ -8,13 +8,13 @@ nav_order: 10
 
 {% include badge-partial.html %}
 
-The HeyStax plugin connects a Claude Code session to the role its folder works as. When a session opens, it tells Claude who it is working as and which cards are waiting. Two commands take those cards and report back to the stax.
+The HeyStax plugin tells each Claude Code session which role its folder works as and which cards are waiting. Two commands take those cards and report back to the stax.
 
 ## Why it matters to you
 
-You open Claude Code at 08:00. You don't scroll back through yesterday's chat or paste the card in. Claude already knows it is `@timebreez-builder`, that two cards are waiting, and what it was halfway through.
+You open Claude Code at 08:00. No scrolling back through yesterday's chat, no pasting the card in. Claude already knows it is `@timebreez-builder`, that two cards are waiting, and what it was halfway through.
 
-Close the laptop mid-card and the card goes back to the role with its last note. Nothing is left stuck as "working".
+Close the laptop mid-card and the card goes back to the role with its last note.
 
 ## Do you need it?
 
@@ -37,11 +37,11 @@ Check it any time with `/heystax-connect`. It says who this session works as, an
 
 | When | What happens |
 |---|---|
-| **Session opens** | Claude is told which role and stax this folder works as, the standing order, any card already open in this folder, and how many cards are assigned to the role. If the owner paused the role, it is told not to pick up new cards. |
-| **`/heystax-work`** | Takes the oldest card assigned to the role, claims it, does it, and reports: notes with the branch and PR as it goes, blocked if it needs a person, done with a one-line result. |
-| **`/heystax-loop`** | The same, card after card. Waits up to 50 seconds for each new card. Stops after 10 cards (or the number you give), or after about 8 minutes with no work. |
-| **You start your own work** | The standing order makes Claude put it on the stax first (`heystax task start`), then note and finish it there. |
-| **Session closes** | A session summary goes on the card: what was asked, what changed, the result, what is next, and the branch and PR. A session with no card that changed files gets a done card of its own. Then an open card is handed back to the role, so another worker can pick it up and [read what happened](what-a-worker-gets). |
+| **Session opens** | Claude hears its role and stax, the standing order, any card open in this folder, and how many cards wait. A paused role is told not to pick up new cards. |
+| **`/heystax-work`** | Claims the oldest card for the role, does it, and reports: notes with the branch and PR, blocked if it needs a person, done with a one-line result. |
+| **`/heystax-loop`** | The same, card after card. Stops after 10 cards (or the number you give), or about 8 minutes with no work. |
+| **You start your own work** | The standing order puts it on the stax first (`heystax task start`), then notes and finishes it there. |
+| **Session closes** | A summary goes on the card: asked, changed, result, next, branch and PR. A session with no card that changed files gets a done card of its own. An open card goes back to the role, so another worker can [read what happened](what-a-worker-gets). |
 
 Claude only ever runs the `heystax` command, and `heystax` reads its own key. No key enters the chat.
 
