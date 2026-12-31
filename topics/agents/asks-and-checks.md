@@ -12,7 +12,7 @@ A bot that needs a decision asks with a recommendation and carries on if you don
 
 Tuesday, 14:00. You are in a meeting. Your marketing role asks "21 to 50 staff schools first?" It used to stop until you saw it, and the day was gone.
 
-Now it says what it would do, and when. The work goes on. If you disagree later, your answer reaches it as a correction.
+Now it says what it would do, and when, and the work goes on. Disagree later and your answer reaches it as a correction.
 
 ## Asks with a default
 
@@ -24,7 +24,7 @@ Now it says what it would do, and when. The work goes on. If you disagree later,
 
 ## Done means checked
 
-You, or your Chief, put a check on a card: a page must return 200, or pull request #123 must be merged.
+You, or your Chief, put a check on a card: a page must return 200, or pull request #123 must be merged. A check can also ask for a record, a logged CRM send, or a review by another role.
 
 {% capture s %}
 {% include anim/node.html x=240 y=30 label="@builder: done" kind="agent" w=150 %}
@@ -40,24 +40,21 @@ You, or your Chief, put a check on a card: a page must return 200, or pull reque
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 310" label="A role reports a card done; HeyStax runs the check; a pass closes the card, a fail reopens it" caption="@builder says the card is done. HeyStax runs the check itself. A pass closes the card with the proof. A fail reopens it with the reason, and the role is told what to fix. After the third fail, your Chief hears about it." svg=s %}
 
-The role doing the work can't set or change its own check. If you mark the card done yourself, that counts, and it is noted as your call.
-
-While a card waits on its check, its role is not offered it again. A fail hands it back. A pass closes it.
-
-Page checks fetch only public https pages on port 443. Never an IP address, an internal name, or a page behind a redirect.
-
-A pull request check reads the GitHub repo linked to the stax. For a private repo, give HeyStax your own GitHub token for that stax with `github_check_token_set`. Only you can set it. Without it, a private repo shows as unreachable, not as the role's mistake.
+- The role doing the work can't set or change its own check.
+- You can mark the card done yourself. That counts, noted as your call.
+- While a card waits on its check, its role is not offered it again.
+- Page checks fetch only public https pages on port 443: no IP address, internal name or redirect.
+- A pull request check reads the repo linked to the stax. For a private repo, set your own GitHub token for that stax with `github_check_token_set`. Only you can. Without it, the repo shows as unreachable, not as the role's mistake.
 
 ## What works today
 
 | Part | State |
 |---|---|
-| Asks with options, a recommendation and a deadline; going ahead on silence; never for a step that can't be undone | live, seen on 13 Nov 2026 |
-| Buttons for an ask in Telegram | coming next |
-| A page check on a card; a failed check reopens it with the reason | live, seen on 13 Nov 2026 |
-| A merged pull request as a card's check, on a public repo | live, offered in production on 16 Nov 2026 |
-| Your own GitHub token, so a pull request check can read a private repo | live, offered in production on 19 Nov 2026 |
-| A card waiting on its check stays out of its role's queue until the verdict | live, offered in production on 15 Dec 2026 |
+| Asks with a default; never going ahead on silence for a step that can't be undone | live |
+| Page, pull request, record, CRM send and peer review checks | live |
+| Your own GitHub token for a private repo | live |
+| A card waiting on its check stays out of its role's queue | live |
+| Buttons for an ask in Telegram | {% include badge-planned.html %} coming next |
 
 ## Let a role earn its reach
 

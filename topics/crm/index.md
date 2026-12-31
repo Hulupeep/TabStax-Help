@@ -10,7 +10,9 @@ The CRM keeps every organisation you contact, every campaign and angle, and ever
 
 ## Why it matters to you
 
-A bot that sends from its own memory emails the same school twice, forgets an opt-out, and loses the reply that said "try us in spring". Here the record outlives the bot. Swap the bot and the history, the do-not-contact list and the limits stay.
+A bot that sends from its own memory emails the same school twice, forgets an opt-out, and loses the reply that said "try us in spring".
+
+Here the record outlives the bot. Swap the bot and the history, the do-not-contact list and the limits stay.
 
 ## Watch it work
 
@@ -37,7 +39,12 @@ A bot that sends from its own memory emails the same school twice, forgets an op
 2. [Send safely](sending.html): reserve, send, record, and what you control.
 3. [Work the queue](daily-work.html): follow-ups, replies, stages and counts.
 4. [When the CRM says no](errors.html): every refusal and the fix.
-5. [Reach people on every channel](channels.html): X, LinkedIn, GitHub, Discord, phone and more.
+5. [Reach people on every channel](channels.html) {% include badge-partial.html %}: X, LinkedIn, GitHub, Discord, phone and more.
 6. [Run many client stax](coach-board.html): one ranked list of the clients that need a push.
+7. [Review what each launch sent](launch-review.html): what went out, to whom, and what came back.
+8. [Send from a pool of warmed mailboxes](sender-pool.html): HeyStax picks the mailbox and raises its cap as it warms.
+9. [Get media for every campaign](content-intelligence-media.html) {% include badge-partial.html %}: a short video by default, made on your own machine.
+10. [Connect Postiz and HeyGen](connect-media-tools.html) {% include badge-partial.html %}: posting and presenter clips.
+11. [Join conversations about your angle](listen-for-conversations.html) {% include badge-partial.html %}: fresh threads become Join? cards.
 
 Now you can let a bot run outreach for weeks and still know who was contacted, why, and what they said.

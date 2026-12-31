@@ -1,0 +1,27 @@
+# Ledger evidence observed by the help nightly on 2026-12-31.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2026-12-31, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-30.yml.
+# Covers product PRs merged from 2026-12-30 01:30Z to 2026-12-31 01:30Z.
+# npm still serves heystax-cli 0.1.13 and @heystax/hey is still 404 (registry checked tonight),
+# so CLI changes below are repo-only.
+
+evidence_for_existing_entries:
+  cli-listen:
+    - "2026-12-31: tabstax#2813 merged 2026-12-30 05:23Z: after the CLI updates itself, the one fleet service that runs every role on a machine now finishes the cards it holds, stops taking new ones and restarts on the new build, as single listeners already did. Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. No help page describes the fleet auto-restart; no page change."
+  verified-done:
+    - "2026-12-31: the production next_actions_add schema seen tonight through a connected HeyStax client offers checks url_live, github_pr_merged, record_exists, crm_send_logged and peer_review; outcome_event and stripe_price_exists are refused until the stax has them. Schema only; nothing was added. Page topics/agents/asks-and-checks.md now names the record, CRM send and peer review checks. Stays live."
+  earned-autonomy:
+    - "2026-12-31: autonomy_status and autonomy_configure are still in the production MCP tool list. Names only. Stays live."
+  pr-check-private-repo:
+    - "2026-12-31: github_check_token_set is still in the production MCP tool list. Name only. Stays live."
+
+not_user_visible_tonight:
+  - "tabstax#2810: two CLI state files report unreadable on stderr. Internal logging."
+  - "tabstax#2806: a corrupt per-routine alert state file is logged and starts clean. Internal logging."
+  - "tabstax#2808: CI timer quota lockouts expire after the provider reset. Internal CI worker on the owner's machine."
+  - "Tabstax-web#117: a blog post, 'Keep the Disagreement in the Record'. Marketing content, no help page change."
+  - "tabstax-webapps: no PRs merged in the window."
+  - "TabStax-Help: only #241 (last night's nightly)."
