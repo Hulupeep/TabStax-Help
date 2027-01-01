@@ -24,7 +24,7 @@ A chat says "I am on it" and the board still looks idle. A claim shows who is on
 4. **Answer any blocker** on the card. Work that cannot be undone waits for your go-ahead.
 5. **Read the result** on the card, signed by the role.
 
-The claim rules and this journey are in production, and still need a browser check. [See what has been verified](../../docs/shipped-ledger).
+In production, not yet checked in a browser. [See what has been verified](../../docs/shipped-ledger).
 
 ## The rules you can count on
 
@@ -47,6 +47,6 @@ The claim rules and this journey are in production, and still need a browser che
 
 ## Coming next
 
-{% include badge-planned.html %} An `@mention` will wake a worker. Today it does not wake anyone.
+{% include badge-planned.html %} An `@mention` will wake a worker. Today, assigning a card wakes a role with a [wake address](wake-a-brain). An `@mention` wakes no one.
 
 Now you can hand work to an agent and still see, on the stax, who did what in your name.

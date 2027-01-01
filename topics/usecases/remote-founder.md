@@ -49,9 +49,9 @@ Niamh keeps one stax per room.
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 405" label="Niamh opens one stax per room, hands Tomás a card from Telegram, and asks Claude what is open on the roadmap" caption="Three stax, one per room: Seed round at 14:00, Senior hire at 15:30, Q3 roadmap at 17:00. Niamh opens one at a time. After the pitch she types /t @tomas in Telegram and the card lands with his name on it. Before 17:00 Claude answers what is open from the Q3 roadmap stax." svg=s %}
 
-Niamh walks into each room with one story in her head. The other two wait in their stax, next action and all.
+Niamh walks into each room with one story in her head. The other two wait in their stax.
 
-**It travels.** The same next actions show in Chrome, in Telegram and in Claude.
+**It travels.** The same next actions show in Chrome, in Telegram and in Claude. She pasted nothing.
 
 ## What works today
 
@@ -59,7 +59,7 @@ Niamh walks into each room with one story in her head. The other two wait in the
 |---|---|
 | Save and reopen a stax's tabs with the TabStax extension; share the stax | live |
 | `/t @handle` in Telegram adds a card for that person | live |
-| Ask Claude or ChatGPT about the stax over MCP | live with your token; Claude.ai on the web is partial |
+| Ask Claude or ChatGPT about the stax over MCP | live with your token; Claude.ai on the web is partial {% include badge-partial.html %} |
 
 Now you can change rooms without carrying the last one in with you.
 
