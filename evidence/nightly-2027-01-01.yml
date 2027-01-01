@@ -1,0 +1,23 @@
+# Ledger evidence observed by the help nightly on 2027-01-01.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2027-01-01, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2026-12-31.yml.
+# Covers product PRs merged from 2026-12-31 01:30Z to 2027-01-01 01:30Z.
+# npm still serves heystax-cli 0.1.13 (registry checked tonight). npm pack shows its only
+# binary is hey, not heystax, so every heystax command below is repo-only.
+
+evidence_for_existing_entries:
+  frontier-swap:
+    - "2027-01-01: tabstax#2822 merged 2026-12-31 06:42Z (#2731): an owner switch HEYSTAX_ROUTINE_READ_TOOLS=1 (off by default, only the exact value 1) lets a Claude routine failover read GitHub and git: gh pr, issue and run list or view, gh pr diff and checks, gh repo view, git fetch, log, diff, show and status. gh api, every gh write and git push, commit, reset, checkout, merge, rebase and tag stay denied. Codex failover unchanged (read-only sandbox). Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. Page topics/agents/swap-frontier-brain.md gains one bullet under the page's partial badge."
+  cli-up:
+    - "2027-01-01: npm pack heystax-cli@0.1.13 shows one binary, hey; no heystax command. heystax up still runs only from a build of the source. Page topics/agents/heystax-up.md step 1 now says so. Stays partial."
+
+not_user_visible_tonight:
+  - "tabstax#2819: CI permissions for ADR stale-PR warnings. Internal CI."
+  - "tabstax#2817: the CLI reports an unreadable config instead of reading it as empty. Internal error handling."
+  - "tabstax#2815: daily synthetic canary cards close through a no-model handler. Internal monitoring."
+  - "Tabstax-web#118: a blog post, 'Would They Buy It Again?'. Marketing content, no help page change."
+  - "tabstax-webapps: no PRs merged in the window."
+  - "TabStax-Help: only #242 (last night's nightly)."

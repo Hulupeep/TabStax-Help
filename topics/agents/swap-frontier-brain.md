@@ -6,7 +6,7 @@ nav_order: 22
 
 # Swap Claude for Codex in one setting {% include badge-partial.html %}
 
-Your build listeners can run their hard cards on Claude Code or on Codex. One small file decides which. The next run follows it, with no restart. One more command moves every Claude builder to a new model.
+Your build listeners run their hard cards on Claude Code or Codex. One small file decides which, with no restart. One more command moves every Claude builder to a new model.
 
 ## Why it matters to you
 
@@ -32,10 +32,11 @@ Run `heystax update` before you switch.
 
 ## When a cheap brain runs dry
 
-A routine on a cheap brain can find its quota spent. With CLI 0.22.0, that run tries once more on the brain your `frontier.json` names, with the time left.
+A routine on a cheap brain can find its quota spent. With CLI 0.22.0, it tries once more on the brain your `frontier.json` names.
 
 - One retry per run, never a loop. The receipt names both brains.
 - The retry gets HeyStax only, with the routine's own access. Delete, go-ahead, key and send tools are off.
+- To let a Claude retry read GitHub too, set `HEYSTAX_ROUTINE_READ_TOOLS=1`. It can then read pull requests, issues, runs and git history. Every write stays refused. This is in the repo CLI, not on npm.
 - An expired Claude sign-in counts as spent too. The receipt shows the real error, not a bare exit code.
 - At most 12 retries a day per machine. Set `HEYSTAX_ROUTINE_FALLBACK=off` to turn it off.
 - A routine whose job lives in a machine unit is not improvised. Its receipt says so and gives the repair, `heystax routine doctor --fix --install`.
@@ -53,9 +54,7 @@ A routine on a cheap brain can find its quota spent. With CLI 0.22.0, that run t
 
 ## Move every builder to a new model
 
-Sunday evening. You want all 20 Claude builders on a new model. Before, that was a file per listener and a restart each.
-
-With CLI 0.25.0, it is one command.
+Sunday evening. All 20 Claude builders should move to a new model. With CLI 0.25.0, that is one command.
 
 1. Run `heystax fleet status`. It lists each listener's role, brain, model, and whether it is mid-card.
 2. Run `heystax fleet model set claude-opus-5-5 --dry-run` to see what would change. Then run it without `--dry-run`.
