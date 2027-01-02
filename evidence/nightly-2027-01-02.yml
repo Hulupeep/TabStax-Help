@@ -11,7 +11,7 @@ evidence_for_existing_entries:
   frontier-swap:
     - "2027-01-02: tabstax#2821 merged 2027-01-01 07:27Z (#2820): before a fallback run, the CLI compares the routine's limits.required_tools with the fallback's toolset (HeyStax only). While a named quota hold runs and a tool is missing, the receipt closes ok with a deferred note and no model runs, so no alert card is filed. Alerts return 24 hours after the hold ends. Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. Page topics/agents/swap-frontier-brain.md gains one bullet under the page's partial badge."
   cli-listen:
-    - "2027-01-02: topics/agents/roles-workers-tokens.md now says heystax listen is built from source, matching heystax-up (npm 0.1.13 ships only hey). No state change."
+    - "2027-01-02: npm heystax-cli is still 0.1.13, so heystax listen still runs only from the repo, as the ledger wording says. No state change."
 
 not_user_visible_tonight:
   - "tabstax#2824: synthetic canary cards planted by the owner's monitoring role close without a default peer review. Internal monitoring; ordinary cards unchanged."
@@ -20,3 +20,4 @@ not_user_visible_tonight:
   - "Tabstax-web#119: a blog post, 'Which Things Should Change Together?'. Marketing content, no help page change."
   - "tabstax-webapps: no PRs merged in the window."
   - "TabStax-Help: only #243 (last night's nightly)."
+  - "Also dropped tonight: the roles page line on building heystax listen from source. See the PR body, Dropped tonight."
