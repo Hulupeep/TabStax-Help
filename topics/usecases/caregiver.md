@@ -21,9 +21,9 @@ Ronan keeps one stax, **Mum: health and admin**, shared with Cliona.
 ## What happens
 
 1. **Save the tabs.** With the TabStax extension Ronan saves the GP portal, the clinic portal, the medication sheet, the pension portal and a running notes doc as the stax. One click reopens them all.
-2. **Catch it when it lands.** The pension letter arrives. In their Telegram group Ronan types `/t @cliona call the pension office about the letter`. It lands on the stax, on Cliona's column.
+2. **Catch it when it lands.** The pension letter arrives. In their Telegram group, with the HeyStax Telegram bot, Ronan types `/t @cliona call the pension office about the letter`. It lands on the stax, on Cliona's column.
 3. **Know who has what.** `/who` lists everyone on the stax. Each card says who added it and who holds it.
-4. **Close it from the phone.** Cliona makes the call and replies `/done`. Ronan sees it at 08:00 in the morning list.
+4. **Close it from the phone.** Cliona makes the call and replies `/done`. Ronan sees it in the 8am list.
 5. **Ask without searching.** Ronan asks Claude, connected to HeyStax, "what is open for Mum?" It reads the stax and answers from the cards.
 
 {% capture s %}
@@ -38,7 +38,7 @@ Ronan keeps one stax, **Mum: health and admin**, shared with Cliona.
 {% include anim/node.html x=240 y=235 label="Claude" sub="what is open for Mum?" kind="surface" w=210 d=3.2 %}
 {% include anim/trail.html x=20 y=290 when="09:10" who="Ronan" what="/t @cliona call the pension office" d=1.0 %}
 {% include anim/trail.html x=20 y=314 when="11:40" who="Cliona" what="replied /done" d=2.6 %}
-{% include anim/trail.html x=20 y=338 when="08:00" who="Ronan" what="sees it done in the morning list" d=3.4 %}
+{% include anim/trail.html x=20 y=338 when="08:00" who="Ronan" what="sees it done in the 8am list" d=3.4 %}
 {% endcapture %}
 {% include anim/figure.html viewbox="0 0 480 350" label="Ronan puts the pension letter on Cliona's column from Telegram, she closes it with /done, and Claude reads the same stax" caption="The letter lands. Ronan types /t @cliona in their Telegram group, and the card lands on the Mum stax with Cliona's name on it. Cliona makes the call and replies /done. At 08:00 Ronan sees it done, and Claude answers what is still open from the same cards." svg=s %}
 
@@ -46,7 +46,7 @@ Passwords stay in a password manager. They never go in the stax.
 
 ## After
 
-The load is still heavy, but the hunt is gone. The next step and its owner are written down, not held in Ronan's head.
+The load is still heavy, but the hunt is gone. The next step and its owner are written down.
 
 **It is yours.** The record of what was done for Nora sits in your account, not in a chat thread that scrolls away.
 
@@ -56,7 +56,7 @@ The load is still heavy, but the hunt is gone. The next step and its owner are w
 |---|---|
 | Save and reopen the tabs with the TabStax extension; share the stax | live |
 | `/t @handle`, `/who`, reply `/done` and the 8am list in Telegram | live |
-| Ask Claude or ChatGPT about the stax over MCP | live with your token; Claude.ai on the web is partial |
+| Ask Claude or ChatGPT about the stax over MCP | live with your token; Claude.ai on the web is partial {% include badge-partial.html %} |
 
 Now you can answer your sister in ten seconds, from the cards.
 

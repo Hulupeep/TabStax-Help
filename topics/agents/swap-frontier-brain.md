@@ -37,6 +37,7 @@ A routine on a cheap brain can find its quota spent. With CLI 0.22.0, it tries o
 - One retry per run, never a loop. The receipt names both brains.
 - The retry gets HeyStax only, with the routine's own access. Delete, go-ahead, key and send tools are off.
 - To let a Claude retry read GitHub too, set `HEYSTAX_ROUTINE_READ_TOOLS=1`. It can then read pull requests, issues, runs and git history. Every write stays refused. This is in the repo CLI, not on npm.
+- A routine that needs a tool the backup brain lacks waits out a quota hold instead. Its receipt says deferred, and no alert card comes until 24 hours after the hold ends. Repo CLI only.
 - An expired Claude sign-in counts as spent too. The receipt shows the real error, not a bare exit code.
 - At most 12 retries a day per machine. Set `HEYSTAX_ROUTINE_FALLBACK=off` to turn it off.
 - A routine whose job lives in a machine unit is not improvised. Its receipt says so and gives the repair, `heystax routine doctor --fix --install`.

@@ -1,0 +1,23 @@
+# Ledger evidence observed by the help nightly on 2027-01-02.
+# Not yet applied to _data/ledger.yml: git push to this repo is refused for scheduled runs,
+# and the ledger (about 106 KB) is over the 64 KB API limit.
+# The first run that can push should copy these lines into the matching entries,
+# set checked: 2027-01-02, and run python3 scripts/render_ledger.py.
+# Earlier unapplied evidence: evidence/nightly-2026-11-30.yml to evidence/nightly-2027-01-01.yml.
+# Covers product PRs merged from 2027-01-01 01:30Z to 2027-01-02 01:30Z.
+# npm still serves heystax-cli 0.1.13, published 2026-03-14 (registry checked tonight).
+
+evidence_for_existing_entries:
+  frontier-swap:
+    - "2027-01-02: tabstax#2821 merged 2027-01-01 07:27Z (#2820): before a fallback run, the CLI compares the routine's limits.required_tools with the fallback's toolset (HeyStax only). While a named quota hold runs and a tool is missing, the receipt closes ok with a deferred note and no model runs, so no alert card is filed. Alerts return 24 hours after the hold ends. Repo CLI only (npm 0.1.13). Suggested: evidence only, stays partial. Page topics/agents/swap-frontier-brain.md gains one bullet under the page's partial badge."
+  cli-listen:
+    - "2027-01-02: npm heystax-cli is still 0.1.13, so heystax listen still runs only from the repo, as the ledger wording says. No state change."
+
+not_user_visible_tonight:
+  - "tabstax#2824: synthetic canary cards planted by the owner's monitoring role close without a default peer review. Internal monitoring; ordinary cards unchanged."
+  - "tabstax#2826: ADR 0029 review gate for PRs that add a new worker or service unit. Internal CI."
+  - "tabstax#2828: CI health check also watches CCF and TabStax-Help and fails on GitHub read errors. Internal ops."
+  - "Tabstax-web#119: a blog post, 'Which Things Should Change Together?'. Marketing content, no help page change."
+  - "tabstax-webapps: no PRs merged in the window."
+  - "TabStax-Help: only #243 (last night's nightly)."
+  - "Also dropped tonight: the roles page line on building heystax listen from source. See the PR body, Dropped tonight."
